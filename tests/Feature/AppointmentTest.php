@@ -194,20 +194,19 @@ class AppointmentTest extends TestCase
         }
     }
 
-    /** Cancelled appointments must not offer a calendar download. */
-    public function test_a_cancelled_appointment_cannot_be_downloaded(): void
+    /** Only an appointment that is still to come belongs in a calendar. */
+    public function test_a_cancelled_or_completed_appointment_cannot_be_downloaded(): void
     {
         $this->book()->assertSessionHasNoErrors();
 
         $appointment = Appointment::query()->sole();
-        $appointment->update(['status' => 'cancelled']);
-
         $url = '/en/appointment/'.$appointment->reference;
 
-        $this->get($url)
-            ->assertOk()
-            ->assertDontSee('Add to calendar');
+        foreach (['cancelled', 'completed'] as $status) {
+            $appointment->update(['status' => $status]);
 
-        $this->get($url.'/calendar.ics')->assertNotFound();
+            $this->get($url)->assertOk()->assertDontSee('Add to calendar');
+            $this->get($url.'/calendar.ics')->assertNotFound();
+        }
     }
 }

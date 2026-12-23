@@ -104,7 +104,7 @@ Use only made-up people and your own or freely licensed pictures. Run composer t
 
 ## What you get
 
-- **Online booking.** Real free times from opening hours, breaks and closed days. A two-hour service takes two hours, and the database refuses a booking that overlaps another.
+- **Online booking.** Real free times from opening hours, breaks and closed days. A two-hour service takes two hours, and the database refuses a booking that overlaps another. Visitors can add it to their calendar.
 - **The right person.** Choose who offers a service, and booking shows only them.
 - **Table reservations.** Restaurants show their room, and guests get a table with enough seats.
 - **Price list.** Price and length for every service, shown on the site and while booking.
