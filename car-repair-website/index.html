@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free website for car repair shops and garages</title>
+<meta name="description" content="Free, open source website template for garages and car repair shops: prices, drop-off times online, breakdown note, asks for make, model and number plate. Try the live demo, then install it yourself. MIT licence.">
+<link rel="canonical" href="https://enezmeric.github.io/sectorkit/car-repair-website/">
+<link rel="alternate" hreflang="en" href="https://enezmeric.github.io/sectorkit/car-repair-website/">
+<link rel="alternate" hreflang="tr" href="https://enezmeric.github.io/sectorkit/tr/oto-tamir-sitesi/">
+<link rel="alternate" hreflang="x-default" href="https://enezmeric.github.io/sectorkit/car-repair-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SectorKit">
+<meta property="og:title" content="Free website for car repair shops and garages">
+<meta property="og:description" content="Free, open source website template for garages and car repair shops: prices, drop-off times online, breakdown note, asks for make, model and number plate. Try the live demo, then install it yourself. MIT licence.">
+<meta property="og:url" content="https://enezmeric.github.io/sectorkit/car-repair-website/">
+<meta property="og:image" content="https://enezmeric.github.io/sectorkit/assets/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SectorKit","description":"Free, open source website template for garages and car repair shops: prices, drop-off times online, breakdown note, asks for make, model and number plate. Try the live demo, then install it yourself. MIT licence.","url":"https://enezmeric.github.io/sectorkit/car-repair-website/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","tr"],"license":"https://opensource.org/license/mit","sameAs":"https://github.com/enezmeric/sectorkit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I change the gears?","acceptedAnswer":{"@type":"Answer","text":"Yes. They are the first five services. Change their order in the panel and the lever follows."}},{"@type":"Question","name":"Does it work for a tyre shop or car wash?","acceptedAnswer":{"@type":"Answer","text":"Yes. Change services, photos and texts in the panel. The colours can be changed there too."}},{"@type":"Question","name":"Does it write invoices or keep a parts stock?","acceptedAnswer":{"@type":"Answer","text":"No. It is a website with booking and messages. Use your workshop software for the rest."}}]}]}</script>
+<link rel="icon" href="https://enezmeric.github.io/sectorkit/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="https://enezmeric.github.io/sectorkit/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/assets/site.css?v=519db02d">
+</head>
+<body class="is-car-repair">
+<header class="top wrap">
+<a class="name" href="https://enezmeric.github.io/sectorkit/">SectorKit</a>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/tr/oto-tamir-sitesi/" hreflang="tr" lang="tr">Türkçe</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</header>
+<main>
+<section class="opening"><div class="wrap pack-top">
+<div>
+<h1>Free website for car repair shops and garages</h1>
+<p class="lead">A finished website for an independent garage. Phone number, address and prices come first, and customers book a drop-off time themselves.</p>
+<p class="actions"><a class="button" href="https://enezmeric.github.io/sectorkit/demo/car-repair/en/">Open the demo</a> <a href="https://enezmeric.github.io/sectorkit/demo/car-repair/admin/">Look around the admin panel</a></p>
+</div>
+<div class="shop is-car-repair">
+<p class="sign">Garage</p>
+<div class="awning"></div>
+<a class="window" href="https://enezmeric.github.io/sectorkit/demo/car-repair/en/"><img src="https://enezmeric.github.io/sectorkit/images/car-repair-home.webp" alt="Car repair website: the gears of a black gear lever on orange open the jobs, reverse is for breakdowns" width="1440" height="900"></a>
+</div>
+</div></section>
+
+<section class="wrap block facts">
+<h2>What you get</h2>
+<dl>
+<div><dt>A gear lever as a menu</dt><dd>The first five jobs are the gears. Reverse is for people who have broken down: a tap calls you.</dd></div>
+<div><dt>You know the car beforehand</dt><dd>The booking form asks for make, model, year and number plate. The answer stands next to the time in the panel.</dd></div>
+<div><dt>Honest prices</dt><dd>Write &quot;from 4,500 TL&quot;, a fixed price or nothing at all. Every job has its own length, so the lift is not booked twice.</dd></div>
+<div><dt>Photos on WhatsApp</dt><dd>The button opens a chat with a message already started, so people send the picture of the warning light instead of describing it.</dd></div>
+</dl>
+</section>
+
+<section class="work"><div class="wrap">
+<div>
+<h2>Install it</h2>
+<p>You need PHP 8.3 and Composer. No Node and no database server.</p>
+<pre><code>git clone https://github.com/enezmeric/sectorkit.git
+cd sectorkit
+composer setup
+php artisan sector:use car-repair --force
+php artisan serve</code></pre>
+<p>The site opens at localhost:8000 and the panel at localhost:8000/admin. On your own computer the trial login is admin / admin.</p>
+</div>
+<div>
+<h2>Or let an AI assistant do it</h2>
+<p>Paste this into Claude Code, Codex, Cursor or another assistant that can work on your computer.</p>
+<blockquote>Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the car-repair pack. My garage is called [name], in [city]. We do [jobs with prices], our mechanics are [names], open [hours]. Start the site and tell me what is left to do before it can go live.</blockquote>
+</div>
+</div></section>
+
+<section class="wrap block narrow">
+<h2>Questions</h2>
+<h3>Can I change the gears?</h3>
+<p>Yes. They are the first five services. Change their order in the panel and the lever follows.</p>
+<h3>Does it work for a tyre shop or car wash?</h3>
+<p>Yes. Change services, photos and texts in the panel. The colours can be changed there too.</p>
+<h3>Does it write invoices or keep a parts stock?</h3>
+<p>No. It is a website with booking and messages. Use your workshop software for the rest.</p>
+<h3>What does it cost?</h3>
+<p>Nothing. The code is under the MIT licence, also for client work. You pay only for your own hosting and domain name.</p>
+<h3>Do I need to know how to code?</h3>
+<p>Not for daily use: everything is in the panel. Installing it on a server needs somebody who has done that before. If you never want to think about a server, a hosted website builder suits you better.</p>
+<h2 class="others">More websites</h2>
+<ul>
+<li><a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/restaurant-website/">Free restaurant website with table reservations and menu</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/dentist-website/">Free dentist website with online appointments</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/veterinary-website/">Free website for vets and animal clinics</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a></li>
+<li><a href="https://github.com/enezmeric/sectorkit/issues?q=is%3Aissue+is%3Aopen+label%3A%22sector+pack%22">Build this pack</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot">
+<p>People, addresses and prices in the demos are made up. The photos were made with an image generator.</p>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/">Home</a>
+<a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a>
+<a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a>
+<a href="https://enezmeric.github.io/sectorkit/restaurant-website/">Free restaurant website with table reservations and menu</a>
+<a href="https://enezmeric.github.io/sectorkit/dentist-website/">Free dentist website with online appointments</a>
+<a href="https://enezmeric.github.io/sectorkit/veterinary-website/">Free website for vets and animal clinics</a>
+<a href="https://enezmeric.github.io/sectorkit/car-repair-website/">Free website for car repair shops and garages</a>
+<a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</footer>
+</body>
+</html>
