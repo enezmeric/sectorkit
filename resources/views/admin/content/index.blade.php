@@ -1,4 +1,4 @@
-@php $heading = in_array($type, ['faqs', 'pages'], true) ? __("admin.{$type}") : label($type); @endphp
+@php $heading = in_array($type, ['faqs', 'pages', 'questions'], true) ? __("admin.{$type}") : label($type); @endphp
 <x-admin-layout :title="$heading">
     <x-slot:actions><a class="button" href="{{ route('admin.content.create', $type) }}">{{ __('admin.add_new') }}</a></x-slot>
     @include('admin.partials.search')

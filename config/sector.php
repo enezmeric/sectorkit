@@ -26,6 +26,7 @@ return [
                 'posts' => 'articles',
                 'contact' => 'contact',
                 'appointment' => 'appointment',
+                'quote' => 'quote',
             ],
         ],
         'tr' => [
@@ -36,6 +37,7 @@ return [
                 'posts' => 'yazilar',
                 'contact' => 'iletisim',
                 'appointment' => 'randevu',
+                'quote' => 'teklif',
             ],
         ],
     ],

@@ -17,6 +17,7 @@ class SeoController extends Controller
     {
         $entries = collect(['home', 'services.index', 'team.index', 'posts.index', 'contact'])
             ->when(sector()->has('appointments'), fn ($names) => $names->push('appointment'))
+            ->when(sector()->has('quotes'), fn ($names) => $names->push('quote'))
             ->map(fn (string $name) => ['urls' => $this->urls($name), 'updated' => null]);
 
         foreach (['services.show' => Service::class, 'team.show' => TeamMember::class, 'posts.show' => Post::class, 'pages.show' => Page::class] as $name => $model) {

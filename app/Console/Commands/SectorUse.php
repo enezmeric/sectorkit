@@ -18,7 +18,7 @@ use function Laravel\Prompts\select;
 class SectorUse extends Command
 {
     /** Everything a pack fills or refers to. Admin accounts stay. */
-    private const TABLES = ['appointment_holds', 'appointments', 'messages', 'closures', 'working_hours', 'pages', 'faqs', 'posts', 'team_members', 'services', 'settings'];
+    private const TABLES = ['appointment_holds', 'appointments', 'quotes', 'quote_questions', 'messages', 'closures', 'working_hours', 'pages', 'faqs', 'posts', 'team_members', 'services', 'settings'];
 
     public function handle(Settings $settings): int
     {

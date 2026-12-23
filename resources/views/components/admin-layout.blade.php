@@ -4,10 +4,12 @@
         'inbox' => array_filter([
             ['admin.dashboard', [], __('admin.dashboard'), 0, 'today'],
             sector()->offers('appointments') ? ['admin.appointments.index', [], __('admin.appointments'), App\Models\Appointment::query()->where('status', 'pending')->where('starts_at', '>=', now())->count(), 'calendar'] : null,
+            sector()->offers('quotes') ? ['admin.quotes.index', [], __('admin.quotes'), App\Models\Quote::query()->where('status', 'new')->count(), 'quote'] : null,
             ['admin.messages.index', [], __('admin.messages'), App\Models\Message::query()->whereNull('read_at')->count(), 'message'],
         ]),
         'content' => collect(App\Admin\ContentTypes::all())->keys()
-            ->map(fn ($type) => ['admin.content.index', [$type], in_array($type, ['faqs', 'pages'], true) ? __("admin.{$type}") : label($type), 0, $type])->all(),
+            ->reject(fn ($type) => $type === 'questions' && ! sector()->offers('quotes'))
+            ->map(fn ($type) => ['admin.content.index', [$type], in_array($type, ['faqs', 'pages', 'questions'], true) ? __("admin.{$type}") : label($type), 0, $type])->all(),
         'site' => [
             ['admin.schedule', [], __('admin.schedule'), 0, 'clock'],
             ['admin.settings', [], __('admin.settings_title'), 0, 'settings'],

@@ -113,6 +113,22 @@ return [
         'calendar_download' => 'Add to calendar',
     ],
 
+    'quote' => [
+        'button' => 'Get a quote',
+        'button_short' => 'Quote',
+        'title' => 'Get a quote',
+        'intro' => 'Tell us about the job. We look at it and send you a price.',
+        'what' => 'What do you need?',
+        'any_service' => 'Something else',
+        'about' => 'About the job',
+        'yes' => 'Yes',
+        'no' => 'No',
+        'email_hint' => 'If you would like the price by email.',
+        'note_hint' => 'Anything else that matters for the price.',
+        'send' => 'Send request',
+        'sent' => 'Thank you, we have your request. We will send you a price.',
+    ],
+
     'errors' => [
         '403' => ['title' => 'You cannot open this page', 'text' => 'Your account does not have access.'],
         '404' => ['title' => 'This page does not exist', 'text' => 'It may have moved. You can find everything from the home page.'],

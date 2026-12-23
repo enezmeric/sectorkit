@@ -9,6 +9,8 @@
 
 use App\Models\Appointment;
 use App\Models\Message;
+use App\Models\Quote;
+use App\Models\QuoteQuestion;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\User;
@@ -17,6 +19,7 @@ use Illuminate\Contracts\Console\Kernel as Console;
 use Illuminate\Contracts\Http\Kernel as Http;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
@@ -122,7 +125,11 @@ function fill(): void
     $services = sector()->booksTables() ? collect([null]) : Service::query()->orderBy('position')->get();
     $everybody = TeamMember::query()->bookable()->get();
 
-    foreach ($visitors as $i => $name) {
+    if (sector()->offers('quotes')) {
+        ask_for_quotes($visitors, $services);
+    }
+
+    foreach (sector()->offers('appointments') ? $visitors : [] as $i => $name) {
         $service = $services[$i % $services->count()];
         $people = $service?->offeredBy($everybody) ?? $everybody;
         $member = $people[$i % $people->count()];
@@ -139,6 +146,21 @@ function fill(): void
 
     Message::query()->create(['name' => 'Sam Example', 'email' => 'sam@example.com', 'body' => 'Hello, is there parking nearby?', 'locale' => 'en', 'consented_at' => now()]);
     Message::query()->create(['name' => 'Elif Örnek', 'email' => 'elif@example.com', 'body' => 'Merhaba, cumartesi günü iki kişi için yer var mı?', 'locale' => 'tr', 'consented_at' => now()]);
+}
+
+/** The pack can bring answers for its own questions in demo-quotes.php, one list per visitor. */
+function ask_for_quotes(array $visitors, Collection $services): void
+{
+    $questions = QuoteQuestion::query()->published()->get();
+
+    foreach (require sector()->path('demo-quotes.php') as $i => $demo) {
+        Quote::query()->create([
+            'service_id' => $services[$demo['service'] ?? $i % $services->count()]->id,
+            'answers' => $questions->filter(fn ($question, $n) => isset($demo['answers'][$n]))->map(fn ($question, $n) => $question->answered((string) $demo['answers'][$n]))->values()->all(),
+            'name' => $visitors[$i], 'phone' => "+90 555 000 00 0{$i}", 'email' => "visitor{$i}@example.com", 'locale' => $i % 2 ? 'en' : 'tr', 'consented_at' => now(),
+            'status' => $demo['status'] ?? 'new', 'price' => $demo['price'] ?? null, 'message' => $demo['message'] ?? null, 'offered_at' => isset($demo['price']) ? now() : null,
+        ]);
+    }
 }
 
 /** Address of a page in the copy. "?service=1&with=2" becomes a folder of its own, a chosen time is dropped. */
@@ -203,7 +225,7 @@ function rewrite(string $html, string $folder, string $locale): string
 
     // Forms lead to a note. Fields lose their names, so the browser has nothing to send.
     $html = preg_replace('~<input type="hidden"[^>]*>\s*~', '', $html);
-    $html = preg_replace('~<form\b[^>]*>~', '<form method="get" action="'.$note($locale).'">', $html);
+    $html = preg_replace_callback('~<form\b[^>]*>~', fn (array $match) => '<form method="get" action="'.$note($locale).'"'.(preg_match('~ class="[^"]*"~', $match[0], $class) ? $class[0] : '').'>', $html);
     $html = preg_replace_callback('~<(input|select|textarea|button)\b[^>]*>~', fn (array $match) => str_contains($match[0], 'type="radio"') ? $match[0] : preg_replace('~ name="[^"]*"~', '', $match[0]), $html);
 
     $site = dirname($root, 2);

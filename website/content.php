@@ -10,7 +10,7 @@ return [
     'en' => [
         'path' => '',
         'title' => 'SectorKit: free open source website for local businesses with online booking',
-        'description' => 'Free, open source website for barbers, beauty salons, restaurants, dentists, vets, garages, law firms, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.',
+        'description' => 'Free, open source website for barbers, beauty salons, restaurants, dentists, vets, garages, law firms, movers, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.',
         'headline' => 'A website for your shop, ready to open',
         'lead' => 'SectorKit is a free, open source website for local businesses. Pick your trade and you get a finished site with online booking, a price list and an admin panel. Then put in your own name, photos and prices.',
         'get' => 'Get it on GitHub',
@@ -21,7 +21,8 @@ return [
         'inside_title' => 'What you get',
         'inside' => [
             ['Bookings that cannot overlap', 'Visitors see the times that are really free. A two-hour service blocks two hours, and the database itself refuses a clash.'],
-            ['A panel for the owner', 'Appointments, prices, photos, texts, opening hours, colour and menu. Home page sections can be moved or switched off. It works on a phone.'],
+            ['Quotes for bigger jobs', 'Movers and other trades without a price list ask a few questions instead. You answer from the panel with a price, by email or WhatsApp.'],
+            ['A panel for the owner', 'Appointments, quote requests, prices, photos, texts, opening hours, colour and menu. Home page sections can be moved or switched off. It works on a phone.'],
             ['Two languages', 'English and Turkish, each with its own addresses that search engines understand.'],
             ['Nothing hidden', 'MIT licence, no subscription, no trackers. The visitor side runs without any JavaScript.'],
         ],
@@ -194,6 +195,27 @@ return [
                     ['Can clients upload documents?', 'No, on purpose. The site takes a name, a phone number and a time. Documents belong in a channel made for them.'],
                 ],
             ],
+            'moving-company' => [
+                'slug' => 'moving-company-website',
+                'sign' => 'Movers',
+                'image' => 'moving-company-home.webp',
+                'alt' => 'Moving company website: a house on cardboard brown whose five floors are the services, with a red lift ladder leaning on it',
+                'title' => 'Free website for moving companies with online quotes',
+                'description' => 'Free, open source website template for movers: quote form with floors, lift, rooms and moving day, prices sent from the admin panel by email or WhatsApp. Try the live demo, then install it yourself. MIT licence.',
+                'lead' => 'A finished website for a moving company. Visitors answer a few questions about both homes, and you send them a price from the panel.',
+                'facts' => [
+                    ['A form that asks the right things', 'From where to where, which floors, is there a lift, how many rooms, which day. You can change, add or hide every question in the panel.'],
+                    ['Your price in one step', 'Each request waits in the panel with all its answers. Write a price and a short message, and the customer gets it by email or WhatsApp.'],
+                    ['A house as a menu', 'The first five services are the floors of the house on the home page, with a lift going up outside.'],
+                    ['Nothing gets lost', 'New, price sent, accepted, closed: you see at a glance who is still waiting for you.'],
+                ],
+                'prompt' => 'Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the moving-company pack. My company is called [name], in [city]. We offer [services with prices], open [hours]. Start the site, show me where I change the questions of the quote form, and tell me what is left to do before it can go live.',
+                'faq' => [
+                    ['Does the site work out the price by itself?', 'No. You see the answers and decide. A price that a form guessed is one you may have to argue about on moving day.'],
+                    ['Can visitors send photos?', 'Not through the form. The WhatsApp button opens a chat with a message already started, so they can send a video of the rooms.'],
+                    ['Can I take bookings as well?', 'Yes. Add "appointments" to the modules of the pack, and visitors can also choose a time, for example for a survey.'],
+                ],
+            ],
             'doctor' => [
                 'slug' => 'clinic-website',
                 'sign' => 'Doctor',
@@ -222,7 +244,7 @@ return [
     'tr' => [
         'path' => 'tr/',
         'title' => 'SectorKit: yerel işletmeler için ücretsiz, randevulu, açık kaynak web sitesi',
-        'description' => 'Berber, güzellik salonu, restoran, diş hekimi, veteriner, oto tamirci, hukuk bürosu, klinik ve diğer yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve WhatsApp butonu. Laravel ile yazıldı, Türkçe ve İngilizce. Canlı demoyu deneyin.',
+        'description' => 'Berber, güzellik salonu, restoran, diş hekimi, veteriner, oto tamirci, hukuk bürosu, nakliyat firması, klinik ve diğer yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve WhatsApp butonu. Laravel ile yazıldı, Türkçe ve İngilizce. Canlı demoyu deneyin.',
         'headline' => 'Dükkânınızın sitesi hazır, açmanız yeterli',
         'lead' => 'SectorKit, yerel işletmeler için ücretsiz ve açık kaynak bir web sitesi. Mesleğinizi seçin; internetten randevusu, fiyat listesi ve yönetim paneliyle bitmiş bir siteniz olsun. Sonra kendi adınızı, fotoğraflarınızı ve fiyatlarınızı girin.',
         'get' => 'GitHub\'dan alın',
@@ -233,7 +255,8 @@ return [
         'inside_title' => 'Neler var',
         'inside' => [
             ['Çakışmayan randevular', 'Ziyaretçi gerçekten boş olan saatleri görür. İki saatlik hizmet iki saat yer tutar, çakışan randevuyu veritabanı kabul etmez.'],
-            ['İşletme sahibine panel', 'Randevular, fiyatlar, fotoğraflar, metinler, çalışma saatleri, renk ve menü. Ana sayfa bölümlerinin yeri değişir ya da kapanır. Telefonda da kullanılır.'],
+            ['Büyük işlere teklif', 'Nakliyat gibi fiyat listesi olmayan meslekler bunun yerine birkaç soru sorar. Siz panelden fiyatı yazar, e-postayla ya da WhatsApp\'tan gönderirsiniz.'],
+            ['İşletme sahibine panel', 'Randevular, teklif talepleri, fiyatlar, fotoğraflar, metinler, çalışma saatleri, renk ve menü. Ana sayfa bölümlerinin yeri değişir ya da kapanır. Telefonda da kullanılır.'],
             ['İki dil', 'Türkçe ve İngilizce. Her dilin, arama motorlarının anladığı kendi adresleri var.'],
             ['Gizlisi saklısı yok', 'MIT lisansı; abonelik ve takip kodu yok. Ziyaretçi tarafı hiç JavaScript istemez.'],
         ],
@@ -404,6 +427,27 @@ return [
                     ['Reklam yasağına uygun mu?', 'Demo metinleri ölçülü yazıldı ama son söz meslek kurallarının. Yayınlamadan önce Türkiye Barolar Birliği Reklam Yasağı Yönetmeliği\'ne bakın, gereken yeri değiştirin.'],
                     ['Yazılardaki hukuki bilgiler doğru mu?', 'Genel bilgidir, üslup örneğidir. Yayınlamadan önce kontrol edin ya da kendi yazılarınızla değiştirin.'],
                     ['Müvekkil belge yükleyebilir mi?', 'Hayır, bilerek konmadı. Site ad, telefon ve saat alır. Belgeler bunun için yapılmış bir kanaldan gönderilmeli.'],
+                ],
+            ],
+            'moving-company' => [
+                'slug' => 'nakliyat-firmasi-sitesi',
+                'sign' => 'Nakliyat',
+                'image' => 'moving-company-home-tr.webp',
+                'alt' => 'Nakliyat sitesi: koli rengi zeminde, beş katı beş hizmet olan bir ev ve ona yaslanan kırmızı asansör merdiveni',
+                'title' => 'Ücretsiz nakliyat firması sitesi: internetten teklif',
+                'description' => 'Nakliyat firmaları için ücretsiz, açık kaynak web sitesi: kat, asansör, oda sayısı ve taşınma günü soran teklif formu; fiyatı panelden e-posta ya da WhatsApp ile gönderin. Canlı demoyu deneyin, kendiniz kurun. MIT lisansı.',
+                'lead' => 'Nakliyat firması için bitmiş bir web sitesi. Ziyaretçi iki ev hakkında birkaç soruyu yanıtlar, siz fiyatı panelden gönderirsiniz.',
+                'facts' => [
+                    ['Doğru soruları soran form', 'Nereden nereye, kaçıncı kat, asansör var mı, kaç oda, hangi gün. Her soruyu panelden değiştirebilir, ekleyebilir ya da gizleyebilirsiniz.'],
+                    ['Fiyat tek adımda', 'Her talep, yanıtlarıyla birlikte panelde bekler. Fiyatı ve kısa bir mesajı yazın; müşteri e-postayla ya da WhatsApp\'tan alsın.'],
+                    ['Menü yerine bir ev', 'İlk beş hizmet, ana sayfadaki evin katlarıdır. Dışarıda da bir asansör çıkar.'],
+                    ['Hiçbir talep unutulmaz', 'Yeni, fiyat verildi, kabul edildi, kapandı: Kimin sizi beklediğini bir bakışta görürsünüz.'],
+                ],
+                'prompt' => 'https://github.com/enezmeric/sectorkit adresindeki SectorKit\'i bilgisayarıma kur, önce AGENTS.md dosyasını oku. moving-company paketini kullan. Firmamın adı [ad], yeri [şehir]. Hizmetlerimiz ve fiyatlarımız: [liste], çalışma saatlerimiz [saatler]. Siteyi başlat, teklif formundaki soruları nereden değiştireceğimi göster ve yayına almadan önce ne kaldığını söyle.',
+                'faq' => [
+                    ['Site fiyatı kendisi mi hesaplıyor?', 'Hayır. Yanıtları görür, fiyata siz karar verirsiniz. Formun tahmin ettiği fiyat, taşınma günü tartışma çıkarabilir.'],
+                    ['Ziyaretçi fotoğraf gönderebilir mi?', 'Formdan değil. WhatsApp butonu, mesajı yazılmış bir sohbet açar; odaların videosu oradan gelir.'],
+                    ['Randevu da alabilir miyim?', 'Evet. Paketin modüllerine "appointments" ekleyin; ziyaretçi örneğin keşif için saat de seçebilir.'],
                 ],
             ],
             'doctor' => [

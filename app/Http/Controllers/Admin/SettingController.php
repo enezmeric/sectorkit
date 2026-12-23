@@ -54,7 +54,7 @@ class SettingController extends Controller
     {
         $sections = [];
 
-        foreach (HomeSections::KEYS as $index => $key) {
+        foreach (HomeSections::keys() as $index => $key) {
             $sections[$key] = [
                 'on' => $request->boolean("{$name}.{$key}.on"),
                 'position' => max(1, min(99, $request->integer("{$name}.{$key}.position", $index + 1))),

@@ -22,16 +22,20 @@ class ScheduleController extends Controller
 
     public function update(Request $request, Settings $settings): RedirectResponse
     {
+        $books = sector()->offers('appointments');
+
         $data = $request->validate([
             'days' => ['required', 'array:1,2,3,4,5,6,7'],
             'days.*.opens_at' => ['nullable', 'required_with:days.*.closes_at', 'date_format:H:i'],
             'days.*.closes_at' => ['nullable', 'required_with:days.*.opens_at', 'date_format:H:i', 'after:days.*.opens_at'],
             'days.*.break_starts_at' => ['nullable', 'required_with:days.*.break_ends_at', 'date_format:H:i'],
             'days.*.break_ends_at' => ['nullable', 'required_with:days.*.break_starts_at', 'date_format:H:i', 'after:days.*.break_starts_at'],
-            'slot_minutes' => ['required', 'integer', 'min:5', 'max:240'],
-            'visit_minutes' => ['nullable', 'integer', 'min:5', 'max:600'],
-            'booking_days' => ['required', 'integer', 'min:1', 'max:120'],
-            'booking_notice' => ['required', 'integer', 'min:0', 'max:10080'],
+            ...($books ? [
+                'slot_minutes' => ['required', 'integer', 'min:5', 'max:240'],
+                'visit_minutes' => ['nullable', 'integer', 'min:5', 'max:600'],
+                'booking_days' => ['required', 'integer', 'min:1', 'max:120'],
+                'booking_notice' => ['required', 'integer', 'min:0', 'max:10080'],
+            ] : []),
         ], [], [
             'days.*.opens_at' => __('admin.opens'),
             'days.*.closes_at' => __('admin.closes'),
@@ -47,12 +51,14 @@ class ScheduleController extends Controller
             WorkingHour::query()->updateOrCreate(['weekday' => $weekday], $times);
         }
 
-        $settings->put([
-            'slot_minutes' => (int) $data['slot_minutes'],
-            'visit_minutes' => isset($data['visit_minutes']) ? (int) $data['visit_minutes'] : null,
-            'booking_days' => (int) $data['booking_days'],
-            'booking_notice' => (int) $data['booking_notice'],
-        ]);
+        if ($books) {
+            $settings->put([
+                'slot_minutes' => (int) $data['slot_minutes'],
+                'visit_minutes' => isset($data['visit_minutes']) ? (int) $data['visit_minutes'] : null,
+                'booking_days' => (int) $data['booking_days'],
+                'booking_notice' => (int) $data['booking_notice'],
+            ]);
+        }
 
         return back()->with('status', __('admin.saved'));
     }

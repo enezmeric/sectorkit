@@ -42,7 +42,12 @@ Panelin ve e-postaların metinleri de değişebilir: yalnız değiştirdiğiniz 
 
 ## Modüller
 
-Şimdilik tek modül `appointments`. Kaldırırsanız randevu sayfaları, düğmeleri ve paneldeki bölüm kaybolur.
+Paket, ziyaretçinin internetten ne yapabileceğini söyler. İlk yazılan, üst menüdeki düğmeyi alır.
+
+- `appointments`: Ziyaretçi boş bir saat seçer.
+- `quotes`: Ziyaretçi işi anlatır, ne tutacağını sorar. Nakliyat gibi fiyat listesi olmayan işler için.
+
+Birini, ikisini ya da hiçbirini kullanabilirsiniz. Yazmadığınızın sayfası, düğmesi ve paneldeki bölümü olmaz.
 
 ## Fiyat ve süre
 
@@ -59,6 +64,28 @@ Bir hizmeti herkes yapmıyorsa yapanların adını `by` içine yazın, örneğin
 ## Kendi randevu sorunuz
 
 `booking_question` (her dilde metin) ve `booking_question_required` ayarları randevu formuna bir soru ekler. Veteriner hangi hayvanın geldiğini sorar. Yanıt panelde randevunun yanında durur, işletme sahibi soruyu değiştirebilir.
+
+## Teklif formu
+
+`quotes` ile form; hizmeti, sizin sorularınızı, ad ve telefonu sorar. Soruları `content.php` içinde `questions` altına yazın:
+
+```php
+'questions' => [
+    [
+        'question' => ['en' => 'How much is there?', 'tr' => 'Ne kadar eşya var?'],
+        'hint' => ['en' => 'A guess is fine', 'tr' => 'Tahmini de olur'],
+        'kind' => 'choice',
+        'choices' => ['en' => "One room\nTwo rooms", 'tr' => "1+0\n1+1"],
+        'is_required' => true,
+    ],
+],
+```
+
+`kind` şunlardan biridir: `text` (yazmazsanız bu), `long`, `number`, `date`, `yes_no`, `choice`. Seçenekleri her satıra bir tane, her dilde aynı sırayla yazın. Yalnız fiyatı değiştiren şeyi sorun: İlçe yeter, açık adres sonra da alınır.
+
+İşletme sahibi her talebi panelde görür, fiyatı yazar; ziyaretçi fiyatı e-postayla ya da WhatsApp'tan alır. Sorular "Teklif formu" sayfasından değiştirilebilir.
+
+Proje sitesindeki canlı demo için `demo-quotes.php` dosyasına birkaç uydurma talep ekleyin; örnek: [nakliyat paketi](../sectors/moving-company/demo-quotes.php).
 
 ## Acil durumlar
 
@@ -91,7 +118,7 @@ Bir hizmeti herkes yapmıyorsa yapanların adını `by` içine yazın, örneğin
 
 ## İyi bir paket
 
-Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Güzellik salonu, her bakım için bir tane, on ojeli tırnakla açılıyor. Restoran salonunu yukarıdan gösteriyor, her masaya tıklanabiliyor. Diş hekimi otuz iki dişli bir gülüşle açılıyor. Veterinerde hayvanlar yan yana duruyor, sayfada pati izleri var. Oto tamircide vites kolu işleri açıyor, geri vites atölyeyi arıyor. Hukuk bürosu sözleşme gibi okunuyor, maddeleri numaralı, sarı bir işaret kalemi var. Fırının ihtiyacı başka.
+Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Güzellik salonu, her bakım için bir tane, on ojeli tırnakla açılıyor. Restoran salonunu yukarıdan gösteriyor, her masaya tıklanabiliyor. Diş hekimi otuz iki dişli bir gülüşle açılıyor. Veterinerde hayvanlar yan yana duruyor, sayfada pati izleri var. Oto tamircide vites kolu işleri açıyor, geri vites atölyeyi arıyor. Hukuk bürosu sözleşme gibi okunuyor, maddeleri numaralı, sarı bir işaret kalemi var. Nakliyat firması, her hizmete bir kat düşen bir ev; asansörü dışarıdan çıkıyor. Fırının ihtiyacı başka.
 
 ## Proje sitesinde
 

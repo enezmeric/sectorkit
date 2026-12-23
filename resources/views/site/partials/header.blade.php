@@ -22,8 +22,8 @@
         </nav>
         <div class="header-end">
             @include('site.partials.languages')
-            @if (sector()->has('appointments'))
-                <a class="button" href="{{ lroute('appointment') }}"><span class="on-wide">{{ label('book') }}</span><span class="on-phone">{{ label('book_short') }}</span></a>
+            @if ($action = sector()->actions()[0] ?? null)
+                <a class="button" href="{{ $action['url'] }}"><span class="on-wide">{{ $action['text'] }}</span><span class="on-phone">{{ $action['short'] }}</span></a>
             @endif
         </div>
         <details class="menu">

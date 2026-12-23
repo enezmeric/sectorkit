@@ -2,8 +2,8 @@
     <div class="hero-text">
         <h1>{{ setting('name', config('app.name')) }}</h1>
         <p class="lead">{{ setting('intro') }}</p>
-        @if (sector()->has('appointments'))
-            <p class="actions"><a class="button" href="{{ lroute('appointment') }}">{{ label('book') }}</a></p>
+        @if (sector()->actions())
+            <p class="actions">@foreach (sector()->actions() as $action)<a class="button" href="{{ $action['url'] }}">{{ $action['text'] }}</a>@endforeach</p>
         @endif
     </div>
     @if (setting('cover_image'))

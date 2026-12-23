@@ -4,9 +4,9 @@
             <h1>{{ $service->t('title') }}</h1>
             <p class="lead">{{ $service->t('summary') }}</p>
             <p class="actions">
-                @if (sector()->has('appointments'))<a class="button" href="{{ lroute('appointment', ['service' => $service->id]) }}">{{ label('book') }}</a>@endif
+                @foreach (sector()->actions($service) as $action)<a class="button" href="{{ $action['url'] }}">{{ $action['text'] }}</a>@endforeach
                 @if ($service->t('price'))<strong class="price">{{ $service->t('price') }}</strong>@endif
-                @if ($service->duration)<span class="muted">{{ label('minutes', ['count' => $service->duration]) }}</span>@endif
+                @if ($service->duration && sector()->offers('appointments'))<span class="muted">{{ label('minutes', ['count' => $service->duration]) }}</span>@endif
             </p>
             @if ($people->isNotEmpty())
                 <p class="muted done-by">{{ label('done_by') }} @foreach ($people as $person)<a href="{{ lroute('team.show', $person->t('slug')) }}">{{ $person->name }}</a>@if (! $loop->last), @endif @endforeach</p>

@@ -37,6 +37,13 @@
             @include('admin.partials.appointment-rows', ['appointments' => $pending])
         </section>
     @endif
+    @if (sector()->offers('quotes'))
+        <section>
+            <h2>{{ __('admin.quotes_title') }}</h2>
+            @if ($quotes->isEmpty())<p class="muted">{{ __('admin.quotes_empty') }}</p>@endif
+            @include('admin.partials.quote-rows')
+        </section>
+    @endif
     <section>
         <h2>{{ __('admin.unread_title') }}</h2>
         @if ($unread->isEmpty())<p class="muted">{{ __('admin.unread_empty') }}</p>@endif
