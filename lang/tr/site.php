@@ -5,6 +5,7 @@ return [
     'language' => 'Dil',
     'whatsapp' => 'WhatsApp\'tan yazın',
     'closing' => ['title' => 'Görüşelim mi?', 'text' => 'İnternetten bir saat seçin ya da bizi arayın.'],
+    'urgent' => ['title' => 'Acil mi?', 'text' => 'İnternetten randevu almayın, bizi arayın.'],
     'skip' => 'İçeriğe geç',
     'menu' => 'Menü',
     'home' => 'Ana sayfa',

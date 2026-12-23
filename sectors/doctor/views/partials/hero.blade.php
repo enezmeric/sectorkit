@@ -16,4 +16,4 @@
         </div>
     </div>
 </section>
-<p class="emergency"><span class="wrap">{{ label('emergency') }}</span></p>
+@include('site.partials.urgent')

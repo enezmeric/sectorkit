@@ -56,6 +56,10 @@ Bir hizmeti herkes yapmıyorsa yapanların adını `by` içine yazın, örneğin
 
 `sector.php` içindeki `'booking' => 'tables'` randevuyu masa rezervasyonuna çevirir: ziyaretçi kaç kişi olduğunu söyler, hizmet seçmeden yeterince büyük bir masa alır. Ekip kayıtları masalardır, her birinin sandalye sayısı `seats` alanındadır. `visit_minutes` ayarı masanın ne kadar ayrılacağını belirler.
 
+## Acil durumlar
+
+`'urgent' => true` pakete "Acil durumda 112'yi arayın" gibi bir not ekler, `'urgent' => 'call'` yanına telefon numarasını da koyar. Metni `urgent.title` ve `urgent.text` etiketlerine yazın, yerine `@include('site.partials.urgent')` koyun. İşletme sahibi notu değiştirebilir ya da kapatabilir.
+
 ## Arama motorları
 
 `schema_type`, schema.org'daki bir türdür. `schema` altındaki bir fonksiyon buna bilgi ekleyebilir:
@@ -83,7 +87,7 @@ Bir hizmeti herkes yapmıyorsa yapanların adını `by` içine yazın, örneğin
 
 ## İyi bir paket
 
-Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Güzellik salonu, her bakım için bir tane, on ojeli tırnakla açılıyor. Restoran salonunu yukarıdan gösteriyor, her masaya tıklanabiliyor. Hukuk bürosunun ihtiyacı başka.
+Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Güzellik salonu, her bakım için bir tane, on ojeli tırnakla açılıyor. Restoran salonunu yukarıdan gösteriyor, her masaya tıklanabiliyor. Diş hekimi otuz iki dişli bir gülüşle açılıyor. Hukuk bürosunun ihtiyacı başka.
 
 ## Proje sitesinde
 
