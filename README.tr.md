@@ -1,6 +1,6 @@
 # SectorKit
 
-**Yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve hazır sektör paketleri. Şimdilik berber, kuaför ve güzellik salonu, restoran, diş hekimi, veteriner, doktor ve klinikler için. Laravel ile yazıldı. Türkçe ve İngilizce.**
+**Yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve hazır sektör paketleri. Şimdilik berber, kuaför ve güzellik salonu, restoran, diş hekimi, veteriner, oto tamirci, doktor ve klinikler için. Laravel ile yazıldı. Türkçe ve İngilizce.**
 
 **[Canlı demoyu deneyin](https://enezmeric.github.io/sectorkit/tr/)** · [English](README.md) · [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md) · [Katkı verin](CONTRIBUTING.md)
 
@@ -9,6 +9,8 @@
 | ![Berber paketinin ana sayfası: çalışan berber, çizgili direk, randevu düğmesi](docs/images/barber-home-tr.webp) | ![Güzellik salonu paketinin ana sayfası: her bakım için bir tane, on ojeli tırnak](docs/images/salon-home-tr.webp) | ![Doktor ve klinik paketinin ana sayfası](docs/images/home-tr.webp) |
 | **Restoran sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/restaurant/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/restaurant/admin-tr/)** | **Diş hekimi sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/dentist/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/dentist/admin-tr/)** | **Veteriner sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/veterinarian/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/veterinarian/admin-tr/)** |
 | ![Restoran paketinin ana sayfası: yukarıdan görünen yedi masa](docs/images/restaurant-home-tr.webp) | ![Diş hekimi paketinin ana sayfası: otuz iki dişli kocaman bir gülüş](docs/images/dentist-home-tr.webp) | ![Veteriner paketinin ana sayfası: çoban köpeğinden muhabbet kuşuna yan yana hayvanlar](docs/images/veterinarian-home-tr.webp) |
+| **Oto tamir sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/car-repair/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/car-repair/admin-tr/)** | | |
+| ![Oto tamir paketinin ana sayfası: vitesleri işleri açan bir vites kolu](docs/images/car-repair-home-tr.webp) | | |
 
 **Kurduğunuzda bu siteyi elde edersiniz**; örnek içerikle dolu gelir, panelden kendinizinkiyle değiştirirsiniz. Kişiler, adresler ve telefonlar uydurmadır, fotoğraflar yapay zekâyla üretildi.
 
@@ -33,6 +35,8 @@ Panel Türkçe de kullanılır.
 
 <img src="docs/images/veterinarian-full.webp" width="560" alt="Veteriner ana sayfasının tamamı"> <img src="docs/images/veterinarian-phone.webp" width="230" alt="Telefonda veteriner ana sayfası">
 
+<img src="docs/images/car-repair-full.webp" width="560" alt="Oto tamir ana sayfasının tamamı"> <img src="docs/images/car-repair-phone.webp" width="230" alt="Telefonda oto tamir ana sayfası">
+
 <img src="docs/images/home-full.webp" width="560" alt="Ana sayfanın tamamı"> <img src="docs/images/phone.webp" width="230" alt="Telefonda ana sayfa"> <img src="docs/images/phone-panel.webp" width="230" alt="Telefonda yönetim paneli">
 
 </details>
@@ -54,7 +58,7 @@ composer setup
 php artisan serve
 ```
 
-`composer setup` doktor paketiyle başlar. Başka bir paket için, örneğin `barber`, `beauty-salon`, `restaurant`, `dentist` ya da `veterinarian`, bir kez şunu çalıştırın:
+`composer setup` doktor paketiyle başlar. Başka bir paket için, örneğin `barber`, `beauty-salon`, `restaurant`, `dentist`, `veterinarian` ya da `car-repair`, bir kez şunu çalıştırın:
 
 ```bash
 php artisan sector:use barber
@@ -121,8 +125,9 @@ Paket tek bir klasördür: metinler, örnek içerik, fotoğraflar, renkler ve is
 | [Restoran / kafe](sectors/restaurant): masaları seçilen salon planı, bölümlü menü | Hazır |
 | [Diş hekimi](sectors/dentist): otuz iki diş, diş ağrısı notu, seans sayıları | Hazır |
 | [Veteriner](sectors/veterinarian): yan yana hayvanlar, acil notu, hangi hayvanın geldiğini sorar | Hazır |
+| [Oto tamirci](sectors/car-repair): vites kolu, yolda kalanlar için not, marka, model ve plaka sorusu | Hazır |
 | [Doktor / klinik](sectors/doctor): ilk boş saatler, acil durum notu | Hazır |
-| Hukuk bürosu, tamirci, fırın, sizinki? | [Katkıya açık](https://github.com/enezmeric/sectorkit/issues) |
+| Hukuk bürosu, fırın, terzi, sizinki? | [Katkıya açık](https://github.com/enezmeric/sectorkit/issues) |
 
 ```bash
 php artisan sector:use barber    # paketi değiştirir, şu anki içeriğin yerine geçer
@@ -164,4 +169,4 @@ Yeni paketler, çeviriler, düzeltmeler ve tasarım fikirleri bekliyoruz; ilk ke
 
 ## Lisans
 
-[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk, Hanken Grotesk, Sofia Sans, Sansita, Baloo 2 ve Coustard yazı tipleri SIL Open Font License ile gelir.
+[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk, Hanken Grotesk, Sofia Sans, Sansita, Baloo 2, Coustard ve Saira Condensed yazı tipleri SIL Open Font License ile gelir.
