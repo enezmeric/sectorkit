@@ -1,0 +1,96 @@
+/* Law firm. The site is a contract: numbered articles, black on white, one yellow highlighter. */
+
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-ext.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
+
+:root {
+  --ink: #16161a;
+  --muted: #55555c;
+  --line: #c9c9cc;
+  --wash: #fff;
+  --marker: #ffe94a;
+  --brand: #16161a;
+  --brand-strong: #000;
+  --deep: #16161a;
+  --radius: 0px;
+  --display: "Newsreader", "Times New Roman", serif;
+}
+
+h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -.01em; }
+.brand { font-weight: 400; font-size: 1.45rem; }
+.header { border-bottom: 1px solid var(--ink); }
+.nav a:hover, .nav a[aria-current] { border-bottom-color: transparent; background: linear-gradient(transparent 45%, var(--marker) 45%, var(--marker) 90%, transparent 90%); }
+
+.contract { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem); }
+.contract h1 { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.8rem); }
+.contract-place { color: var(--muted); }
+.small-print { margin-top: clamp(1.5rem, 4vw, 3rem); font-family: var(--display); line-height: 1.02; letter-spacing: -.015em; text-wrap: pretty; }
+.size-0 { font-size: .85rem; letter-spacing: 0; }
+.size-1 { font-size: 1.05rem; letter-spacing: 0; }
+.size-2 { font-size: clamp(1.2rem, 1.1rem + .4vw, 1.45rem); }
+.size-3 { font-size: clamp(1.4rem, 1.2rem + .9vw, 2rem); }
+.size-4 { font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.75rem); }
+.size-5 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.7rem); }
+.size-6 { font-size: clamp(2.2rem, 1.35rem + 3.6vw, 4.9rem); }
+.size-7 { font-size: clamp(2.6rem, 1.4rem + 5vw, 6.3rem); }
+.size-8 { font-size: clamp(3rem, 1.5rem + 6.6vw, 7.8rem); }
+.size-9 { font-size: clamp(3.4rem, 1.5rem + 8.4vw, 9.4rem); }
+.is-marked { padding: 0 .06em; background: linear-gradient(transparent 22%, var(--marker) 22%, var(--marker) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.contract .actions { margin-top: clamp(1.75rem, 4vw, 3rem); }
+.contract-phone { color: inherit; font-weight: 600; font-variant-numeric: tabular-nums; }
+.status::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .55rem; border: 1.5px solid var(--ink); border-radius: 50%; }
+.status.is-open::before { background: var(--ink); }
+
+.urgent { background: none; border-block: 1px solid var(--ink); padding-block: 1.25rem; }
+.urgent .wrap { gap: .4rem 1.75rem; flex-wrap: nowrap; }
+.urgent strong { font: 400 1.55rem/1.15 var(--display); white-space: nowrap; }
+.urgent p { flex: 1; order: 1; max-width: 46em; }
+.urgent-phone { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Every section of the home page is an article. The numbers follow the order the owner chose. */
+main { counter-reset: article; }
+.next-section, .section { counter-increment: article; counter-reset: clause; }
+.section-head h2::before, .section > .is-even > h2::before, .place .split > :first-child > h2:first-child::before, .next > h2::before {
+  content: "Article " counter(article); display: block; margin-bottom: .5rem;
+  font: 600 .95rem/1.3 var(--body); letter-spacing: 0; color: var(--muted);
+}
+:lang(tr) .section-head h2::before, :lang(tr) .section > .is-even > h2::before, :lang(tr) .place .split > :first-child > h2:first-child::before, :lang(tr) .next > h2::before { content: "Madde " counter(article); }
+.section { border-top: 1px solid var(--ink); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.section.wrap { border-top: 0; position: relative; }
+.section.wrap::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; border-top: 1px solid var(--ink); transform: translateX(-50%); }
+main { overflow-x: clip; }
+.section-head h2, .section h2 { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 3rem); }
+
+.next-section { padding-block: clamp(2rem, 4vw, 3rem); }
+.next { padding: 0; }
+.next > h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); }
+
+.clauses { counter-reset: clause; }
+.clauses li { counter-increment: clause; border-top: 1px solid var(--line); }
+.clauses li:last-child { border-bottom: 1px solid var(--line); }
+.clauses a { display: grid; grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 6fr); gap: .25rem 1.25rem; align-items: baseline; padding-block: 1.1rem; color: inherit; text-decoration: none; }
+.clauses a::before { content: counter(article) "." counter(clause); color: var(--muted); font-variant-numeric: tabular-nums; }
+.page .clauses a::before { content: counter(clause) "."; }
+.clause-name { font: 400 clamp(1.4rem, 1.2rem + .9vw, 1.95rem)/1.15 var(--display); }
+.clauses a:hover .clause-name { background: linear-gradient(transparent 18%, var(--marker) 18%, var(--marker) 92%, transparent 92%); justify-self: start; }
+.clauses .price { grid-column: 3; }
+
+.members { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 22rem)); }
+.member { background: none; padding: 0; }
+.member-name { font-weight: 400; font-size: 1.5rem; }
+.posts h3 { font-size: 1.5rem; }
+.closing { background: var(--marker); }
+.closing, .closing p, .closing .closing-phone { color: var(--ink); }
+.closing-phone { font-weight: 400; }
+.closing .button { background: var(--ink); color: #fff; }
+.closing .wrap::after { content: "×"; display: block; width: min(100%, 22rem); margin-top: 3rem; border-bottom: 1.5px solid var(--ink); font: 400 1.8rem/1.2 var(--display); }
+.closing :focus-visible { outline-color: var(--ink); }
+
+@media (max-width: 60rem) {
+  .urgent .wrap { flex-wrap: wrap; }
+  .urgent p { flex-basis: 100%; }
+}
+@media (max-width: 48rem) {
+  .clauses a { grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .clause-text, .clauses .price { grid-column: 2; }
+}
