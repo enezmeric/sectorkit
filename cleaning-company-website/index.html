@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free website for cleaning companies with online quotes</title>
+<meta name="description" content="Free, open source website template for cleaning companies: quote form with square metres, how often and how dirty, prices sent from the admin panel by email or WhatsApp. Try the live demo, then install it yourself. MIT licence.">
+<link rel="canonical" href="https://enezmeric.github.io/sectorkit/cleaning-company-website/">
+<link rel="alternate" hreflang="en" href="https://enezmeric.github.io/sectorkit/cleaning-company-website/">
+<link rel="alternate" hreflang="tr" href="https://enezmeric.github.io/sectorkit/tr/temizlik-sirketi-sitesi/">
+<link rel="alternate" hreflang="x-default" href="https://enezmeric.github.io/sectorkit/cleaning-company-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SectorKit">
+<meta property="og:title" content="Free website for cleaning companies with online quotes">
+<meta property="og:description" content="Free, open source website template for cleaning companies: quote form with square metres, how often and how dirty, prices sent from the admin panel by email or WhatsApp. Try the live demo, then install it yourself. MIT licence.">
+<meta property="og:url" content="https://enezmeric.github.io/sectorkit/cleaning-company-website/">
+<meta property="og:image" content="https://enezmeric.github.io/sectorkit/assets/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SectorKit","description":"Free, open source website template for cleaning companies: quote form with square metres, how often and how dirty, prices sent from the admin panel by email or WhatsApp. Try the live demo, then install it yourself. MIT licence.","url":"https://enezmeric.github.io/sectorkit/cleaning-company-website/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","tr"],"license":"https://opensource.org/license/mit","sameAs":"https://github.com/enezmeric/sectorkit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which photo works under the dust?","acceptedAnswer":{"@type":"Answer","text":"A bright one, for example a room with a large window. The name is cut out of the dust, so it takes its colours from the picture."}},{"@type":"Question","name":"Can customers book a weekly cleaning by themselves?","acceptedAnswer":{"@type":"Answer","text":"They can ask for it. The form has \"every week\" as an answer, and you agree on the day when you send the price."}},{"@type":"Question","name":"Can I show fixed prices?","acceptedAnswer":{"@type":"Answer","text":"Yes. Write \"from 2,400 TL\", a price per square metre or nothing at all next to each service."}}]}]}</script>
+<link rel="icon" href="https://enezmeric.github.io/sectorkit/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="https://enezmeric.github.io/sectorkit/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/assets/site.css?v=81d446e6">
+</head>
+<body class="is-cleaning-company">
+<header class="top wrap">
+<a class="name" href="https://enezmeric.github.io/sectorkit/">SectorKit</a>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/tr/temizlik-sirketi-sitesi/" hreflang="tr" lang="tr">Türkçe</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</header>
+<main>
+<section class="opening"><div class="wrap pack-top">
+<div>
+<h1>Free website for cleaning companies with online quotes</h1>
+<p class="lead">A finished website for a cleaning company. Visitors tell you the size, how often and how bad it is, and you answer with one price.</p>
+<p class="actions"><a class="button" href="https://enezmeric.github.io/sectorkit/demo/cleaning-company/en/">Open the demo</a> <a href="https://enezmeric.github.io/sectorkit/demo/cleaning-company/admin/">Look around the admin panel</a></p>
+</div>
+<div class="shop is-cleaning-company">
+<p class="sign">Cleaners</p>
+<div class="awning"></div>
+<a class="window" href="https://enezmeric.github.io/sectorkit/demo/cleaning-company/en/"><img src="https://enezmeric.github.io/sectorkit/images/cleaning-company-home.webp" alt="Cleaning company website: a dusty window with the name Zero Dust wiped into it and a yellow squeegee pulling a clean stripe" width="1440" height="900"></a>
+</div>
+</div></section>
+
+<section class="wrap block facts">
+<h2>What you get</h2>
+<dl>
+<div><dt>Your name, wiped into the dust</dt><dd>The home page starts with your own photo under a layer of dust. Your name and one stripe are already clean.</dd></div>
+<div><dt>The questions you ask on the phone anyway</dt><dd>Square metres, how often, builders or an ordinary week, pets, water and electricity. Change them in the panel.</dd></div>
+<div><dt>Your price in one step</dt><dd>Each request waits in the panel with all its answers. Write a price and a short message, and the customer gets it by email or WhatsApp.</dd></div>
+<div><dt>Jobs as a pile of cloths</dt><dd>Every service has a colour, a photo and a starting price. The order is up to you.</dd></div>
+</dl>
+</section>
+
+<section class="work"><div class="wrap">
+<div>
+<h2>Install it</h2>
+<p>You need PHP 8.3 and Composer. No Node and no database server.</p>
+<pre><code>git clone https://github.com/enezmeric/sectorkit.git
+cd sectorkit
+composer setup
+php artisan sector:use cleaning-company --force
+php artisan serve</code></pre>
+<p>The site opens at localhost:8000 and the panel at localhost:8000/admin. On your own computer the trial login is admin / admin.</p>
+</div>
+<div>
+<h2>Or let an AI assistant do it</h2>
+<p>Paste this into Claude Code, Codex, Cursor or another assistant that can work on your computer.</p>
+<blockquote>Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the cleaning-company pack. My company is called [name], in [city]. We offer [services with prices], open [hours]. Start the site, show me where I change the cover photo and the questions of the quote form, and tell me what is left to do before it can go live.</blockquote>
+</div>
+</div></section>
+
+<section class="wrap block narrow">
+<h2>Questions</h2>
+<h3>Which photo works under the dust?</h3>
+<p>A bright one, for example a room with a large window. The name is cut out of the dust, so it takes its colours from the picture.</p>
+<h3>Can customers book a weekly cleaning by themselves?</h3>
+<p>They can ask for it. The form has &quot;every week&quot; as an answer, and you agree on the day when you send the price.</p>
+<h3>Can I show fixed prices?</h3>
+<p>Yes. Write &quot;from 2,400 TL&quot;, a price per square metre or nothing at all next to each service.</p>
+<h3>What does it cost?</h3>
+<p>Nothing. The code is under the MIT licence, also for client work. You pay only for your own hosting and domain name.</p>
+<h3>Do I need to know how to code?</h3>
+<p>Not for daily use: everything is in the panel. Installing it on a server needs somebody who has done that before. If you never want to think about a server, a hosted website builder suits you better.</p>
+<h2 class="others">More websites</h2>
+<ul>
+<li><a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/restaurant-website/">Free restaurant website with table reservations and menu</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/dentist-website/">Free dentist website with online appointments</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/veterinary-website/">Free website for vets and animal clinics</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/car-repair-website/">Free website for car repair shops and garages</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/law-firm-website/">Free website for lawyers and small law firms</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/moving-company-website/">Free website for moving companies with online quotes</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a></li>
+<li><a href="https://github.com/enezmeric/sectorkit/issues?q=is%3Aissue+is%3Aopen+label%3A%22sector+pack%22">Build this pack</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot">
+<p>People, addresses and prices in the demos are made up. The photos were made with an image generator.</p>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/">Home</a>
+<a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a>
+<a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a>
+<a href="https://enezmeric.github.io/sectorkit/restaurant-website/">Free restaurant website with table reservations and menu</a>
+<a href="https://enezmeric.github.io/sectorkit/dentist-website/">Free dentist website with online appointments</a>
+<a href="https://enezmeric.github.io/sectorkit/veterinary-website/">Free website for vets and animal clinics</a>
+<a href="https://enezmeric.github.io/sectorkit/car-repair-website/">Free website for car repair shops and garages</a>
+<a href="https://enezmeric.github.io/sectorkit/law-firm-website/">Free website for lawyers and small law firms</a>
+<a href="https://enezmeric.github.io/sectorkit/moving-company-website/">Free website for moving companies with online quotes</a>
+<a href="https://enezmeric.github.io/sectorkit/cleaning-company-website/">Free website for cleaning companies with online quotes</a>
+<a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</footer>
+</body>
+</html>
