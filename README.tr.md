@@ -172,4 +172,4 @@ Yeni paketler, çeviriler, düzeltmeler ve tasarım fikirleri bekliyoruz; ilk ke
 
 ## Lisans
 
-[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk, Hanken Grotesk, Sofia Sans, Sansita, Baloo 2, Coustard, Saira Condensed ve Newsreader yazı tipleri SIL Open Font License ile gelir.
+[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk, Hanken Grotesk, Sofia Sans, Yeseva One, Sansita, Baloo 2, Coustard, Saira Condensed ve Newsreader yazı tipleri SIL Open Font License ile gelir.

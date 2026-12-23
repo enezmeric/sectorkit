@@ -172,4 +172,4 @@ New packs, translations, fixes and design ideas are all welcome, first-timers in
 
 ## License
 
-[MIT](LICENSE). Use it for clients and commercial work. The demo photos may be used as well, they show nobody real. The fonts, Familjen Grotesk, Hanken Grotesk, Sofia Sans, Sansita, Baloo 2, Coustard, Saira Condensed and Newsreader, are under the SIL Open Font License.
+[MIT](LICENSE). Use it for clients and commercial work. The demo photos may be used as well, they show nobody real. The fonts, Familjen Grotesk, Hanken Grotesk, Sofia Sans, Yeseva One, Sansita, Baloo 2, Coustard, Saira Condensed and Newsreader, are under the SIL Open Font License.
