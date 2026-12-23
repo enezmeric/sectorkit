@@ -10,7 +10,7 @@ return [
     'en' => [
         'path' => '',
         'title' => 'SectorKit: free open source website for local businesses with online booking',
-        'description' => 'Free, open source website for barbers, beauty salons, restaurants, dentists, vets, garages, law firms, movers, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.',
+        'description' => 'Free, open source website for barbers, beauty salons, restaurants, dentists, vets, garages, law firms, movers, cleaners, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.',
         'headline' => 'A website for your shop, ready to open',
         'lead' => 'SectorKit is a free, open source website for local businesses. Pick your trade and you get a finished site with online booking, a price list and an admin panel. Then put in your own name, photos and prices.',
         'get' => 'Get it on GitHub',
@@ -216,6 +216,27 @@ return [
                     ['Can I take bookings as well?', 'Yes. Add "appointments" to the modules of the pack, and visitors can also choose a time, for example for a survey.'],
                 ],
             ],
+            'cleaning-company' => [
+                'slug' => 'cleaning-company-website',
+                'sign' => 'Cleaners',
+                'image' => 'cleaning-company-home.webp',
+                'alt' => 'Cleaning company website: a dusty window with the name Zero Dust wiped into it and a yellow squeegee pulling a clean stripe',
+                'title' => 'Free website for cleaning companies with online quotes',
+                'description' => 'Free, open source website template for cleaning companies: quote form with square metres, how often and how dirty, prices sent from the admin panel by email or WhatsApp. Try the live demo, then install it yourself. MIT licence.',
+                'lead' => 'A finished website for a cleaning company. Visitors tell you the size, how often and how bad it is, and you answer with one price.',
+                'facts' => [
+                    ['Your name, wiped into the dust', 'The home page starts with your own photo under a layer of dust. Your name and one stripe are already clean.'],
+                    ['The questions you ask on the phone anyway', 'Square metres, how often, builders or an ordinary week, pets, water and electricity. Change them in the panel.'],
+                    ['Your price in one step', 'Each request waits in the panel with all its answers. Write a price and a short message, and the customer gets it by email or WhatsApp.'],
+                    ['Jobs as a pile of cloths', 'Every service has a colour, a photo and a starting price. The order is up to you.'],
+                ],
+                'prompt' => 'Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the cleaning-company pack. My company is called [name], in [city]. We offer [services with prices], open [hours]. Start the site, show me where I change the cover photo and the questions of the quote form, and tell me what is left to do before it can go live.',
+                'faq' => [
+                    ['Which photo works under the dust?', 'A bright one, for example a room with a large window. The name is cut out of the dust, so it takes its colours from the picture.'],
+                    ['Can customers book a weekly cleaning by themselves?', 'They can ask for it. The form has "every week" as an answer, and you agree on the day when you send the price.'],
+                    ['Can I show fixed prices?', 'Yes. Write "from 2,400 TL", a price per square metre or nothing at all next to each service.'],
+                ],
+            ],
             'doctor' => [
                 'slug' => 'clinic-website',
                 'sign' => 'Doctor',
@@ -244,7 +265,7 @@ return [
     'tr' => [
         'path' => 'tr/',
         'title' => 'SectorKit: yerel işletmeler için ücretsiz, randevulu, açık kaynak web sitesi',
-        'description' => 'Berber, güzellik salonu, restoran, diş hekimi, veteriner, oto tamirci, hukuk bürosu, nakliyat firması, klinik ve diğer yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve WhatsApp butonu. Laravel ile yazıldı, Türkçe ve İngilizce. Canlı demoyu deneyin.',
+        'description' => 'Berber, güzellik salonu, restoran, diş hekimi, veteriner, oto tamirci, hukuk bürosu, nakliyat firması, temizlik şirketi, klinik ve diğer yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve WhatsApp butonu. Laravel ile yazıldı, Türkçe ve İngilizce. Canlı demoyu deneyin.',
         'headline' => 'Dükkânınızın sitesi hazır, açmanız yeterli',
         'lead' => 'SectorKit, yerel işletmeler için ücretsiz ve açık kaynak bir web sitesi. Mesleğinizi seçin; internetten randevusu, fiyat listesi ve yönetim paneliyle bitmiş bir siteniz olsun. Sonra kendi adınızı, fotoğraflarınızı ve fiyatlarınızı girin.',
         'get' => 'GitHub\'dan alın',
@@ -448,6 +469,27 @@ return [
                     ['Site fiyatı kendisi mi hesaplıyor?', 'Hayır. Yanıtları görür, fiyata siz karar verirsiniz. Formun tahmin ettiği fiyat, taşınma günü tartışma çıkarabilir.'],
                     ['Ziyaretçi fotoğraf gönderebilir mi?', 'Formdan değil. WhatsApp butonu, mesajı yazılmış bir sohbet açar; odaların videosu oradan gelir.'],
                     ['Randevu da alabilir miyim?', 'Evet. Paketin modüllerine "appointments" ekleyin; ziyaretçi örneğin keşif için saat de seçebilir.'],
+                ],
+            ],
+            'cleaning-company' => [
+                'slug' => 'temizlik-sirketi-sitesi',
+                'sign' => 'Temizlik',
+                'image' => 'cleaning-company-home-tr.webp',
+                'alt' => 'Temizlik şirketi sitesi: tozlu cama parmakla yazılmış Sıfır Toz adı ve temiz bir şerit açan sarı çekçek',
+                'title' => 'Ücretsiz temizlik şirketi sitesi: internetten teklif',
+                'description' => 'Temizlik şirketleri için ücretsiz, açık kaynak web sitesi: metrekareyi, sıklığı ve durumu soran teklif formu; fiyatı panelden e-posta ya da WhatsApp ile gönderin. Canlı demoyu deneyin, kendiniz kurun. MIT lisansı.',
+                'lead' => 'Temizlik şirketi için bitmiş bir web sitesi. Ziyaretçi metrekareyi, sıklığı ve durumu yazar, siz tek bir fiyatla dönersiniz.',
+                'facts' => [
+                    ['Adınız tozun içinde', 'Ana sayfa, sizin fotoğrafınızın üstünde bir toz katmanıyla açılır. Adınız ve bir şerit çoktan silinmiştir.'],
+                    ['Telefonda zaten sorduklarınız', 'Metrekare, sıklık, inşaat sonrası mı sıradan bir hafta mı, evcil hayvan, su ve elektrik. Soruları panelden değiştirin.'],
+                    ['Fiyat tek adımda', 'Her talep, yanıtlarıyla birlikte panelde bekler. Fiyatı ve kısa bir mesajı yazın; müşteri e-postayla ya da WhatsApp\'tan alsın.'],
+                    ['Bez yığını gibi hizmetler', 'Her hizmetin bir rengi, fotoğrafı ve başlangıç fiyatı var. Sırası size kalmış.'],
+                ],
+                'prompt' => 'https://github.com/enezmeric/sectorkit adresindeki SectorKit\'i bilgisayarıma kur, önce AGENTS.md dosyasını oku. cleaning-company paketini kullan. Şirketimin adı [ad], yeri [şehir]. Hizmetlerimiz ve fiyatlarımız: [liste], çalışma saatlerimiz [saatler]. Siteyi başlat, kapak fotoğrafını ve teklif formundaki soruları nereden değiştireceğimi göster ve yayına almadan önce ne kaldığını söyle.',
+                'faq' => [
+                    ['Tozun altına hangi fotoğraf yakışır?', 'Aydınlık bir fotoğraf, örneğin büyük pencereli bir oda. Ad tozdan kesilerek yazılır, rengini fotoğraftan alır.'],
+                    ['Müşteri haftalık temizliği kendisi ayarlayabilir mi?', 'İsteyebilir. Formda "her hafta" seçeneği var, günü fiyatı gönderirken birlikte belirlersiniz.'],
+                    ['Sabit fiyat gösterebilir miyim?', 'Evet. Her hizmetin yanına "2.400 TL\'den", metrekare fiyatı yazın ya da boş bırakın.'],
                 ],
             ],
             'doctor' => [

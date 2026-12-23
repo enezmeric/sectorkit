@@ -50,6 +50,7 @@ body:not(.is-note) { background: linear-gradient(var(--sky), var(--sky)) 0 0 / 1
 .shop.is-car-repair { --front: #15171a; --stripe: #f26a1b; }
 .shop.is-law-firm { --front: #3c3c44; --stripe: #ffe94a; }
 .shop.is-moving-company { --front: #8a5a26; --stripe: #d3a067; }
+.shop.is-cleaning-company { --front: #4b463e; --stripe: #ffc629; }
 .shop.is-doctor { --front: #17368a; --stripe: #17368a; }
 .shop.is-empty { --front: #5b6b73; --stripe: #84949c; }
 .sign { font-size: clamp(1.7rem, 1rem + 1.7vw, 2.6rem); font-weight: 700; padding: 1.1rem 0 .9rem; text-align: center; }

@@ -1,6 +1,6 @@
 # SectorKit
 
-**Yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve hazır sektör paketleri. Şimdilik berber, kuaför ve güzellik salonu, restoran, diş hekimi, veteriner, oto tamirci, hukuk bürosu, nakliyat firması, doktor ve klinikler için. Laravel ile yazıldı. Türkçe ve İngilizce.**
+**Yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve hazır sektör paketleri. Şimdilik berber, kuaför ve güzellik salonu, restoran, diş hekimi, veteriner, oto tamirci, hukuk bürosu, nakliyat firması, temizlik şirketi, doktor ve klinikler için. Laravel ile yazıldı. Türkçe ve İngilizce.**
 
 **[Canlı demoyu deneyin](https://enezmeric.github.io/sectorkit/tr/)** · [English](README.md) · [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md) · [Katkı verin](CONTRIBUTING.md)
 
@@ -11,6 +11,8 @@
 | ![Restoran paketinin ana sayfası: yukarıdan görünen yedi masa](docs/images/restaurant-home-tr.webp) | ![Diş hekimi paketinin ana sayfası: otuz iki dişli kocaman bir gülüş](docs/images/dentist-home-tr.webp) | ![Veteriner paketinin ana sayfası: çoban köpeğinden muhabbet kuşuna yan yana hayvanlar](docs/images/veterinarian-home-tr.webp) |
 | **Oto tamir sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/car-repair/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/car-repair/admin-tr/)** | **Hukuk bürosu sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/law-firm/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/law-firm/admin-tr/)** | **Nakliyat sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/moving-company/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/moving-company/admin-tr/)** |
 | ![Oto tamir paketinin ana sayfası: vitesleri işleri açan bir vites kolu](docs/images/car-repair-home-tr.webp) | ![Hukuk bürosu paketinin ana sayfası: büyüyen küçük yazı, son sözcükler sarıyla işaretli](docs/images/law-firm-home-tr.webp) | ![Nakliyat paketinin ana sayfası: katları hizmetler olan bir ev, dışında asansör](docs/images/moving-company-home-tr.webp) |
+| **Temizlik şirketi sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/cleaning-company/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/cleaning-company/admin-tr/)** | **Sizin işiniz? [Paketini yapın](docs/creating-a-sector-pack.tr.md)** | |
+| ![Temizlik paketinin ana sayfası: tozlu cama parmakla yazılmış ad ve bir çekçek](docs/images/cleaning-company-home-tr.webp) | | |
 
 **Kurduğunuzda bu siteyi elde edersiniz**; örnek içerikle dolu gelir, panelden kendinizinkiyle değiştirirsiniz. Kişiler, adresler ve telefonlar uydurmadır, fotoğraflar yapay zekâyla üretildi.
 
@@ -41,6 +43,8 @@ Panel Türkçe de kullanılır.
 
 <img src="docs/images/moving-company-full.webp" width="560" alt="Nakliyat ana sayfasının tamamı"> <img src="docs/images/moving-company-phone.webp" width="230" alt="Telefonda nakliyat ana sayfası">
 
+<img src="docs/images/cleaning-company-full.webp" width="560" alt="Temizlik şirketi ana sayfasının tamamı"> <img src="docs/images/cleaning-company-phone.webp" width="230" alt="Telefonda temizlik şirketi ana sayfası">
+
 <img src="docs/images/home-full.webp" width="560" alt="Ana sayfanın tamamı"> <img src="docs/images/phone.webp" width="230" alt="Telefonda ana sayfa"> <img src="docs/images/phone-panel.webp" width="230" alt="Telefonda yönetim paneli">
 
 </details>
@@ -62,7 +66,7 @@ composer setup
 php artisan serve
 ```
 
-`composer setup` doktor paketiyle başlar. Başka bir paket için, örneğin `barber`, `beauty-salon`, `restaurant`, `dentist`, `veterinarian`, `car-repair`, `law-firm` ya da `moving-company`, bir kez şunu çalıştırın:
+`composer setup` doktor paketiyle başlar. Başka bir paket için, örneğin `barber`, `beauty-salon`, `restaurant`, `dentist`, `veterinarian`, `car-repair`, `law-firm`, `moving-company` ya da `cleaning-company`, bir kez şunu çalıştırın:
 
 ```bash
 php artisan sector:use barber
@@ -133,6 +137,7 @@ Paket tek bir klasördür: metinler, örnek içerik, fotoğraflar, renkler ve is
 | [Oto tamirci](sectors/car-repair): vites kolu, yolda kalanlar için not, marka, model ve plaka sorusu | Hazır |
 | [Hukuk bürosu](sectors/law-firm): numaralı maddeleriyle bir sözleşme, süre notu, karşı tarafı sorar | Hazır |
 | [Nakliyat firması](sectors/moving-company): dışında asansörü olan bir ev; kat, oda ve taşınma günü soran teklif formu | Hazır |
+| [Temizlik şirketi](sectors/cleaning-company): tozlu cama parmakla yazılmış ad; metrekare ve sıklık soran teklif formu | Hazır |
 | [Doktor / klinik](sectors/doctor): ilk boş saatler, acil durum notu | Hazır |
 | Fırın, terzi, çiçekçi, spor salonu, sizinki? | [Katkıya açık](https://github.com/enezmeric/sectorkit/issues) |
 
@@ -176,4 +181,4 @@ Yeni paketler, çeviriler, düzeltmeler ve tasarım fikirleri bekliyoruz; ilk ke
 
 ## Lisans
 
-[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk, Hanken Grotesk, Sofia Sans, Yeseva One, Sansita, Baloo 2, Coustard, Saira Condensed, Newsreader ve Big Shoulders Stencil yazı tipleri SIL Open Font License ile gelir.
+[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk, Hanken Grotesk, Sofia Sans, Yeseva One, Sansita, Baloo 2, Coustard, Saira Condensed, Newsreader, Big Shoulders Stencil ve Playpen Sans yazı tipleri SIL Open Font License ile gelir.
