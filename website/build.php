@@ -69,6 +69,8 @@ foreach (glob("{$base}/public/fonts/*") as $file) {
 $put('.nojekyll', '');
 // Lets search engines that support indexnow.org accept notices about new pages. Public on purpose.
 $put('sectorkit-pages.txt', 'sectorkit-pages');
+// Proves to Google Search Console who runs the site. Must stay in place.
+$put('google0e9193da17eefdd6.html', 'google-site-verification: google0e9193da17eefdd6.html');
 $put('sitemap.xml', $render('sitemap', ['urls' => $urls]));
 $put('llms.txt', $render('llms', ['text' => $content['en']]));
 
