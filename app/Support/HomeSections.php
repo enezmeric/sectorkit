@@ -7,13 +7,19 @@ class HomeSections
 {
     public const KEYS = ['next', 'services', 'team', 'place', 'posts', 'faqs', 'closing'];
 
+    /** @return list<string> sections that this pack can show */
+    public static function keys(): array
+    {
+        return array_values(array_filter(self::KEYS, fn (string $key) => $key !== 'next' || sector()->offers('appointments')));
+    }
+
     /** @return array<string, array{on: bool, position: int}> in display order */
     public static function all(): array
     {
         $saved = setting('home_sections') ?? [];
         $sections = [];
 
-        foreach (self::KEYS as $index => $key) {
+        foreach (self::keys() as $index => $key) {
             $sections[$key] = [
                 'on' => (bool) ($saved[$key]['on'] ?? true),
                 'position' => (int) ($saved[$key]['position'] ?? $index + 1),

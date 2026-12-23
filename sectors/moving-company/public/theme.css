@@ -1,0 +1,81 @@
+/* Moving company. Cardboard, stencil letters and a lift that goes up the outside of the house. */
+
+@font-face { font-family: "Big Shoulders Stencil"; src: url("fonts/big-shoulders-stencil-latin-ext.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Big Shoulders Stencil"; src: url("fonts/big-shoulders-stencil-latin.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
+
+:root {
+  --ink: #1c1a17;
+  --muted: #5d574e;
+  --line: #d9d5ce;
+  --wash: #f2f1ee;
+  --box: #d3a067;
+  --box-edge: #b98549;
+  --tape: #f3e3c8;
+  --lift: #b3261e;
+  --brand: #1c1a17;
+  --brand-strong: #000;
+  --deep: #1c1a17;
+  --radius: 3px;
+  --display: "Big Shoulders Stencil", "Arial Narrow", sans-serif;
+}
+
+h1, h2, h3 { font-weight: 800; line-height: 1; letter-spacing: 0; }
+h2 { font-size: clamp(2.1rem, 1.5rem + 2vw, 3.3rem); }
+.brand { font-weight: 800; font-size: 1.7rem; }
+.header { border-bottom: 0; }
+
+.move { background: var(--box); overflow: hidden; }
+.move-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.move-text { padding-block: clamp(2.5rem, 6vw, 5rem); align-self: center; }
+.move h1 { font-size: clamp(4.2rem, 2rem + 8vw, 9rem); line-height: .84; }
+.move .lead { margin-top: 1.5rem; color: var(--ink); max-width: 27em; }
+.move .button { font-size: 1.15rem; }
+.move-phone { color: var(--ink); font: 800 1.7rem/1 var(--display); white-space: nowrap; }
+.move .status { margin-top: 1.25rem; font-weight: 600; }
+.status::before { content: ""; display: inline-block; width: .7rem; height: .7rem; margin-right: .55rem; border: 2px solid var(--ink); }
+.status.is-open::before { background: var(--ink); }
+.move :focus-visible { outline-color: var(--ink); }
+
+.house { position: relative; margin-top: 3rem; padding-right: 7.5rem; }
+.house ul { border: solid var(--ink); border-width: 0 4px; background: #fff; }
+.house ul::before { content: ""; display: block; height: 1rem; margin-inline: -1rem; background: var(--ink); }
+.house a { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); align-items: center; min-height: clamp(4.4rem, 7.5vw, 6.2rem); color: var(--ink); text-decoration: none; }
+.house li + li { border-top: 4px solid var(--ink); }
+.house b { align-self: stretch; display: grid; place-items: center; border-right: 4px solid var(--ink); font: 800 2.6rem/1 var(--display); }
+.house a > span { padding: .5rem 1rem; font: 800 clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem)/1 var(--display); }
+.house a:hover { background: var(--ink); color: #fff; }
+.house a:hover b { border-color: #fff; }
+.ladder { position: absolute; right: 0; top: 0; width: 7.7rem; height: 100%; fill: none; stroke: var(--lift); stroke-width: 5; }
+.ladder .rungs { stroke-width: 4; }
+.ladder path { vector-effect: non-scaling-stroke; }
+.load { position: absolute; right: 6.35rem; top: 0; width: 3.4rem; height: 2.8rem; margin: -2.3rem -1.2rem 0 0; background: linear-gradient(var(--tape), var(--tape)) center / .7rem 100% no-repeat, #e8bb85; border: 4px solid var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .load { animation: up 2.6s cubic-bezier(.3, 0, .2, 1) both; }
+  @keyframes up { from { right: .4rem; top: 88%; } }
+}
+.move-photo { display: block; width: 100%; height: clamp(15rem, 42vw, 36rem); object-fit: cover; }
+
+.boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--gap); }
+.boxes a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.boxes img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.box-label { position: relative; flex: 1; display: grid; align-content: start; gap: .5rem; padding: 1.6rem 1.25rem 1.35rem; background: var(--box); }
+.box-label::before { content: ""; position: absolute; top: 0; left: 50%; width: 3.2rem; height: .9rem; margin-left: -1.6rem; background: var(--tape); }
+.box-name { font: 800 2rem/1 var(--display); }
+.boxes .price { margin-top: auto; }
+.boxes a:hover .box-name { text-decoration: underline; text-decoration-thickness: 3px; }
+
+.members { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 24rem)); }
+.member { background: none; padding: 0; }
+.member-name { font-weight: 800; font-size: 1.8rem; line-height: 1; }
+.booking h2 { font-size: 2rem; }
+.closing { background: var(--box); }
+.closing, .closing p, .closing .closing-phone { color: var(--ink); }
+.closing .button { background: var(--ink); color: #fff; }
+
+@media (max-width: 60rem) {
+  .move-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .move-text { padding-bottom: 1rem; }
+  .house { padding-right: 6rem; }
+  .ladder { width: 6.2rem; }
+  .load { right: 4.9rem; }
+}

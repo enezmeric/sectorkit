@@ -9,9 +9,14 @@ class SettingGroups
 {
     /** Interface texts that the owner may reword. Empty means: keep the default. */
     public const TEXTS = [
-        'services', 'services_intro', 'team', 'team_intro', 'posts', 'contact', 'book', 'book_short',
-        'appointment.next', 'appointment.title', 'appointment.intro',
+        'services', 'services_intro', 'team', 'team_intro', 'posts', 'contact',
         'reach.title', 'hours.title', 'faq', 'closing.title', 'closing.text', 'message.title', 'message.intro',
+    ];
+
+    /** Texts that only make sense when the pack comes with this module. */
+    private const MODULE_TEXTS = [
+        'appointments' => ['book', 'book_short', 'appointment.next', 'appointment.title', 'appointment.intro'],
+        'quotes' => ['quote.button', 'quote.button_short', 'quote.title', 'quote.intro', 'quote.sent'],
     ];
 
     /** @return array<string, list<Field>> */
@@ -60,16 +65,23 @@ class SettingGroups
                 Field::toggle('show_flags'),
             ],
             'requests' => [
-                Field::toggle('booking_enabled'),
-                Field::translated('booking_question', max: 120),
-                Field::toggle('booking_question_required', default: false),
+                ...(sector()->offers('appointments') ? [
+                    Field::toggle('booking_enabled'),
+                    Field::translated('booking_question', max: 120),
+                    Field::toggle('booking_question_required', default: false),
+                ] : []),
+                ...(sector()->offers('quotes') ? [Field::toggle('quotes_enabled')] : []),
                 Field::toggle('form_enabled'),
                 Field::email('notification_email'),
                 Field::number('retention_months', 120, 1, 12),
             ],
             'texts' => array_map(
                 fn (string $key) => Field::translated(self::textName($key), str_ends_with($key, 'intro') || str_ends_with($key, 'text') ? 'textarea' : 'text', max: 300),
-                [...self::TEXTS, ...(sector()->get('urgent') ? ['urgent.title', 'urgent.text'] : [])],
+                [
+                    ...array_merge(...array_values(array_filter(self::MODULE_TEXTS, fn (string $module) => sector()->offers($module), ARRAY_FILTER_USE_KEY))),
+                    ...self::TEXTS,
+                    ...(sector()->get('urgent') ? ['urgent.title', 'urgent.text'] : []),
+                ],
             ),
         ];
     }

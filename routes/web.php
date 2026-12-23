@@ -44,6 +44,9 @@ foreach (Locales::codes() as $locale) {
         Route::get($segment('appointment').'/{appointment:reference}/calendar.ics', [Site\AppointmentController::class, 'calendar'])
             ->middleware('throttle:60,1')->name('appointment.calendar');
 
+        Route::get($segment('quote'), [Site\QuoteController::class, 'create'])->name('quote');
+        Route::post($segment('quote'), [Site\QuoteController::class, 'store'])->middleware('throttle:forms')->name('quote.store');
+
         // Keep last: free pages such as /en/privacy.
         Route::get('{slug}', [Site\PageController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('pages.show');
     });
@@ -63,6 +66,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('appointments/{appointment}', [Admin\AppointmentController::class, 'show'])->name('appointments.show');
         Route::patch('appointments/{appointment}', [Admin\AppointmentController::class, 'update'])->name('appointments.update');
         Route::delete('appointments/{appointment}', [Admin\AppointmentController::class, 'destroy'])->name('appointments.destroy');
+
+        Route::get('quotes', [Admin\QuoteController::class, 'index'])->name('quotes.index');
+        Route::get('quotes/{quote}', [Admin\QuoteController::class, 'show'])->name('quotes.show');
+        Route::put('quotes/{quote}/offer', [Admin\QuoteController::class, 'offer'])->name('quotes.offer');
+        Route::patch('quotes/{quote}', [Admin\QuoteController::class, 'update'])->name('quotes.update');
+        Route::delete('quotes/{quote}', [Admin\QuoteController::class, 'destroy'])->name('quotes.destroy');
 
         Route::get('messages', [Admin\MessageController::class, 'index'])->name('messages.index');
         Route::get('messages/{message}', [Admin\MessageController::class, 'show'])->name('messages.show');

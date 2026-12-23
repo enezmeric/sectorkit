@@ -13,18 +13,20 @@
                 </fieldset>
             @endfor
         </div>
-        <h2>{{ __('admin.booking_title') }}</h2>
-        <div class="short">
-            @foreach (['slot_minutes' => 30, 'visit_minutes' => null, 'booking_days' => 30, 'booking_notice' => 120] as $key => $default)
-                @include('admin.partials.input', ['name' => $key, 'text' => __("admin.{$key}"), 'type' => 'number', 'value' => setting($key, $default), 'required' => $default !== null, 'hint' => $default === null ? __("admin.{$key}_hint") : null])
-            @endforeach
-        </div>
+        @if (sector()->offers('appointments'))
+            <h2>{{ __('admin.booking_title') }}</h2>
+            <div class="short">
+                @foreach (['slot_minutes' => 30, 'visit_minutes' => null, 'booking_days' => 30, 'booking_notice' => 120] as $key => $default)
+                    @include('admin.partials.input', ['name' => $key, 'text' => __("admin.{$key}"), 'type' => 'number', 'value' => setting($key, $default), 'required' => $default !== null, 'hint' => $default === null ? __("admin.{$key}_hint") : null])
+                @endforeach
+            </div>
+        @endif
         <button class="button">{{ __('admin.save') }}</button>
     </form>
 
     <section>
         <h2>{{ __('admin.closures') }}</h2>
-        <p class="hint">{{ __('admin.closures_hint') }}</p>
+        <p class="hint">{{ __(sector()->offers('appointments') ? 'admin.closures_hint' : 'admin.closures_hint_plain') }}</p>
         <ul class="rows">
             @foreach ($closures as $closure)
                 <li class="row">

@@ -113,6 +113,22 @@ return [
         'calendar_download' => 'Takvime ekle',
     ],
 
+    'quote' => [
+        'button' => 'Teklif al',
+        'button_short' => 'Teklif al',
+        'title' => 'Teklif al',
+        'intro' => 'İşi bize anlatın. Bakıp fiyatını bildirelim.',
+        'what' => 'Neye ihtiyacınız var?',
+        'any_service' => 'Başka bir iş',
+        'about' => 'İş hakkında',
+        'yes' => 'Evet',
+        'no' => 'Hayır',
+        'email_hint' => 'Fiyatı e-postayla isterseniz.',
+        'note_hint' => 'Fiyatı etkileyebilecek başka ne varsa.',
+        'send' => 'Teklif iste',
+        'sent' => 'Teşekkürler, talebiniz bize ulaştı. Fiyatı size bildireceğiz.',
+    ],
+
     'errors' => [
         '403' => ['title' => 'Bu sayfayı açamazsınız', 'text' => 'Hesabınızın yetkisi yok.'],
         '404' => ['title' => 'Böyle bir sayfa yok', 'text' => 'Taşınmış olabilir. Ana sayfadan sitenin her yerine ulaşabilirsiniz.'],

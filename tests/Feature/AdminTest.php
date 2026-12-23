@@ -8,6 +8,7 @@ use App\Mail\AppointmentUpdated;
 use App\Models\Appointment;
 use App\Models\Message;
 use App\Models\Post;
+use App\Models\QuoteQuestion;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\User;
@@ -71,6 +72,8 @@ class AdminTest extends TestCase
         foreach (array_keys(SettingGroups::all()) as $group) {
             $paths[] = "/settings/{$group}";
         }
+
+        QuoteQuestion::query()->create(['question' => ['en' => 'Which floor?'], 'position' => 1]);
 
         foreach (array_keys(ContentTypes::all()) as $type) {
             array_push($paths, "/content/{$type}", "/content/{$type}/create", "/content/{$type}/1/edit");

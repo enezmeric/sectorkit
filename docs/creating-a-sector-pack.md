@@ -42,7 +42,12 @@ The panel and the emails can be reworded too: put only the keys you change into 
 
 ## Modules
 
-`appointments` is the only module today. Remove it and the booking pages, buttons and panel entry disappear.
+A pack names what visitors can do online. The first one gets the button in the header.
+
+- `appointments`: visitors book a free time.
+- `quotes`: visitors describe a job and ask what it costs. Right for trades without a price list, such as movers.
+
+Use one, both or none. What you leave out has no page, no button and no entry in the panel.
 
 ## Prices and length
 
@@ -59,6 +64,28 @@ A `category` (text in each language) puts services under a heading. Services wit
 ## Your own booking question
 
 The settings `booking_question` (text in each language) and `booking_question_required` add one question to the booking form. The vet asks which animal is coming. The answer stands with the appointment in the panel, and the owner can change the question.
+
+## The quote form
+
+With `quotes` the form asks for the service, your own questions, and a name and phone number. List the questions under `questions` in `content.php`:
+
+```php
+'questions' => [
+    [
+        'question' => ['en' => 'How much is there?', 'tr' => 'Ne kadar eşya var?'],
+        'hint' => ['en' => 'A guess is fine', 'tr' => 'Tahmini de olur'],
+        'kind' => 'choice',
+        'choices' => ['en' => "One room\nTwo rooms", 'tr' => "1+0\n1+1"],
+        'is_required' => true,
+    ],
+],
+```
+
+`kind` is `text` (when you leave it out), `long`, `number`, `date`, `yes_no` or `choice`. Write the choices one per line, in the same order in every language. Ask for what changes the price and nothing else: a district is enough, a full address can wait.
+
+The owner sees each request in the panel, writes a price, and the visitor gets it by email or WhatsApp. The questions can be changed under "Quote form".
+
+For the live demo on the project website add a few made-up requests in `demo-quotes.php`, as in [the moving company pack](../sectors/moving-company/demo-quotes.php).
 
 ## Urgent cases
 
@@ -91,7 +118,7 @@ Two rules:
 
 ## What makes a good pack
 
-Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. The beauty salon opens with ten painted nails, one for each treatment. The restaurant shows its room from above, and every table can be clicked. The dentist opens with a smile of thirty-two teeth. The vet has a row of animals and paw prints across the page. At the car repair shop a gear lever opens the jobs, and reverse calls the workshop. The law firm reads like a contract, with numbered articles and a yellow marker. A bakery needs something else.
+Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. The beauty salon opens with ten painted nails, one for each treatment. The restaurant shows its room from above, and every table can be clicked. The dentist opens with a smile of thirty-two teeth. The vet has a row of animals and paw prints across the page. At the car repair shop a gear lever opens the jobs, and reverse calls the workshop. The law firm reads like a contract, with numbered articles and a yellow marker. The moving company is a house with a floor for each service, and a lift that goes up outside. A bakery needs something else.
 
 ## On the project website
 

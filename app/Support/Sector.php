@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Admin\SettingGroups;
+use App\Models\Service;
 use Illuminate\Support\Facades\View;
 use InvalidArgumentException;
 
@@ -46,7 +47,24 @@ class Sector
     /** The module is part of the pack and switched on in the panel. */
     public function has(string $module): bool
     {
-        return $this->offers($module) && ($module !== 'appointments' || setting('booking_enabled', true));
+        $switch = ['appointments' => 'booking_enabled', 'quotes' => 'quotes_enabled'][$module] ?? null;
+
+        return $this->offers($module) && ($switch === null || setting($switch, true));
+    }
+
+    /**
+     * What visitors can do online, the module that the pack names first leads.
+     *
+     * @return list<array{url: string, text: string, short: string}>
+     */
+    public function actions(?Service $service = null): array
+    {
+        $query = $service ? ['service' => $service->id] : [];
+
+        return array_values(array_map(fn (string $module) => $module === 'quotes'
+            ? ['url' => lroute('quote', $query), 'text' => label('quote.button'), 'short' => label('quote.button_short')]
+            : ['url' => lroute('appointment', $query), 'text' => label('book'), 'short' => label('book_short')],
+            array_filter($this->get('modules', []), fn (string $module) => in_array($module, ['appointments', 'quotes'], true) && $this->has($module))));
     }
 
     /** Wording from the panel first, then from the pack, then the shared text. */

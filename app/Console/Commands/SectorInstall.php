@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Faq;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\QuoteQuestion;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\User;
@@ -63,7 +64,7 @@ class SectorInstall extends Command
 
         DB::transaction(function () use ($content, $settings) {
             // People first, because a service can name who offers it.
-            foreach (['team' => TeamMember::class, 'services' => Service::class, 'posts' => Post::class, 'faqs' => Faq::class, 'pages' => Page::class] as $key => $model) {
+            foreach (['team' => TeamMember::class, 'services' => Service::class, 'posts' => Post::class, 'faqs' => Faq::class, 'pages' => Page::class, 'questions' => QuoteQuestion::class] as $key => $model) {
                 foreach ($content[$key] ?? [] as $position => $record) {
                     foreach (array_intersect(['image', 'photo'], array_keys($record)) as $column) {
                         $record[$column] = $this->picture($record[$column]);
@@ -74,7 +75,7 @@ class SectorInstall extends Command
                         unset($record['by']);
                     }
 
-                    $model::query()->create(in_array($key, ['services', 'team', 'faqs'], true) ? ['position' => $position + 1, ...$record] : $record);
+                    $model::query()->create(in_array($key, ['services', 'team', 'faqs', 'questions'], true) ? ['position' => $position + 1, ...$record] : $record);
                 }
             }
 

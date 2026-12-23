@@ -5,6 +5,9 @@
 - {!! label('reach.address') !!}: {!! setting('address') !!}
 - {!! label('reach.phone') !!}: {!! setting('phone') !!}
 - {!! label('reach.email') !!}: {!! setting('email') !!}
+@foreach (sector()->actions() as $action)
+- [{!! $action['text'] !!}]({{ $action['url'] }})
+@endforeach
 
 ## {!! label('hours.title') !!}
 
