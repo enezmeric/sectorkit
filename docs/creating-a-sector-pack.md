@@ -56,6 +56,10 @@ A `category` (text in each language) puts services under a heading. Services wit
 
 `'booking' => 'tables'` in `sector.php` turns booking into a reservation: visitors say how many they are and get a table that is big enough, without choosing a service. The team entries are the tables, with a number of `seats` each. The setting `visit_minutes` says how long one is kept.
 
+## Your own booking question
+
+The settings `booking_question` (text in each language) and `booking_question_required` add one question to the booking form. The vet asks which animal is coming. The answer stands with the appointment in the panel, and the owner can change the question.
+
 ## Urgent cases
 
 `'urgent' => true` lets the pack show a note such as "In an emergency call 112", with `'urgent' => 'call'` the phone number stands beside it. Write the text under the labels `urgent.title` and `urgent.text`, and put `@include('site.partials.urgent')` where it belongs. The owner can change it or switch it off.
@@ -87,7 +91,7 @@ Two rules:
 
 ## What makes a good pack
 
-Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. The beauty salon opens with ten painted nails, one for each treatment. The restaurant shows its room from above, and every table can be clicked. The dentist opens with a smile of thirty-two teeth. A law firm needs something else.
+Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. The beauty salon opens with ten painted nails, one for each treatment. The restaurant shows its room from above, and every table can be clicked. The dentist opens with a smile of thirty-two teeth. The vet has a row of animals and paw prints across the page. A law firm needs something else.
 
 ## On the project website
 

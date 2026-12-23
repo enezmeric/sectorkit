@@ -54,6 +54,7 @@ return [
         'phone' => 'Phone',
         'body' => 'Your message',
         'note' => 'Note',
+        'answer' => 'Answer',
         'time' => 'Day and time',
         'guests' => 'Guests',
         'service_id' => 'Service',

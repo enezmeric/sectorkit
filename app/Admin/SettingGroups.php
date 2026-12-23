@@ -61,6 +61,8 @@ class SettingGroups
             ],
             'requests' => [
                 Field::toggle('booking_enabled'),
+                Field::translated('booking_question', max: 120),
+                Field::toggle('booking_question_required', default: false),
                 Field::toggle('form_enabled'),
                 Field::email('notification_email'),
                 Field::number('retention_months', 120, 1, 12),

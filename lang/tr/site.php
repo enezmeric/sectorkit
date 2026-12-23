@@ -54,6 +54,7 @@ return [
         'phone' => 'Telefon',
         'body' => 'Mesajınız',
         'note' => 'Not',
+        'answer' => 'Yanıt',
         'time' => 'Gün ve saat',
         'guests' => 'Kişi sayısı',
         'service_id' => 'Hizmet',

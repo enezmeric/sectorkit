@@ -17,7 +17,7 @@ class Appointment extends Model
     public const STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
 
     protected $fillable = [
-        'team_member_id', 'service_id', 'starts_at', 'ends_at', 'status', 'guests',
+        'team_member_id', 'service_id', 'starts_at', 'ends_at', 'status', 'guests', 'answer',
         'name', 'phone', 'email', 'note', 'locale', 'consented_at',
     ];
 

@@ -212,6 +212,8 @@ return [
         'email' => 'Sitede görünen e-posta',
         'map_url' => 'Harita bağlantısı',
         'notification_email' => 'Bildirimlerin gideceği e-posta',
+        'booking_question' => 'Randevu formunda sormak istediğiniz soru',
+        'booking_question_required' => 'Yanıtlamak zorunlu olsun',
         'retention_months' => 'Talepler ve mesajlar kaç ay sonra silinsin',
     ],
     'settings_hints' => [
@@ -220,6 +222,7 @@ return [
         'own_color' => 'Kapalıyken sektör paketinin renkleri kullanılır.',
         'whatsapp_button' => 'Aşağıya bir WhatsApp numarası yazılmalı.',
         'booking_enabled' => 'Kapatınca randevu sayfaları ve düğmeleri kaybolur. Var olan randevular burada kalır.',
+        'booking_question' => 'Örneğin: Hangi hayvan? Yanıt randevunun yanında görünür. Boşsa soru sorulmaz.',
         'language_en' => 'Kapatınca ziyaretçi öteki dile yönlendirilir.',
         'notification_email' => 'Sitede gösterilmez.',
         'notice' => 'Boş bırakılırsa görünmez.',
