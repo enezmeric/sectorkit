@@ -1,6 +1,6 @@
 # SectorKit
 
-**A free, open source website for local businesses: online booking, price list, admin panel and ready-made sector packs. Today for barbers, hair and beauty salons, restaurants, dentists, vets, car repair shops, doctors and clinics. Built with Laravel. English and Turkish.**
+**A free, open source website for local businesses: online booking, price list, admin panel and ready-made sector packs. Today for barbers, hair and beauty salons, restaurants, dentists, vets, car repair shops, law firms, doctors and clinics. Built with Laravel. English and Turkish.**
 
 **[Try the live demo](https://enezmeric.github.io/sectorkit/)** · [Türkçe](README.tr.md) · [Create a sector pack](docs/creating-a-sector-pack.md) · [Contribute](CONTRIBUTING.md)
 
@@ -11,8 +11,8 @@
 | ![Home page of the barber pack: barber at work, striped pole, booking button](docs/images/barber-home.webp) | ![Home page of the beauty salon pack: ten painted nails, one per treatment](docs/images/salon-home.webp) | ![Home page of the doctor and clinic pack](docs/images/home.webp) |
 | **Restaurant website: [demo](https://enezmeric.github.io/sectorkit/demo/restaurant/en/), [panel](https://enezmeric.github.io/sectorkit/demo/restaurant/admin/)** | **Dentist website: [demo](https://enezmeric.github.io/sectorkit/demo/dentist/en/), [panel](https://enezmeric.github.io/sectorkit/demo/dentist/admin/)** | **Vet website: [demo](https://enezmeric.github.io/sectorkit/demo/veterinarian/en/), [panel](https://enezmeric.github.io/sectorkit/demo/veterinarian/admin/)** |
 | ![Home page of the restaurant pack: seven tables seen from above](docs/images/restaurant-home.webp) | ![Home page of the dentist pack: a wide smile with thirty-two teeth](docs/images/dentist-home.webp) | ![Home page of the veterinarian pack: a row of animals from sheepdog to budgie](docs/images/veterinarian-home.webp) |
-| **Car repair website: [demo](https://enezmeric.github.io/sectorkit/demo/car-repair/en/), [panel](https://enezmeric.github.io/sectorkit/demo/car-repair/admin/)** | | |
-| ![Home page of the car repair pack: a gear lever whose gears open the jobs](docs/images/car-repair-home.webp) | | |
+| **Car repair website: [demo](https://enezmeric.github.io/sectorkit/demo/car-repair/en/), [panel](https://enezmeric.github.io/sectorkit/demo/car-repair/admin/)** | **Law firm website: [demo](https://enezmeric.github.io/sectorkit/demo/law-firm/en/), [panel](https://enezmeric.github.io/sectorkit/demo/law-firm/admin/)** | **Your trade? [Build a pack](docs/creating-a-sector-pack.md)** |
+| ![Home page of the car repair pack: a gear lever whose gears open the jobs](docs/images/car-repair-home.webp) | ![Home page of the law firm pack: small print that grows until the last words are marked yellow](docs/images/law-firm-home.webp) | |
 
 **Install it and this is the site you get**, filled with demo content that you replace in the panel. The people, addresses and phone numbers are made up, and the photos were made with an image generator.
 
@@ -37,6 +37,8 @@
 
 <img src="docs/images/car-repair-full.webp" width="560" alt="The whole home page of the car repair pack"> <img src="docs/images/car-repair-phone.webp" width="230" alt="Car repair home page on a phone">
 
+<img src="docs/images/law-firm-full.webp" width="560" alt="The whole home page of the law firm pack"> <img src="docs/images/law-firm-phone.webp" width="230" alt="Law firm home page on a phone">
+
 <img src="docs/images/home-full.webp" width="560" alt="The whole home page"> <img src="docs/images/phone.webp" width="230" alt="Home page on a phone"> <img src="docs/images/phone-panel.webp" width="230" alt="Admin panel on a phone">
 
 </details>
@@ -58,7 +60,7 @@ composer setup
 php artisan serve
 ```
 
-`composer setup` starts with the doctor pack. For another one run this once, for example `barber`, `beauty-salon`, `restaurant`, `dentist`, `veterinarian` or `car-repair`:
+`composer setup` starts with the doctor pack. For another one run this once, for example `barber`, `beauty-salon`, `restaurant`, `dentist`, `veterinarian`, `car-repair` or `law-firm`:
 
 ```bash
 php artisan sector:use barber
@@ -126,8 +128,9 @@ A pack is one folder with wording, demo content, photos, colours and optional pa
 | [Dentist](sectors/dentist): thirty-two teeth, toothache note, visits per treatment | Ready |
 | [Veterinarian](sectors/veterinarian): animals in a row, emergency note, asks which animal is coming | Ready |
 | [Car repair shop](sectors/car-repair): gear lever, breakdown note, asks for make, model and plate | Ready |
+| [Law firm](sectors/law-firm): a contract with numbered articles, deadline note, asks who the other side is | Ready |
 | [Doctor / clinic](sectors/doctor): next free times, emergency note | Ready |
-| Law firm, bakery, tailor, yours? | [Open for contributors](https://github.com/enezmeric/sectorkit/issues) |
+| Bakery, tailor, florist, gym, yours? | [Open for contributors](https://github.com/enezmeric/sectorkit/issues) |
 
 ```bash
 php artisan sector:use barber    # switch, replaces the current content
@@ -169,4 +172,4 @@ New packs, translations, fixes and design ideas are all welcome, first-timers in
 
 ## License
 
-[MIT](LICENSE). Use it for clients and commercial work. The demo photos may be used as well, they show nobody real. The fonts, Familjen Grotesk, Hanken Grotesk, Sofia Sans, Sansita, Baloo 2, Coustard and Saira Condensed, are under the SIL Open Font License.
+[MIT](LICENSE). Use it for clients and commercial work. The demo photos may be used as well, they show nobody real. The fonts, Familjen Grotesk, Hanken Grotesk, Sofia Sans, Sansita, Baloo 2, Coustard, Saira Condensed and Newsreader, are under the SIL Open Font License.
