@@ -83,7 +83,8 @@ foreach (['' => ['/en', '/tr'], 'admin' => ['/admin'], 'admin-tr' => ['/admin']]
         $locale = $folder ? $admins[$folder]->locale : substr($path, 1, 2);
 
         if ($response->isRedirect()) {
-            $to = link_to($response->headers->get('Location'));
+            $to = $response->headers->get('Location');
+            $to = link_to(str_starts_with($to, '/') ? $root.$to : $to, $folder);
             save($path, $folder, "<!DOCTYPE html><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex\"><meta http-equiv=\"refresh\" content=\"0; url={$to}\"><a href=\"{$to}\">Continue</a>\n");
 
             continue;
