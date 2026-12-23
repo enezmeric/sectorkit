@@ -10,7 +10,7 @@ return [
     'en' => [
         'path' => '',
         'title' => 'SectorKit: free open source website for local businesses with online booking',
-        'description' => 'Free, open source website for barbers, beauty salons, restaurants, dentists, vets, garages, law firms, movers, cleaners, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.',
+        'description' => 'Free, open source website for barbers, beauty salons, restaurants, dentists, vets, garages, law firms, movers, cleaners, handymen, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.',
         'headline' => 'A website for your shop, ready to open',
         'lead' => 'SectorKit is a free, open source website for local businesses. Pick your trade and you get a finished site with online booking, a price list and an admin panel. Then put in your own name, photos and prices.',
         'get' => 'Get it on GitHub',
@@ -237,6 +237,27 @@ return [
                     ['Can I show fixed prices?', 'Yes. Write "from 2,400 TL", a price per square metre or nothing at all next to each service.'],
                 ],
             ],
+            'home-repair' => [
+                'slug' => 'home-repair-website',
+                'sign' => 'Repairs',
+                'image' => 'home-repair-home.webp',
+                'alt' => 'Home repair website: a light blue pegboard with a wrench, a screwdriver, a spanner, a drill, a paint roller and a trowel, one for each service',
+                'title' => 'Free website for handymen and home repair services',
+                'description' => 'Free, open source website template for handymen, plumbers, electricians and appliance repair: visits booked online, prices for bigger jobs on request, a note for water leaks. Try the live demo, then install it yourself. MIT licence.',
+                'lead' => 'A finished website for a handyman, plumber, electrician or repair service. Small jobs are booked as a visit, bigger ones get a price first.',
+                'facts' => [
+                    ['A tool for every service', 'The first six services hang on a pegboard. The tool is chosen from the words in the title, so "Plumbing" gets a wrench and "Painting" a roller.'],
+                    ['Visit or price, the customer picks', 'A dripping tap gets a free time in your diary. A bathroom to tile goes through a short form, and you answer with a price.'],
+                    ['Water running?', 'A red strip says what to do first, close the main valve, and calls you with one tap. You can change it or switch it off.'],
+                    ['You know where to go', 'The booking form asks for street, number and floor. The answer stands next to the time in the panel.'],
+                ],
+                'prompt' => 'Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the home-repair pack. My business is called [name], in [city]. We do [jobs with prices], the people are [names], open [hours]. Start the site and tell me what is left to do before it can go live.',
+                'faq' => [
+                    ['I am only a plumber. Does it fit?', 'Yes. Hide the services you do not offer and add your own. The board shows up to six and closes the gaps.'],
+                    ['Can I use only bookings, or only quotes?', 'Yes. Quotes can be switched off in the panel, and so can online booking.'],
+                    ['Does it plan the way between two visits?', 'No. Set the length of each job so that the way fits in. A two-hour job blocks two hours for the person who goes there.'],
+                ],
+            ],
             'doctor' => [
                 'slug' => 'clinic-website',
                 'sign' => 'Doctor',
@@ -265,7 +286,7 @@ return [
     'tr' => [
         'path' => 'tr/',
         'title' => 'SectorKit: yerel işletmeler için ücretsiz, randevulu, açık kaynak web sitesi',
-        'description' => 'Berber, güzellik salonu, restoran, diş hekimi, veteriner, oto tamirci, hukuk bürosu, nakliyat firması, temizlik şirketi, klinik ve diğer yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve WhatsApp butonu. Laravel ile yazıldı, Türkçe ve İngilizce. Canlı demoyu deneyin.',
+        'description' => 'Berber, güzellik salonu, restoran, diş hekimi, veteriner, oto tamirci, hukuk bürosu, nakliyat firması, temizlik şirketi, tadilat ustası, klinik ve diğer yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve WhatsApp butonu. Laravel ile yazıldı, Türkçe ve İngilizce. Canlı demoyu deneyin.',
         'headline' => 'Dükkânınızın sitesi hazır, açmanız yeterli',
         'lead' => 'SectorKit, yerel işletmeler için ücretsiz ve açık kaynak bir web sitesi. Mesleğinizi seçin; internetten randevusu, fiyat listesi ve yönetim paneliyle bitmiş bir siteniz olsun. Sonra kendi adınızı, fotoğraflarınızı ve fiyatlarınızı girin.',
         'get' => 'GitHub\'dan alın',
@@ -490,6 +511,27 @@ return [
                     ['Tozun altına hangi fotoğraf yakışır?', 'Aydınlık bir fotoğraf, örneğin büyük pencereli bir oda. Ad tozdan kesilerek yazılır, rengini fotoğraftan alır.'],
                     ['Müşteri haftalık temizliği kendisi ayarlayabilir mi?', 'İsteyebilir. Formda "her hafta" seçeneği var, günü fiyatı gönderirken birlikte belirlersiniz.'],
                     ['Sabit fiyat gösterebilir miyim?', 'Evet. Her hizmetin yanına "2.400 TL\'den", metrekare fiyatı yazın ya da boş bırakın.'],
+                ],
+            ],
+            'home-repair' => [
+                'slug' => 'tadilat-teknik-servis-sitesi',
+                'sign' => 'Tadilat',
+                'image' => 'home-repair-home-tr.webp',
+                'alt' => 'Tadilat ve teknik servis sitesi: açık mavi delikli panoda her hizmet için bir alet; boru anahtarı, tornavida, anahtar, matkap, boya rulosu ve mala',
+                'title' => 'Ücretsiz tadilat ve teknik servis sitesi',
+                'description' => 'Tadilat ustası, su tesisatçısı, elektrikçi ve beyaz eşya servisi için ücretsiz, açık kaynak web sitesi: internetten usta çağırma, büyük işlere teklif, su kaçağı notu. Canlı demoyu deneyin, kendiniz kurun. MIT lisansı.',
+                'lead' => 'Usta, tesisatçı, elektrikçi ya da teknik servis için bitmiş bir web sitesi. Ufak işe saat alınır, büyük işe önce fiyat verilir.',
+                'facts' => [
+                    ['Her hizmete bir alet', 'İlk altı hizmet delikli panoda asılı durur. Alet, başlıktaki sözcüklerden seçilir: "Su tesisatı" boru anahtarı, "Boya" rulo alır.'],
+                    ['Saat mi, fiyat mı, müşteri seçer', 'Damlayan musluk ajandanızda boş bir saate yazılır. Fayansı değişecek banyo kısa bir formdan geçer, siz fiyatla dönersiniz.'],
+                    ['Su mu akıyor?', 'Kırmızı bir şerit önce ne yapılacağını söyler, ana vanayı kapatın der, tek dokunuşla sizi arar. Değiştirebilir ya da kapatabilirsiniz.'],
+                    ['Nereye gideceğiniz belli', 'Form sokak, numara ve katı sorar. Yanıt panelde saatin yanında durur.'],
+                ],
+                'prompt' => 'https://github.com/enezmeric/sectorkit adresindeki SectorKit\'i bilgisayarıma kur, önce AGENTS.md dosyasını oku. home-repair paketini kullan. İşletmemin adı [ad], yeri [şehir]. Yaptığımız işler ve fiyatları: [liste], ekip [adlar], çalışma saatlerimiz [saatler]. Siteyi başlat ve yayına almadan önce ne kaldığını söyle.',
+                'faq' => [
+                    ['Yalnız tesisatçıyım, bana uyar mı?', 'Uyar. Yapmadığınız hizmetleri gizleyin, kendinizinkileri ekleyin. Pano en çok altısını gösterir, boşluk bırakmaz.'],
+                    ['Yalnız randevu ya da yalnız teklif kullanabilir miyim?', 'Evet. Teklif de internetten randevu da panelden kapatılabilir.'],
+                    ['İki iş arasındaki yolu hesaplar mı?', 'Hayır. İşin süresini yolu da içine alacak kadar yazın. İki saatlik iş, giden kişinin iki saatini doldurur.'],
                 ],
             ],
             'doctor' => [

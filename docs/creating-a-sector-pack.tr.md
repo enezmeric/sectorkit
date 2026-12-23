@@ -118,7 +118,7 @@ Proje sitesindeki canlı demo için `demo-quotes.php` dosyasına birkaç uydurma
 
 ## İyi bir paket
 
-Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Güzellik salonu, her bakım için bir tane, on ojeli tırnakla açılıyor. Restoran salonunu yukarıdan gösteriyor, her masaya tıklanabiliyor. Diş hekimi otuz iki dişli bir gülüşle açılıyor. Veterinerde hayvanlar yan yana duruyor, sayfada pati izleri var. Oto tamircide vites kolu işleri açıyor, geri vites atölyeyi arıyor. Hukuk bürosu sözleşme gibi okunuyor, maddeleri numaralı, sarı bir işaret kalemi var. Nakliyat firması, her hizmete bir kat düşen bir ev; asansörü dışarıdan çıkıyor. Temizlik şirketinin camı tozlu, adı parmakla yazılmış. Fırının ihtiyacı başka.
+Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Güzellik salonu, her bakım için bir tane, on ojeli tırnakla açılıyor. Restoran salonunu yukarıdan gösteriyor, her masaya tıklanabiliyor. Diş hekimi otuz iki dişli bir gülüşle açılıyor. Veterinerde hayvanlar yan yana duruyor, sayfada pati izleri var. Oto tamircide vites kolu işleri açıyor, geri vites atölyeyi arıyor. Hukuk bürosu sözleşme gibi okunuyor, maddeleri numaralı, sarı bir işaret kalemi var. Nakliyat firması, her hizmete bir kat düşen bir ev; asansörü dışarıdan çıkıyor. Temizlik şirketinin camı tozlu, adı parmakla yazılmış. Tadilatçı her hizmet için panoya bir alet asıyor. Fırının ihtiyacı başka.
 
 ## Proje sitesinde
 

@@ -155,7 +155,7 @@ function ask_for_quotes(array $visitors, Collection $services): void
 
     foreach (require sector()->path('demo-quotes.php') as $i => $demo) {
         Quote::query()->create([
-            'service_id' => $services[$demo['service'] ?? $i % $services->count()]->id,
+            'service_id' => isset($demo['service']) ? $services[$demo['service']]->id : null,
             'answers' => $questions->filter(fn ($question, $n) => isset($demo['answers'][$n]))->map(fn ($question, $n) => $question->answered((string) $demo['answers'][$n]))->values()->all(),
             'name' => $visitors[$i], 'phone' => "+90 555 000 00 0{$i}", 'email' => "visitor{$i}@example.com", 'locale' => $i % 2 ? 'en' : 'tr', 'consented_at' => now(),
             'status' => $demo['status'] ?? 'new', 'price' => $demo['price'] ?? null, 'message' => $demo['message'] ?? null, 'offered_at' => isset($demo['price']) ? now() : null,
