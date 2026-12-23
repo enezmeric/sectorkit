@@ -47,8 +47,8 @@
     "scripts": {
         "setup": [
             "composer install",
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php artisan key:generate",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\" @no_additional_args",
+            "@php artisan key:generate @no_additional_args",
             "@php artisan sector:install"
         ],
         "test": [

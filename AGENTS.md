@@ -5,7 +5,7 @@ Laravel 13 business website with booking, an admin panel and swappable sector pa
 ## Set it up for somebody
 
 1. Check `php -v` (8.3+) and `composer -V`.
-2. `git clone https://github.com/enezmeric/sectorkit.git && cd sectorkit && composer setup -- --no-interaction`
+2. `git clone https://github.com/enezmeric/sectorkit.git && cd sectorkit && composer setup` (asks nothing on a local computer)
 3. `php artisan serve`, then open `http://localhost:8000` and `http://localhost:8000/admin`.
 4. The trial login is `admin` / `admin`. It works only when `APP_ENV=local`, `APP_URL` is a local address and the visitor is on the same computer.
 5. Most wishes need no code. Send the person to the panel: business details, photos, colour, home page sections, menu, WhatsApp button, languages, booking and texts are under Settings.
@@ -13,7 +13,7 @@ Laravel 13 business website with booking, an admin panel and swappable sector pa
 
 ## Commands
 
-- Install without prompts: `composer setup -- --no-interaction`. With `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` it creates that admin instead of the trial login.
+- Install: `composer setup`. Add `-- --no-interaction` where a prompt would hang, such as on a server. With `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` it creates that admin instead of the trial login.
 - Create an admin or reset a password: `php artisan sector:admin`
 - Test: `composer test`
 - Format: `vendor/bin/pint`
