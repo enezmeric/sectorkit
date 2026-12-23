@@ -15,9 +15,10 @@ class BrandController extends Controller
         abort_unless(setting('own_color', false) && Color::isHex($color), 404);
 
         return response(sprintf(
-            ':root { --brand: %s; --brand-strong: %s; --wash: %s; --line: %s; }',
+            ':root { --brand: %s; --brand-strong: %s; --deep: %s; --wash: %s; --line: %s; }',
             $color,
             Color::mix($color, '#000000', .3),
+            Color::mix($color, '#000000', .6),
             Color::mix($color, '#ffffff', .93),
             Color::mix($color, '#ffffff', .8),
         ))->withHeaders(['Content-Type' => 'text/css; charset=UTF-8', 'Cache-Control' => 'public, max-age=31536000']);

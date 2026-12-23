@@ -9,9 +9,9 @@ class Service extends Model
 {
     use Translatable;
 
-    protected array $translatable = ['slug', 'title', 'summary', 'body'];
+    protected array $translatable = ['slug', 'title', 'summary', 'body', 'price'];
 
-    protected $fillable = ['slug', 'title', 'summary', 'body', 'image', 'duration', 'position', 'is_published'];
+    protected $fillable = ['slug', 'title', 'summary', 'body', 'image', 'price', 'duration', 'position', 'is_published'];
 
     protected function casts(): array
     {

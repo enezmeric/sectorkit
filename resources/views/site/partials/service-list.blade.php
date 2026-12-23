@@ -5,6 +5,7 @@
                 @if ($service->image)<img src="{{ media($service->image) }}" alt="" loading="lazy">@endif
                 <h3>{{ $service->t('title') }}</h3>
                 <p>{{ $service->t('summary') }}</p>
+                @if ($service->t('price'))<strong class="price">{{ $service->t('price') }}</strong>@endif
             </a>
         </li>
     @endforeach

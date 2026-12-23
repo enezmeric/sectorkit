@@ -7,6 +7,9 @@ return [
 
     'path' => base_path('sectors'),
 
+    // Where `php artisan sector:publish` puts the colours, icon and fonts of the active pack.
+    'public' => public_path('sector'),
+
     // Used once by `php artisan sector:install` to create the first admin without prompts.
     'admin' => [
         'email' => env('ADMIN_EMAIL'),

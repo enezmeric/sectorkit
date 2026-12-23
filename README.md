@@ -1,23 +1,27 @@
 # SectorKit
 
-**A free, open source website for local businesses, with online booking, an admin panel and ready-made sector packs. Built with Laravel. English and Turkish.**
+**A free, open source website for local businesses: online booking, price list, admin panel and ready-made sector packs. Today for barbers and hairdressers, doctors and clinics. Built with Laravel. English and Turkish.**
 
 [Türkçe](README.tr.md) · [Create a sector pack](docs/creating-a-sector-pack.md) · [Contribute](CONTRIBUTING.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![Home page of the doctor and clinic pack](docs/images/home.webp)
+| Barber website | Doctor and clinic website |
+| --- | --- |
+| ![Home page of the barber pack: barber at work, striped pole, booking button](docs/images/barber-home.webp) | ![Home page of the doctor and clinic pack](docs/images/home.webp) |
 
-**Install it and this is the site you get**, filled with demo content that you replace in the panel. The first pack is a doctor and clinic website. The people, address and phone number are made up, and the photos were made with an image generator.
+**Install it and this is the site you get**, filled with demo content that you replace in the panel. The people, addresses and phone numbers are made up, and the photos were made with an image generator.
 
 | Admin panel | Settings: switch sections on, off or move them |
 | --- | --- |
 | ![Admin panel with appointments and a checklist](docs/images/panel.webp) | ![Settings with a switch for every home page section](docs/images/panel-settings.webp) |
-| **Services** | **Booking** |
-| ![List of services with photos](docs/images/panel-services.webp) | ![Booking page with free times](docs/images/booking.webp) |
+| **Services** | **Booking: service, person, free times** |
+| ![List of services with photos](docs/images/panel-services.webp) | ![Booking page with services, prices, barbers and free times](docs/images/booking.webp) |
 
 <details>
-<summary>See the whole home page and the phone version</summary>
+<summary>See whole pages and the phone version</summary>
+
+<img src="docs/images/barber-full.webp" width="560" alt="The whole home page of the barber pack with its price list"> <img src="docs/images/barber-phone.webp" width="230" alt="Barber home page on a phone">
 
 <img src="docs/images/home-full.webp" width="560" alt="The whole home page"> <img src="docs/images/phone.webp" width="230" alt="Home page on a phone"> <img src="docs/images/phone-panel.webp" width="230" alt="Admin panel on a phone">
 
@@ -40,6 +44,12 @@ composer setup
 php artisan serve
 ```
 
+`composer setup` starts with the doctor pack. For the barber website run this once:
+
+```bash
+php artisan sector:use barber
+```
+
 ### 3. Open it
 
 | | Address |
@@ -59,7 +69,8 @@ The panel starts with a short checklist: your password, business name, photos, e
 
 ## What you get
 
-- **Online booking.** Real free times from opening hours, breaks and closed days. The database refuses a second booking of the same time.
+- **Online booking.** Real free times from opening hours, breaks and closed days. A two-hour service takes two hours, and the database refuses a booking that overlaps another.
+- **Price list.** Price and length for every service, shown on the site and while booking.
 - **An admin panel for everything.** Appointments, messages, services, team, articles, questions, pages, opening hours and several people who can sign in. Works on a phone.
 - **On/off switches.** Home page sections and their order, menu links, online booking, message form, languages, flags, colour, logo, photos and texts. No code needed.
 - **WhatsApp button** on every page, with your number and a message that is already typed.
@@ -74,14 +85,16 @@ A pack is one folder with wording, demo content, photos, colours and optional pa
 
 | Pack | Status |
 | --- | --- |
-| Doctor / clinic | Ready |
-| Barber, law firm, restaurant, repair shop, yours? | [Open for contributors](https://github.com/enezmeric/sectorkit/issues) |
+| [Barber / hairdresser](sectors/barber): price board, chairs, grooms, kids' haircuts | Ready |
+| [Doctor / clinic](sectors/doctor): next free times, emergency note | Ready |
+| Law firm, restaurant, repair shop, yours? | [Open for contributors](https://github.com/enezmeric/sectorkit/issues) |
 
 ```bash
-php artisan sector:make barber
+php artisan sector:use barber    # switch, replaces the current content
+php artisan sector:make bakery   # start a new pack
 ```
 
-Then follow [Creating a sector pack](docs/creating-a-sector-pack.md). You can make one without touching the core.
+To make one, follow [Creating a sector pack](docs/creating-a-sector-pack.md). You do not need to touch the core.
 
 ## Going live
 
@@ -97,7 +110,7 @@ SQLite is enough for a single business. For MySQL or PostgreSQL change `DB_CONNE
 ## Good to know
 
 - Booking stores a name and phone number, not medical records. It is not a patient record system.
-- There is no online payment.
+- There is no online payment. Prices are shown, customers pay you directly.
 - Found a security problem? Please read [SECURITY.md](SECURITY.md) and report it privately.
 
 ## Contribute
@@ -106,4 +119,4 @@ New packs, translations, fixes and design ideas are all welcome, first-timers in
 
 ## License
 
-[MIT](LICENSE). Use it for clients and commercial work. The demo photos may be used as well, they show nobody real. The fonts, Familjen Grotesk and Hanken Grotesk, are under the [SIL Open Font License](public/fonts).
+[MIT](LICENSE). Use it for clients and commercial work. The demo photos may be used as well, they show nobody real. The fonts, Familjen Grotesk, Hanken Grotesk and Sofia Sans, are under the SIL Open Font License.

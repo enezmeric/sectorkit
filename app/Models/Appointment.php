@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class Appointment extends Model
@@ -29,13 +31,49 @@ class Appointment extends Model
     protected static function booted(): void
     {
         static::creating(fn (self $appointment) => $appointment->reference ??= Str::upper(Str::random(12)));
+        static::saved(fn (self $appointment) => $appointment->holdTime());
+    }
 
-        // The unique slot_key makes the database refuse a second booking of the same time.
-        static::saving(function (self $appointment) {
-            $appointment->slot_key = $appointment->status === 'cancelled'
-                ? null
-                : $appointment->team_member_id.'|'.$appointment->starts_at->format('Y-m-d H:i');
-        });
+    /** The appointment and the time it holds are stored together or not at all. */
+    public function save(array $options = []): bool
+    {
+        return DB::transaction(fn () => parent::save($options));
+    }
+
+    /** The unique keys make the database refuse a second booking of the same time. */
+    private function holdTime(): void
+    {
+        if (! $this->wasRecentlyCreated && ! $this->wasChanged(['status', 'team_member_id', 'starts_at', 'ends_at'])) {
+            return;
+        }
+
+        $this->holds()->delete();
+
+        if ($this->status !== 'cancelled') {
+            $this->holds()->insert(array_map(
+                fn (string $key) => ['appointment_id' => $this->id, 'slot_key' => $key],
+                $this->slotKeys(),
+            ));
+        }
+    }
+
+    /** @return list<string> one key for every five minutes */
+    private function slotKeys(): array
+    {
+        $keys = [];
+        $time = $this->starts_at->floorMinutes(5);
+
+        do {
+            $keys[] = $this->team_member_id.'|'.$time->format('Y-m-d H:i');
+            $time = $time->addMinutes(5);
+        } while ($time < $this->ends_at->floorMinutes(5));
+
+        return $keys;
+    }
+
+    public function holds(): HasMany
+    {
+        return $this->hasMany(AppointmentHold::class);
     }
 
     public function teamMember(): BelongsTo

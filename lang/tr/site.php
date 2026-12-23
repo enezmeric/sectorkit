@@ -80,6 +80,7 @@ return [
         'next' => 'En yakın boş saatler',
         'more' => 'Tüm saatleri gör',
         'later' => 'Daha sonraki günler',
+        'what' => 'Ne yaptırmak istersiniz?',
         'who' => 'Kiminle?',
         'when' => 'Ne zaman?',
         'details' => 'Bilgileriniz',

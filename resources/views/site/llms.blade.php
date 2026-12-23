@@ -15,7 +15,7 @@
 ## {!! label('services') !!}
 
 @foreach ($services as $service)
-- [{!! $service->t('title') !!}]({{ lroute('services.show', $service->t('slug')) }}): {!! $service->t('summary') !!}
+- [{!! $service->t('title') !!}]({{ lroute('services.show', $service->t('slug')) }}): {!! $service->t('summary') !!}{!! collect([$service->t('price'), $service->duration ? label('minutes', ['count' => $service->duration]) : null])->filter()->map(fn ($fact) => " {$fact}.")->join('') !!}
 @endforeach
 
 ## {!! label('team') !!}

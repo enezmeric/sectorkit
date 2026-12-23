@@ -40,7 +40,7 @@ class SectorPackTest extends TestCase
 
     public function test_a_new_pack_works_without_any_view_of_its_own(): void
     {
-        $this->useNewPack('barber');
+        $this->useNewPack('bakery');
 
         foreach (['services', 'team_members', 'posts', 'faqs', 'pages', 'working_hours', 'settings'] as $table) {
             DB::table($table)->delete();

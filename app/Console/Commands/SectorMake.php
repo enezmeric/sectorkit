@@ -35,9 +35,8 @@ class SectorMake extends Command
 
         $this->components->info("Created [sectors/{$name}].");
         $this->components->bulletList([
-            "Set SECTOR={$name} in .env",
             'Edit sector.php, content.php and public/theme.css',
-            'Run php artisan migrate:fresh && php artisan sector:install to see it (this erases the current site content)',
+            "Run php artisan sector:use {$name} to see it (this erases the current site content)",
         ]);
 
         return self::SUCCESS;

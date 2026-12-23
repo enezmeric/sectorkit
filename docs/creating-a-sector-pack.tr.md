@@ -5,11 +5,11 @@
 Paket, çekirdeği tek bir mesleğin sitesine dönüştürür. Şununla başlayın:
 
 ```bash
-php artisan sector:make berber
+php artisan sector:make firin
 ```
 
 ```text
-sectors/berber/
+sectors/firin/
   sector.php          ad, schema.org türü, modüller, metinler
   content.php         İngilizce ve Türkçe örnek içerik
   media/              isteğe bağlı örnek görseller
@@ -18,11 +18,10 @@ sectors/berber/
   views/              isteğe bağlı sayfa tasarımları
 ```
 
-Görmek için `.env` içinde `SECTOR=berber` yazıp aşağıdaki iki komutu çalıştırın. **İlki yerel sitenizin içeriğini siler.**
+Görmek için o pakete geçin. **Bu komut yerel sitenizin içeriğini siler**, yönetici hesapları kalır.
 
 ```bash
-php artisan migrate:fresh
-php artisan sector:install
+php artisan sector:use firin
 ```
 
 `public/` içindeki dosyaları değiştirince `php artisan sector:publish` çalıştırın.
@@ -33,14 +32,18 @@ php artisan sector:install
 
 ```php
 'labels' => [
-    'en' => ['team' => 'Barbers', 'appointment.who' => 'Which barber?'],
-    'tr' => ['team' => 'Berberlerimiz', 'appointment.who' => 'Hangi berber?'],
+    'en' => ['team' => 'Bakers', 'services' => 'From the oven'],
+    'tr' => ['team' => 'Ustalarımız', 'services' => 'Fırından çıkanlar'],
 ],
 ```
 
 ## Modüller
 
 Şimdilik tek modül `appointments`. Kaldırırsanız randevu sayfaları, düğmeleri ve paneldeki bölüm kaybolur.
+
+## Fiyat ve süre
+
+Hizmete `price` (her dilde serbest metin) ve dakika olarak `duration` verebilirsiniz. İnternetten randevu bu kadar zamanı boş tutar, süreyi `slot_minutes` değerine uygun seçin.
 
 ## Renkler
 
@@ -52,7 +55,7 @@ php artisan sector:install
 
 ## Sayfa tasarımları
 
-`views/` içindeki bir dosya, `resources/views/site/` içindeki aynı adlı ortak dosyanın yerine geçer. Mümkünse küçük bir parçayı değiştirin: `views/partials/hero.blade.php` ana sayfanın üst bölümü, `views/partials/member.blade.php` ekipten bir kişidir. Ana sayfa bölümleri panelde seçilen sıraya göre dizer, o dosyayı olduğu gibi bırakın. [Doktor paketi](../sectors/doctor) bu iki parçayı değiştiriyor.
+`views/` içindeki bir dosya, `resources/views/site/` içindeki aynı adlı ortak dosyanın yerine geçer. Mümkünse küçük bir parçayı değiştirin: `views/partials/hero.blade.php` ana sayfanın üst bölümü, `views/partials/member.blade.php` ekipten bir kişidir. Ana sayfa bölümleri panelde seçilen sıraya göre dizer, o dosyayı olduğu gibi bırakın. [Doktor paketi](../sectors/doctor) bu iki parçayı değiştiriyor. [Berber paketi](../sectors/barber) ayrıca `partials/service-list.blade.php` dosyasını fiyat tabelasına çeviriyor ve kendi yazı tipini `public/fonts/` içinde getiriyor.
 
 İki kural:
 
@@ -61,7 +64,7 @@ php artisan sector:install
 
 ## İyi bir paket
 
-Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berberin ya da hukuk bürosunun ihtiyacı başka.
+Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Hukuk bürosunun ihtiyacı başka.
 
 ## Pull request açmadan önce
 
