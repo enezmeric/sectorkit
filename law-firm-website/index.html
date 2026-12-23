@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free website for lawyers and small law firms</title>
+<meta name="description" content="Free, open source website template for lawyers: areas of work, lawyers, articles, first meeting booked online, conflict check question. Factual wording without promises. Try the live demo, then install it yourself. MIT licence.">
+<link rel="canonical" href="https://enezmeric.github.io/sectorkit/law-firm-website/">
+<link rel="alternate" hreflang="en" href="https://enezmeric.github.io/sectorkit/law-firm-website/">
+<link rel="alternate" hreflang="tr" href="https://enezmeric.github.io/sectorkit/tr/avukat-sitesi/">
+<link rel="alternate" hreflang="x-default" href="https://enezmeric.github.io/sectorkit/law-firm-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SectorKit">
+<meta property="og:title" content="Free website for lawyers and small law firms">
+<meta property="og:description" content="Free, open source website template for lawyers: areas of work, lawyers, articles, first meeting booked online, conflict check question. Factual wording without promises. Try the live demo, then install it yourself. MIT licence.">
+<meta property="og:url" content="https://enezmeric.github.io/sectorkit/law-firm-website/">
+<meta property="og:image" content="https://enezmeric.github.io/sectorkit/assets/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SectorKit","description":"Free, open source website template for lawyers: areas of work, lawyers, articles, first meeting booked online, conflict check question. Factual wording without promises. Try the live demo, then install it yourself. MIT licence.","url":"https://enezmeric.github.io/sectorkit/law-firm-website/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","tr"],"license":"https://opensource.org/license/mit","sameAs":"https://github.com/enezmeric/sectorkit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it fit the advertising rules of my bar?","acceptedAnswer":{"@type":"Answer","text":"The demo is written carefully, but rules differ from place to place. Read yours before you publish and change the texts where needed."}},{"@type":"Question","name":"Is the legal information in the articles correct?","acceptedAnswer":{"@type":"Answer","text":"It is general information, written with Türkiye in mind, and an example of tone. Check it or replace it with your own."}},{"@type":"Question","name":"Can clients upload documents?","acceptedAnswer":{"@type":"Answer","text":"No, on purpose. The site takes a name, a phone number and a time. Documents belong in a channel made for them."}}]}]}</script>
+<link rel="icon" href="https://enezmeric.github.io/sectorkit/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="https://enezmeric.github.io/sectorkit/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/assets/site.css?v=402edd9e">
+</head>
+<body class="is-law-firm">
+<header class="top wrap">
+<a class="name" href="https://enezmeric.github.io/sectorkit/">SectorKit</a>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/tr/avukat-sitesi/" hreflang="tr" lang="tr">Türkçe</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</header>
+<main>
+<section class="opening"><div class="wrap pack-top">
+<div>
+<h1>Free website for lawyers and small law firms</h1>
+<p class="lead">A finished website for a lawyer or a small law firm. It is set like a contract, says what you work on, and lets people book a first meeting.</p>
+<p class="actions"><a class="button" href="https://enezmeric.github.io/sectorkit/demo/law-firm/en/">Open the demo</a> <a href="https://enezmeric.github.io/sectorkit/demo/law-firm/admin/">Look around the admin panel</a></p>
+</div>
+<div class="shop is-law-firm">
+<p class="sign">Law firm</p>
+<div class="awning"></div>
+<a class="window" href="https://enezmeric.github.io/sectorkit/demo/law-firm/en/"><img src="https://enezmeric.github.io/sectorkit/images/law-firm-home.webp" alt="Law firm website: a sentence that starts as small print and grows until its last words are marked in yellow" width="1440" height="900"></a>
+</div>
+</div></section>
+
+<section class="wrap block facts">
+<h2>What you get</h2>
+<dl>
+<div><dt>A contract people like to read</dt><dd>Every section is a numbered article. Move a section in the panel and the numbers follow.</dd></div>
+<div><dt>Deadlines first</dt><dd>A note tells visitors what to do with an official letter: keep the envelope, write down the date, call. You can change it or switch it off.</dd></div>
+<div><dt>Who is the other side?</dt><dd>The booking form asks for the name, so you see a conflict of interest before the meeting. The question is optional and yours to change.</dd></div>
+<div><dt>Factual wording</dt><dd>No prices, success rates, promises or client reviews in the demo, because many bars restrict them. The form asks people to leave out details of their case.</dd></div>
+</dl>
+</section>
+
+<section class="work"><div class="wrap">
+<div>
+<h2>Install it</h2>
+<p>You need PHP 8.3 and Composer. No Node and no database server.</p>
+<pre><code>git clone https://github.com/enezmeric/sectorkit.git
+cd sectorkit
+composer setup
+php artisan sector:use law-firm --force
+php artisan serve</code></pre>
+<p>The site opens at localhost:8000 and the panel at localhost:8000/admin. On your own computer the trial login is admin / admin.</p>
+</div>
+<div>
+<h2>Or let an AI assistant do it</h2>
+<p>Paste this into Claude Code, Codex, Cursor or another assistant that can work on your computer.</p>
+<blockquote>Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the law-firm pack. My office is called [name], in [city]. We work on [areas], our lawyers are [names], open [hours]. Start the site and tell me what is left to do before it can go live.</blockquote>
+</div>
+</div></section>
+
+<section class="wrap block narrow">
+<h2>Questions</h2>
+<h3>Does it fit the advertising rules of my bar?</h3>
+<p>The demo is written carefully, but rules differ from place to place. Read yours before you publish and change the texts where needed.</p>
+<h3>Is the legal information in the articles correct?</h3>
+<p>It is general information, written with Türkiye in mind, and an example of tone. Check it or replace it with your own.</p>
+<h3>Can clients upload documents?</h3>
+<p>No, on purpose. The site takes a name, a phone number and a time. Documents belong in a channel made for them.</p>
+<h3>What does it cost?</h3>
+<p>Nothing. The code is under the MIT licence, also for client work. You pay only for your own hosting and domain name.</p>
+<h3>Do I need to know how to code?</h3>
+<p>Not for daily use: everything is in the panel. Installing it on a server needs somebody who has done that before. If you never want to think about a server, a hosted website builder suits you better.</p>
+<h2 class="others">More websites</h2>
+<ul>
+<li><a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/restaurant-website/">Free restaurant website with table reservations and menu</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/dentist-website/">Free dentist website with online appointments</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/veterinary-website/">Free website for vets and animal clinics</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/car-repair-website/">Free website for car repair shops and garages</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a></li>
+<li><a href="https://github.com/enezmeric/sectorkit/issues?q=is%3Aissue+is%3Aopen+label%3A%22sector+pack%22">Build this pack</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot">
+<p>People, addresses and prices in the demos are made up. The photos were made with an image generator.</p>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/">Home</a>
+<a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a>
+<a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a>
+<a href="https://enezmeric.github.io/sectorkit/restaurant-website/">Free restaurant website with table reservations and menu</a>
+<a href="https://enezmeric.github.io/sectorkit/dentist-website/">Free dentist website with online appointments</a>
+<a href="https://enezmeric.github.io/sectorkit/veterinary-website/">Free website for vets and animal clinics</a>
+<a href="https://enezmeric.github.io/sectorkit/car-repair-website/">Free website for car repair shops and garages</a>
+<a href="https://enezmeric.github.io/sectorkit/law-firm-website/">Free website for lawyers and small law firms</a>
+<a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</footer>
+</body>
+</html>
