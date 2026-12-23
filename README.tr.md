@@ -1,23 +1,27 @@
 # SectorKit
 
-**Yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, yönetim paneli ve hazır sektör paketleri. Laravel ile yazıldı. Türkçe ve İngilizce.**
+**Yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve hazır sektör paketleri. Şimdilik berber, kuaför, doktor ve klinikler için. Laravel ile yazıldı. Türkçe ve İngilizce.**
 
 [English](README.md) · [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md) · [Katkı verin](CONTRIBUTING.md)
 
-![Doktor ve klinik paketinin ana sayfası](docs/images/home-tr.webp)
+| Berber sitesi | Doktor ve klinik sitesi |
+| --- | --- |
+| ![Berber paketinin ana sayfası: çalışan berber, çizgili direk, randevu düğmesi](docs/images/barber-home-tr.webp) | ![Doktor ve klinik paketinin ana sayfası](docs/images/home-tr.webp) |
 
-**Kurduğunuzda bu siteyi elde edersiniz**; örnek içerikle dolu gelir, panelden kendinizinkiyle değiştirirsiniz. İlk paket doktor ve klinik sitesi. Kişiler, adres ve telefon uydurmadır, fotoğraflar yapay zekâyla üretildi.
+**Kurduğunuzda bu siteyi elde edersiniz**; örnek içerikle dolu gelir, panelden kendinizinkiyle değiştirirsiniz. Kişiler, adresler ve telefonlar uydurmadır, fotoğraflar yapay zekâyla üretildi.
 
 | Yönetim paneli | Ayarlar: bölümleri açın, kapatın, yerini değiştirin |
 | --- | --- |
 | ![Randevular ve yapılacaklar listesiyle yönetim paneli](docs/images/panel.webp) | ![Ana sayfanın her bölümü için anahtar](docs/images/panel-settings.webp) |
-| **Hizmetler** | **Randevu** |
-| ![Fotoğraflı hizmet listesi](docs/images/panel-services.webp) | ![Boş saatleri gösteren randevu sayfası](docs/images/booking.webp) |
+| **Hizmetler** | **Randevu: hizmet, kişi, boş saatler** |
+| ![Fotoğraflı hizmet listesi](docs/images/panel-services.webp) | ![Hizmetleri, fiyatları, berberleri ve boş saatleri gösteren randevu sayfası](docs/images/booking.webp) |
 
 Panel Türkçe de kullanılır.
 
 <details>
-<summary>Ana sayfanın tamamı ve telefondaki hâli</summary>
+<summary>Sayfaların tamamı ve telefondaki hâli</summary>
+
+<img src="docs/images/barber-full.webp" width="560" alt="Fiyat listesiyle berber ana sayfasının tamamı"> <img src="docs/images/barber-phone.webp" width="230" alt="Telefonda berber ana sayfası">
 
 <img src="docs/images/home-full.webp" width="560" alt="Ana sayfanın tamamı"> <img src="docs/images/phone.webp" width="230" alt="Telefonda ana sayfa"> <img src="docs/images/phone-panel.webp" width="230" alt="Telefonda yönetim paneli">
 
@@ -40,6 +44,12 @@ composer setup
 php artisan serve
 ```
 
+`composer setup` doktor paketiyle başlar. Berber sitesi için bir kez şunu çalıştırın:
+
+```bash
+php artisan sector:use barber
+```
+
 ### 3. Açın
 
 | | Adres |
@@ -59,7 +69,8 @@ Panel kısa bir listeyle açılır: şifreniz, işletme adı, fotoğraflar, e-po
 
 ## Neler var
 
-- **İnternetten randevu.** Boş saatler çalışma saatlerinden, aralardan ve kapalı günlerden hesaplanır. Aynı saate ikinci randevuyu veritabanı kabul etmez.
+- **İnternetten randevu.** Boş saatler çalışma saatlerinden, aralardan ve kapalı günlerden hesaplanır. İki saatlik hizmet iki saat yer tutar; çakışan randevuyu veritabanı kabul etmez.
+- **Fiyat listesi.** Her hizmetin fiyatı ve süresi sitede ve randevu alırken görünür.
 - **Her şeyi yöneten panel.** Randevular, mesajlar, hizmetler, ekip, yazılar, sorular, sayfalar, çalışma saatleri ve panele girebilecek kişiler. Telefonda da kullanılır.
 - **Aç / kapat anahtarları.** Ana sayfa bölümleri ve sırası, menü bağlantıları, internetten randevu, mesaj formu, diller, bayraklar, renk, logo, fotoğraflar ve metinler. Kod gerekmez.
 - **WhatsApp butonu.** Her sayfada sabit durur, numaranız ve hazır yazılmış mesajınızla açılır.
@@ -74,14 +85,16 @@ Paket tek bir klasördür: metinler, örnek içerik, fotoğraflar, renkler ve is
 
 | Paket | Durum |
 | --- | --- |
-| Doktor / klinik | Hazır |
-| Berber, hukuk bürosu, restoran, tamirci, sizinki? | [Katkıya açık](https://github.com/enezmeric/sectorkit/issues) |
+| [Berber / kuaför](sectors/barber): fiyat tabelası, koltuklar, damat ve çocuk tıraşı | Hazır |
+| [Doktor / klinik](sectors/doctor): ilk boş saatler, acil durum notu | Hazır |
+| Hukuk bürosu, restoran, tamirci, sizinki? | [Katkıya açık](https://github.com/enezmeric/sectorkit/issues) |
 
 ```bash
-php artisan sector:make berber
+php artisan sector:use barber    # paketi değiştirir, şu anki içeriğin yerine geçer
+php artisan sector:make firin    # yeni paket başlatır
 ```
 
-Sonrası için: [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md). Çekirdeğe dokunmadan paket yapabilirsiniz.
+Yeni paket için: [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md). Çekirdeğe dokunmadan paket yapabilirsiniz.
 
 ## Yayına alma
 
@@ -97,7 +110,7 @@ Tek işletme için SQLite yeter. MySQL ya da PostgreSQL için kurulumdan önce `
 ## Bilmeniz gerekenler
 
 - Randevu yalnız ad ve telefon saklar. Hasta kayıt sistemi değildir.
-- İnternetten ödeme yoktur.
+- İnternetten ödeme yoktur. Fiyatlar görünür, müşteri size doğrudan öder.
 - Güvenlik açığı bulduysanız [SECURITY.md](SECURITY.md) dosyasındaki yoldan, herkese açık yazmadan bildirin.
 
 ## Katkı verin
@@ -106,4 +119,4 @@ Yeni paketler, çeviriler, düzeltmeler ve tasarım fikirleri bekliyoruz; ilk ke
 
 ## Lisans
 
-[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk ve Hanken Grotesk yazı tipleri [SIL Open Font License](public/fonts) ile gelir.
+[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk, Hanken Grotesk ve Sofia Sans yazı tipleri SIL Open Font License ile gelir.

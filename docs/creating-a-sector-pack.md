@@ -5,11 +5,11 @@
 A pack turns the core into a website for one trade. Start with:
 
 ```bash
-php artisan sector:make barber
+php artisan sector:make bakery
 ```
 
 ```text
-sectors/barber/
+sectors/bakery/
   sector.php          name, schema.org type, modules, wording
   content.php         demo content in English and Turkish
   media/              optional demo pictures
@@ -18,11 +18,10 @@ sectors/barber/
   views/              optional page designs
 ```
 
-To see it, set `SECTOR=barber` in `.env` and run the two commands below. **The first one erases the content of your local site.**
+To see it, switch to it. **This erases the content of your local site.** Admin accounts stay.
 
 ```bash
-php artisan migrate:fresh
-php artisan sector:install
+php artisan sector:use bakery
 ```
 
 After changing files in `public/`, run `php artisan sector:publish`.
@@ -33,14 +32,18 @@ Any text in `lang/en/site.php` can be replaced under `labels`. Use the dotted ke
 
 ```php
 'labels' => [
-    'en' => ['team' => 'Barbers', 'appointment.who' => 'Which barber?'],
-    'tr' => ['team' => 'Berberlerimiz', 'appointment.who' => 'Hangi berber?'],
+    'en' => ['team' => 'Bakers', 'services' => 'From the oven'],
+    'tr' => ['team' => 'Ustalarımız', 'services' => 'Fırından çıkanlar'],
 ],
 ```
 
 ## Modules
 
 `appointments` is the only module today. Remove it and the booking pages, buttons and panel entry disappear.
+
+## Prices and length
+
+A service can have a `price` (free text in each language) and a `duration` in minutes. Online booking keeps that much time free, so choose lengths that fit `slot_minutes`.
 
 ## Colours
 
@@ -52,7 +55,7 @@ Put demo pictures in `media/` (WebP, under 200 KB if you can) and use the file n
 
 ## Page designs
 
-A view in `views/` replaces the shared one with the same name in `resources/views/site/`. Replace a small part when you can: `views/partials/hero.blade.php` is the top of the home page, `views/partials/member.blade.php` one person. The home page itself puts the sections in the order the owner chose in the panel, so keep that file. [The doctor pack](../sectors/doctor) replaces those two parts.
+A view in `views/` replaces the shared one with the same name in `resources/views/site/`. Replace a small part when you can: `views/partials/hero.blade.php` is the top of the home page, `views/partials/member.blade.php` one person. The home page itself puts the sections in the order the owner chose in the panel, so keep that file. [The doctor pack](../sectors/doctor) replaces those two parts. [The barber pack](../sectors/barber) also turns `partials/service-list.blade.php` into a price board and brings its own font in `public/fonts/`.
 
 Two rules:
 
@@ -61,7 +64,7 @@ Two rules:
 
 ## What makes a good pack
 
-Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. A barber or a law firm needs something else.
+Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. A law firm needs something else.
 
 ## Before you open a pull request
 

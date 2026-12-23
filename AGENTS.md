@@ -6,10 +6,11 @@ Laravel 13 business website with booking, an admin panel and swappable sector pa
 
 1. Check `php -v` (8.3+) and `composer -V`.
 2. `git clone https://github.com/enezmeric/sectorkit.git && cd sectorkit && composer setup` (asks nothing on a local computer)
-3. `php artisan serve`, then open `http://localhost:8000` and `http://localhost:8000/admin`.
-4. The trial login is `admin` / `admin`. It works only when `APP_ENV=local`, `APP_URL` is a local address and the visitor is on the same computer.
-5. Most wishes need no code. Send the person to the panel: business details, photos, colour, home page sections, menu, WhatsApp button, languages, booking and texts are under Settings.
-6. Before going live follow "Going live" in the README. Ask the person to run `php artisan sector:admin` themselves, so that the password stays with them. Never weaken `app/Support/DemoLogin.php` to make the trial login work on a server.
+3. Pick the pack for the trade: `php artisan sector:use barber` or `doctor`. On a fresh install add `--force`. On a site that is in use never add it: the command erases the content, appointments and messages. No pack for the trade? Start from the closest one and change the texts in the panel, or make a new pack.
+4. `php artisan serve`, then open `http://localhost:8000` and `http://localhost:8000/admin`.
+5. The trial login is `admin` / `admin`. It works only when `APP_ENV=local`, `APP_URL` is a local address and the visitor is on the same computer.
+6. Most wishes need no code. Send the person to the panel: business details, photos, colour, home page sections, menu, WhatsApp button, languages, booking and texts are under Settings.
+7. Before going live follow "Going live" in the README. Ask the person to run `php artisan sector:admin` themselves, so that the password stays with them. Never weaken `app/Support/DemoLogin.php` to make the trial login work on a server.
 
 ## Commands
 
@@ -17,16 +18,18 @@ Laravel 13 business website with booking, an admin panel and swappable sector pa
 - Create an admin or reset a password: `php artisan sector:admin`
 - Test: `composer test`
 - Format: `vendor/bin/pint`
+- Switch the pack: `php artisan sector:use <name>` (erases content, keeps admin accounts)
 - New sector pack: `php artisan sector:make <name>`
 - Copy a pack's public files after changing them: `php artisan sector:publish`
 
 ## Where things are
 
 - `sectors/<name>/`: a pack. Its `views/` replace files of the same name in `resources/views/site/`, `media/` holds demo pictures.
-- `app/Support/Availability.php`: free appointment times.
+- `app/Support/Availability.php`: free appointment times. `Appointment` stores one `appointment_holds` row per five minutes, whose unique key stops overlaps.
 - `app/Admin/ContentTypes.php`: fields of everything the panel edits. Add a content type here, not a new controller.
 - `app/Admin/SettingGroups.php`: every setting in the panel. Add a `Field` here and its label in `lang/*/admin.php`, then read it with `setting('name')`.
 - `app/Support/HomeSections.php`: the home page sections the owner can hide and move.
+- `tests/TestCase.php`: tests run on the doctor pack. Set `protected string $sector = 'barber';` in a test class for another one.
 - `config/sector.php`: languages and their URL words.
 - `lang/{en,tr}/`: all interface text.
 
