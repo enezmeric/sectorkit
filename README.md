@@ -4,6 +4,7 @@
 
 [Türkçe](README.tr.md) · [Create a sector pack](docs/creating-a-sector-pack.md) · [Contribute](CONTRIBUTING.md)
 
+[![Tests](https://github.com/enezmeric/sectorkit/actions/workflows/tests.yml/badge.svg)](https://github.com/enezmeric/sectorkit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![Home page of the doctor and clinic pack](docs/images/doctor-home.png)
