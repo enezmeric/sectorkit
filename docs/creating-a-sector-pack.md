@@ -16,6 +16,7 @@ sectors/bakery/
   public/theme.css    colours and extra styles
   public/icon.svg     browser tab icon
   views/              optional page designs
+  lang/               optional wording of the panel and emails
 ```
 
 To see it, switch to it. **This erases the content of your local site.** Admin accounts stay.
@@ -37,6 +38,8 @@ Any text in `lang/en/site.php` can be replaced under `labels`. Use the dotted ke
 ],
 ```
 
+The panel and the emails can be reworded too: put only the keys you change into `lang/en/admin.php`, `lang/en/mail.php` and the same in `lang/tr/`. See [the restaurant pack](../sectors/restaurant/lang), which says "reservations" instead of "appointments".
+
 ## Modules
 
 `appointments` is the only module today. Remove it and the booking pages, buttons and panel entry disappear.
@@ -46,6 +49,20 @@ Any text in `lang/en/site.php` can be replaced under `labels`. Use the dotted ke
 A service can have a `price` (free text in each language) and a `duration` in minutes. Online booking keeps that much time free, so choose lengths that fit `slot_minutes`.
 
 If not everybody offers a service, list their names in `by`, for example `'by' => ['Mine Soyluer']`. Booking then shows only these people. Leave it out when everybody does it. The owner can change it in the panel.
+
+A `category` (text in each language) puts services under a heading. Services with the same category stand together, as in a menu.
+
+## Booking a table
+
+`'booking' => 'tables'` in `sector.php` turns booking into a reservation: visitors say how many they are and get a table that is big enough, without choosing a service. The team entries are the tables, with a number of `seats` each. The setting `visit_minutes` says how long one is kept.
+
+## Search engines
+
+`schema_type` is a type from schema.org. A function under `schema` can add more to it:
+
+```php
+'schema' => fn () => ['hasMenu' => lroute('services.index')],
+```
 
 ## Colours
 
@@ -66,7 +83,7 @@ Two rules:
 
 ## What makes a good pack
 
-Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. The beauty salon opens with ten painted nails, one for each treatment. A law firm needs something else.
+Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. The beauty salon opens with ten painted nails, one for each treatment. The restaurant shows its room from above, and every table can be clicked. A law firm needs something else.
 
 ## On the project website
 

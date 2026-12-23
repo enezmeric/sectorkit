@@ -31,18 +31,26 @@ class AppointmentController extends Controller
     {
         abort_unless(sector()->has('appointments'), 404);
 
-        $services = Service::query()->published()->get();
+        $tables = sector()->booksTables();
+        $services = $tables ? collect() : Service::query()->published()->get();
         $service = $services->firstWhere('id', (int) old('service_id', $request->integer('service')));
 
         $everybody = TeamMember::query()->bookable()->get();
         $team = $service?->offeredBy($everybody) ?? $everybody;
         $wanted = $request->integer('with') ?: (int) old('team_member_id');
-        $member = $team->firstWhere('id', $wanted) ?? $team->first();
+        $most = $tables ? max(1, (int) $everybody->max('seats')) : null;
+        $guests = $tables ? min($most, max(1, $request->integer('guests') ?: (int) old('guests') ?: min(2, $everybody->firstWhere('id', $wanted)?->seats ?? 2))) : null;
+
+        // A party gets the smallest table that fits, so the big ones stay free for bigger parties.
+        $team = $team->filter(fn (TeamMember $member) => $member->seatsFor($guests))->values();
+        $member = $team->firstWhere('id', $wanted) ?? $team->sortBy(fn (TeamMember $member) => $tables ? $member->seats ?? 100 : 0)->first();
 
         return view(sector()->view('appointment.create'), [
             'team' => $team,
             'canChoose' => $everybody->count() > 1 && $team->isNotEmpty(),
             'member' => $member,
+            'guests' => $guests,
+            'mostGuests' => $most,
             'services' => $services,
             'service' => $service,
             'minutes' => $availability->minutesFor($service),
@@ -60,19 +68,21 @@ class AppointmentController extends Controller
         }
 
         $member = TeamMember::query()->bookable()->findOrFail($request->integer('team_member_id'));
-        $service = Service::query()->find($request->validated('service_id'));
+        $service = sector()->booksTables() ? null : Service::query()->find($request->validated('service_id'));
         $minutes = $availability->minutesFor($service);
         $time = CarbonImmutable::createFromFormat('Y-m-d H:i', $request->validated('time'))->startOfMinute();
         $taken = fn () => ValidationException::withMessages(['time' => label('appointment.taken')]);
 
         // The page only offers people who do this service, so this is an old page or a made-up request.
         throw_if($service?->offeredBy(collect([$member]))->isEmpty(), ValidationException::withMessages(['service_id' => label('appointment.other_person')]));
+        throw_unless($member->seatsFor((int) $request->validated('guests')), ValidationException::withMessages(['guests' => label('appointment.too_small')]));
         throw_unless($availability->isFree($member, $time, $minutes), $taken);
 
         try {
             $appointment = Appointment::query()->create([
-                ...$request->safe()->only(['service_id', 'name', 'phone', 'email', 'note']),
+                ...$request->safe()->only(['guests', 'name', 'phone', 'email', 'note']),
                 'team_member_id' => $member->id,
+                'service_id' => $service?->id,
                 'starts_at' => $time,
                 'ends_at' => $time->addMinutes($minutes),
                 'locale' => app()->getLocale(),

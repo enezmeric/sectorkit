@@ -12,7 +12,7 @@
                 @if ($services->isNotEmpty())
                     <section class="section wrap">
                         <div class="section-head"><h2>{{ label('services') }}</h2><p>{{ label('services_intro') }}</p></div>
-                        @include(sector()->view('partials.service-list'))
+                        @include('site.partials.service-groups')
                     </section>
                 @endif
                 @break

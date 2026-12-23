@@ -5,7 +5,7 @@
         @if ($services->isEmpty())
             <p>{{ label('nothing_yet') }}</p>
         @else
-            @include('sector::partials.service-list')
+            @include('site.partials.service-groups')
             <div class="after-shades">@include('site.partials.service-list')</div>
         @endif
     </div>

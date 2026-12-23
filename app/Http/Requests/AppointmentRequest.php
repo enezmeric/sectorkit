@@ -11,6 +11,7 @@ class AppointmentRequest extends PublicFormRequest
         return [
             'team_member_id' => ['required', Rule::exists('team_members', 'id')->where('is_published', true)->where('takes_appointments', true)],
             'service_id' => ['nullable', Rule::exists('services', 'id')->where('is_published', true)],
+            'guests' => sector()->booksTables() ? ['required', 'integer', 'min:1', 'max:100'] : ['prohibited'],
             'time' => ['required', 'date_format:Y-m-d H:i'],
             'name' => ['required', 'string', 'max:120'],
             'phone' => ['required', ...$this->phoneRules()],

@@ -24,7 +24,7 @@ class Availability
     {
         $from = CarbonImmutable::today();
         $to = $from->addDays($days ?? $this->horizon());
-        $minutes ??= $this->slotMinutes();
+        $minutes ??= $this->minutesFor(null);
 
         $taken = Appointment::query()
             ->where('status', '!=', 'cancelled')
@@ -80,10 +80,10 @@ class Availability
         return max(5, (int) setting('slot_minutes', 30));
     }
 
-    /** How long a visit for this service takes. Without a length of its own it takes one slot. */
+    /** How long a visit for this service takes. Without a length of its own it takes the usual one, or one slot. */
     public function minutesFor(?Service $service): int
     {
-        return $service?->duration ? max(5, $service->duration) : $this->slotMinutes();
+        return max(5, (int) ($service?->duration ?: setting('visit_minutes') ?: $this->slotMinutes()));
     }
 
     public function horizon(): int

@@ -3,6 +3,7 @@
     <dl class="facts">
         <div><dt>{{ __('admin.time') }}</dt><dd>{{ $appointment->starts_at->isoFormat('dddd D MMMM YYYY, HH:mm') }} – {{ $appointment->ends_at->format('H:i') }}</dd></div>
         <div><dt>{{ label('appointment.with') }}</dt><dd>{{ $appointment->teamMember?->name }}</dd></div>
+        @if ($appointment->guests)<div><dt>{{ label('fields.guests') }}</dt><dd>{{ $appointment->guests }}</dd></div>@endif
         @if ($appointment->service)<div><dt>{{ label('appointment.for') }}</dt><dd>{{ $appointment->service->t('title') }}</dd></div>@endif
         <div><dt>{{ label('fields.phone') }}</dt><dd><a href="tel:{{ preg_replace('/[^0-9+]/', '', $appointment->phone) }}">{{ $appointment->phone }}</a></dd></div>
         @if ($appointment->email)<div><dt>{{ label('fields.email') }}</dt><dd><a href="mailto:{{ $appointment->email }}">{{ $appointment->email }}</a></dd></div>@endif

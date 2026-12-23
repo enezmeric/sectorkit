@@ -4,6 +4,19 @@
         <p class="lead">{{ label('appointment.intro') }}</p>
         @if ($errors->any())<p class="error" role="alert">{{ label('form.errors') }}</p>@endif
 
+        @if ($mostGuests)
+            @error('guests')<p class="error">{{ $message }}</p>@enderror
+            <nav class="who" aria-label="{{ label('appointment.how_many') }}">
+                <h2>{{ label('appointment.how_many') }}</h2>
+                <div class="choices is-small">
+                    @for ($count = 1; $count <= $mostGuests; $count++)
+                        <a href="{{ lroute('appointment', array_filter(['guests' => $count, 'with' => $member?->id, 'time' => $selectedTime])) }}" @if ($count === $guests) aria-current="true" @endif><strong>{{ $count }}</strong></a>
+                    @endfor
+                </div>
+                <p class="hint">{{ label('appointment.more_guests') }}</p>
+            </nav>
+        @endif
+
         @if ($services->isNotEmpty())
             <nav class="who" aria-label="{{ label('appointment.what') }}">
                 <h2>{{ label('appointment.what') }}</h2>
@@ -26,7 +39,7 @@
                 <h2>{{ label('appointment.who') }}</h2>
                 <div class="choices">
                     @foreach ($team as $person)
-                        <a href="{{ lroute('appointment', array_filter(['service' => $service?->id, 'with' => $person->id, 'time' => $selectedTime])) }}" @if ($person->is($member)) aria-current="true" @endif>
+                        <a href="{{ lroute('appointment', array_filter(['guests' => $guests, 'service' => $service?->id, 'with' => $person->id, 'time' => $selectedTime])) }}" @if ($person->is($member)) aria-current="true" @endif>
                             <strong>{{ $person->name }}</strong> <span>{{ $person->t('title') }}</span>
                         </a>
                     @endforeach
@@ -40,7 +53,8 @@
             <form method="post" action="{{ lroute('appointment.store') }}">
                 @csrf
                 <input type="hidden" name="team_member_id" value="{{ $member->id }}">
-                <input type="hidden" name="service_id" value="{{ $service?->id }}">
+                @if ($guests)<input type="hidden" name="guests" value="{{ $guests }}">@else<input type="hidden" name="service_id" value="{{ $service?->id }}">@endif
+
                 <h2 id="when">{{ label('appointment.when') }}</h2>
                 @error('time')<p class="error">{{ $message }}</p>@enderror
                 <div class="days" role="radiogroup" aria-labelledby="when">

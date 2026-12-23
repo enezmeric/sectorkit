@@ -12,7 +12,7 @@ class TeamMember extends Model
     protected array $translatable = ['slug', 'title', 'bio', 'credentials'];
 
     protected $fillable = [
-        'name', 'slug', 'title', 'bio', 'credentials', 'room', 'photo',
+        'name', 'slug', 'title', 'bio', 'credentials', 'room', 'seats', 'photo',
         'takes_appointments', 'position', 'is_published',
     ];
 
@@ -25,6 +25,12 @@ class TeamMember extends Model
     public function credentialLines(): array
     {
         return array_values(array_filter(array_map('trim', explode("\n", $this->t('credentials') ?? ''))));
+    }
+
+    /** A table without a number of seats fits everybody. */
+    public function seatsFor(?int $guests): bool
+    {
+        return ! $guests || ! $this->seats || $this->seats >= $guests;
     }
 
     public function scopeBookable(Builder $query): void

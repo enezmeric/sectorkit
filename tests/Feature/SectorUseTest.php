@@ -63,7 +63,8 @@ class SectorUseTest extends TestCase
     public function test_older_appointments_keep_their_time_after_the_update(): void
     {
         // Back to before appointment_holds existed.
-        $this->artisan('migrate:rollback', ['--step' => 2])->assertSuccessful();
+        $since = count(array_filter(glob(database_path('migrations/*.php')), fn (string $file) => basename($file) >= '2026_12_24'));
+        $this->artisan('migrate:rollback', ['--step' => $since])->assertSuccessful();
         $row = ['team_member_id' => 1, 'name' => 'A', 'phone' => '1', 'locale' => 'en', 'consented_at' => now(), 'starts_at' => '2027-06-08 10:00:00', 'ends_at' => '2027-06-08 10:30:00'];
         DB::table('appointments')->insert([
             [...$row, 'reference' => 'AAAA1111', 'status' => 'confirmed', 'slot_key' => '1|2027-06-08 10:00'],

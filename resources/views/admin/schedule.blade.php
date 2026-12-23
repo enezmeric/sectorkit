@@ -15,8 +15,8 @@
         </div>
         <h2>{{ __('admin.booking_title') }}</h2>
         <div class="short">
-            @foreach (['slot_minutes' => 30, 'booking_days' => 30, 'booking_notice' => 120] as $key => $default)
-                @include('admin.partials.input', ['name' => $key, 'text' => __("admin.{$key}"), 'type' => 'number', 'value' => setting($key, $default), 'required' => true])
+            @foreach (['slot_minutes' => 30, 'visit_minutes' => null, 'booking_days' => 30, 'booking_notice' => 120] as $key => $default)
+                @include('admin.partials.input', ['name' => $key, 'text' => __("admin.{$key}"), 'type' => 'number', 'value' => setting($key, $default), 'required' => $default !== null, 'hint' => $default === null ? __("admin.{$key}_hint") : null])
             @endforeach
         </div>
         <button class="button">{{ __('admin.save') }}</button>

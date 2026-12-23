@@ -1,12 +1,14 @@
 # SectorKit
 
-**Yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve hazır sektör paketleri. Şimdilik berber, kuaför ve güzellik salonu, doktor ve klinikler için. Laravel ile yazıldı. Türkçe ve İngilizce.**
+**Yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve hazır sektör paketleri. Şimdilik berber, kuaför ve güzellik salonu, restoran, doktor ve klinikler için. Laravel ile yazıldı. Türkçe ve İngilizce.**
 
 **[Canlı demoyu deneyin](https://enezmeric.github.io/sectorkit/tr/)** · [English](README.md) · [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md) · [Katkı verin](CONTRIBUTING.md)
 
 | Berber sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/barber/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/) | Güzellik salonu sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/beauty-salon/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/beauty-salon/admin-tr/) | Doktor ve klinik sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/doctor/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/doctor/admin-tr/) |
 | --- | --- | --- |
 | ![Berber paketinin ana sayfası: çalışan berber, çizgili direk, randevu düğmesi](docs/images/barber-home-tr.webp) | ![Güzellik salonu paketinin ana sayfası: her bakım için bir tane, on ojeli tırnak](docs/images/salon-home-tr.webp) | ![Doktor ve klinik paketinin ana sayfası](docs/images/home-tr.webp) |
+| **Restoran sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/restaurant/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/restaurant/admin-tr/)** | | |
+| ![Restoran paketinin ana sayfası: yukarıdan görünen yedi masa](docs/images/restaurant-home-tr.webp) | | |
 
 **Kurduğunuzda bu siteyi elde edersiniz**; örnek içerikle dolu gelir, panelden kendinizinkiyle değiştirirsiniz. Kişiler, adresler ve telefonlar uydurmadır, fotoğraflar yapay zekâyla üretildi.
 
@@ -24,6 +26,8 @@ Panel Türkçe de kullanılır.
 <img src="docs/images/barber-full.webp" width="560" alt="Fiyat listesiyle berber ana sayfasının tamamı"> <img src="docs/images/barber-phone.webp" width="230" alt="Telefonda berber ana sayfası">
 
 <img src="docs/images/salon-full.webp" width="560" alt="Renk kartelası gibi dizilmiş bakımlarla güzellik salonu ana sayfasının tamamı"> <img src="docs/images/salon-phone.webp" width="230" alt="Telefonda güzellik salonu ana sayfası">
+
+<img src="docs/images/restaurant-full.webp" width="560" alt="Menüsüyle restoran ana sayfasının tamamı"> <img src="docs/images/restaurant-phone.webp" width="230" alt="Telefonda restoran ana sayfası">
 
 <img src="docs/images/home-full.webp" width="560" alt="Ana sayfanın tamamı"> <img src="docs/images/phone.webp" width="230" alt="Telefonda ana sayfa"> <img src="docs/images/phone-panel.webp" width="230" alt="Telefonda yönetim paneli">
 
@@ -46,7 +50,7 @@ composer setup
 php artisan serve
 ```
 
-`composer setup` doktor paketiyle başlar. Berber sitesi için bir kez şunu çalıştırın:
+`composer setup` doktor paketiyle başlar. Başka bir paket için, örneğin `barber`, `beauty-salon` ya da `restaurant`, bir kez şunu çalıştırın:
 
 ```bash
 php artisan sector:use barber
@@ -83,7 +87,7 @@ Sonra fotoğrafları, fiyatları ve çalışma saatlerini nereden değiştirece�
 
 ```text
 https://github.com/enezmeric/sectorkit deposunu klonla, AGENTS.md ve docs/creating-a-sector-pack.tr.md dosyalarını oku.
-[Restoran] için Türkçe ve İngilizce bir sektör paketi hazırla. php artisan sector:make [restoran] ile başla.
+[Fırın] için Türkçe ve İngilizce bir sektör paketi hazırla. php artisan sector:make [firin] ile başla.
 Bu mesleğin ziyaretçisi önce neyi arar, düşün; ana sayfanın üst bölümünü buna göre tasarla.
 Yalnız uydurma kişiler ve kendi ya da özgür lisanslı görseller kullan. composer test çalıştır, pull request'ten önce sonucu bana göster.
 ```
@@ -92,6 +96,7 @@ Yalnız uydurma kişiler ve kendi ya da özgür lisanslı görseller kullan. com
 
 - **İnternetten randevu.** Boş saatler çalışma saatlerinden, aralardan ve kapalı günlerden hesaplanır. İki saatlik hizmet iki saat yer tutar; çakışan randevuyu veritabanı kabul etmez.
 - **Doğru kişi.** Bir hizmeti kimin yaptığını seçin, randevuda yalnız o kişiler çıksın.
+- **Masa rezervasyonu.** Restoran salonunu gösterir, misafir kişi sayısına uyan masayı ayırtır.
 - **Fiyat listesi.** Her hizmetin fiyatı ve süresi sitede ve randevu alırken görünür.
 - **Her şeyi yöneten panel.** Randevular, mesajlar, hizmetler, ekip, yazılar, sorular, sayfalar, çalışma saatleri ve panele girebilecek kişiler. Telefonda da kullanılır.
 - **Aç / kapat anahtarları.** Ana sayfa bölümleri ve sırası, menü bağlantıları, internetten randevu, mesaj formu, diller, bayraklar, renk, logo, fotoğraflar ve metinler. Kod gerekmez.
@@ -109,8 +114,9 @@ Paket tek bir klasördür: metinler, örnek içerik, fotoğraflar, renkler ve is
 | --- | --- |
 | [Berber / kuaför](sectors/barber): fiyat tabelası, koltuklar, damat ve çocuk tıraşı | Hazır |
 | [Kuaför ve güzellik salonu](sectors/beauty-salon): on oje renginde on bakım, işin ustaları | Hazır |
+| [Restoran / kafe](sectors/restaurant): masaları seçilen salon planı, bölümlü menü | Hazır |
 | [Doktor / klinik](sectors/doctor): ilk boş saatler, acil durum notu | Hazır |
-| Hukuk bürosu, restoran, tamirci, sizinki? | [Katkıya açık](https://github.com/enezmeric/sectorkit/issues) |
+| Hukuk bürosu, tamirci, veteriner, sizinki? | [Katkıya açık](https://github.com/enezmeric/sectorkit/issues) |
 
 ```bash
 php artisan sector:use barber    # paketi değiştirir, şu anki içeriğin yerine geçer
@@ -152,4 +158,4 @@ Yeni paketler, çeviriler, düzeltmeler ve tasarım fikirleri bekliyoruz; ilk ke
 
 ## Lisans
 
-[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk, Hanken Grotesk ve Sofia Sans yazı tipleri SIL Open Font License ile gelir.
+[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk, Hanken Grotesk, Sofia Sans ve Sansita yazı tipleri SIL Open Font License ile gelir.

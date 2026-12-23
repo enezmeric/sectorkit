@@ -37,6 +37,12 @@ class Sector
         return in_array($module, $this->get('modules', []), true);
     }
 
+    /** Visitors book a table for a number of guests, not a person for a service. */
+    public function booksTables(): bool
+    {
+        return $this->get('booking') === 'tables';
+    }
+
     /** The module is part of the pack and switched on in the panel. */
     public function has(string $module): bool
     {
