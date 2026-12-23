@@ -35,13 +35,17 @@ class AppointmentController extends Controller
         $wanted = $request->integer('with') ?: (int) old('team_member_id');
         $member = $team->firstWhere('id', $wanted) ?? $team->first();
 
+        $services = Service::query()->published()->get();
+        $service = $services->firstWhere('id', (int) old('service_id', $request->integer('service')));
+
         return view(sector()->view('appointment.create'), [
             'team' => $team,
             'member' => $member,
-            'services' => Service::query()->published()->get(),
-            'days' => $member ? $availability->upcoming($member) : collect(),
+            'services' => $services,
+            'service' => $service,
+            'minutes' => $availability->minutesFor($service),
+            'days' => $member ? $availability->upcoming($member, minutes: $availability->minutesFor($service)) : collect(),
             'selectedTime' => old('time', $request->string('time')->toString()),
-            'selectedService' => (int) old('service_id', $request->integer('service')),
         ]);
     }
 
@@ -54,17 +58,18 @@ class AppointmentController extends Controller
         }
 
         $member = TeamMember::query()->bookable()->findOrFail($request->integer('team_member_id'));
+        $minutes = $availability->minutesFor(Service::query()->find($request->validated('service_id')));
         $time = CarbonImmutable::createFromFormat('Y-m-d H:i', $request->validated('time'))->startOfMinute();
         $taken = fn () => ValidationException::withMessages(['time' => label('appointment.taken')]);
 
-        throw_unless($availability->isFree($member, $time), $taken);
+        throw_unless($availability->isFree($member, $time, $minutes), $taken);
 
         try {
             $appointment = Appointment::query()->create([
                 ...$request->safe()->only(['service_id', 'name', 'phone', 'email', 'note']),
                 'team_member_id' => $member->id,
                 'starts_at' => $time,
-                'ends_at' => $time->addMinutes($availability->slotMinutes()),
+                'ends_at' => $time->addMinutes($minutes),
                 'locale' => app()->getLocale(),
                 'consented_at' => now(),
             ]);

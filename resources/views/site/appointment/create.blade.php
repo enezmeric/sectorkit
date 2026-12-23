@@ -4,12 +4,28 @@
         <p class="lead">{{ label('appointment.intro') }}</p>
         @if ($errors->any())<p class="error" role="alert">{{ label('form.errors') }}</p>@endif
 
+        @if ($services->isNotEmpty())
+            <nav class="who" aria-label="{{ label('appointment.what') }}">
+                <h2>{{ label('appointment.what') }}</h2>
+                <div class="choices">
+                    @foreach ([...$services, null] as $option)
+                        <a href="{{ lroute('appointment', array_filter(['service' => $option?->id, 'with' => $member?->id, 'time' => $selectedTime])) }}" @if ($option?->id === $service?->id) aria-current="true" @endif>
+                            <strong>{{ $option ? $option->t('title') : label('appointment.any_service') }}</strong>
+                            @if ($option && ($option->duration || $option->t('price')))
+                                <span>{{ collect([$option->duration ? label('minutes', ['count' => $option->duration]) : null, $option->t('price')])->filter()->join(', ') }}</span>
+                            @endif
+                        </a>
+                    @endforeach
+                </div>
+            </nav>
+        @endif
+
         @if ($team->count() > 1)
             <nav class="who" aria-label="{{ label('appointment.who') }}">
                 <h2>{{ label('appointment.who') }}</h2>
                 <div class="choices">
                     @foreach ($team as $person)
-                        <a href="{{ lroute('appointment', array_filter(['with' => $person->id, 'service' => $selectedService])) }}" @if ($person->is($member)) aria-current="true" @endif>
+                        <a href="{{ lroute('appointment', array_filter(['service' => $service?->id, 'with' => $person->id, 'time' => $selectedTime])) }}" @if ($person->is($member)) aria-current="true" @endif>
                             <strong>{{ $person->name }}</strong> <span>{{ $person->t('title') }}</span>
                         </a>
                     @endforeach
@@ -23,6 +39,7 @@
             <form method="post" action="{{ lroute('appointment.store') }}">
                 @csrf
                 <input type="hidden" name="team_member_id" value="{{ $member->id }}">
+                <input type="hidden" name="service_id" value="{{ $service?->id }}">
                 <h2 id="when">{{ label('appointment.when') }}</h2>
                 @error('time')<p class="error">{{ $message }}</p>@enderror
                 <div class="days" role="radiogroup" aria-labelledby="when">
@@ -42,15 +59,6 @@
 
                 <h2>{{ label('appointment.details') }}</h2>
                 <div class="fields">
-                    <div class="field">
-                        <label for="service_id">{{ label('fields.service_id') }}</label>
-                        <select id="service_id" name="service_id">
-                            <option value="">{{ label('appointment.any_service') }}</option>
-                            @foreach ($services as $service)
-                                <option value="{{ $service->id }}" @selected($selectedService === $service->id)>{{ $service->t('title') }}</option>
-                            @endforeach
-                        </select>
-                    </div>
                     @include('site.partials.field', ['name' => 'name', 'required' => true, 'autocomplete' => 'name'])
                     @include('site.partials.field', ['name' => 'phone', 'type' => 'tel', 'required' => true, 'autocomplete' => 'tel'])
                     @include('site.partials.field', ['name' => 'email', 'type' => 'email', 'autocomplete' => 'email'])

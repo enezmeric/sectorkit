@@ -80,6 +80,7 @@ return [
         'next' => 'Next free times',
         'more' => 'See all times',
         'later' => 'Later days',
+        'what' => 'What would you like?',
         'who' => 'With whom?',
         'when' => 'When?',
         'details' => 'Your details',
