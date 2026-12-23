@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free beauty salon website with online booking and prices</title>
+<meta name="description" content="Free, open source website template for hair salons, nail studios and beauty salons: online booking with the right person, price list and WhatsApp button. Try the live demo, then install it yourself. MIT licence.">
+<link rel="canonical" href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">
+<link rel="alternate" hreflang="en" href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">
+<link rel="alternate" hreflang="tr" href="https://enezmeric.github.io/sectorkit/tr/guzellik-salonu-sitesi/">
+<link rel="alternate" hreflang="x-default" href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SectorKit">
+<meta property="og:title" content="Free beauty salon website with online booking and prices">
+<meta property="og:description" content="Free, open source website template for hair salons, nail studios and beauty salons: online booking with the right person, price list and WhatsApp button. Try the live demo, then install it yourself. MIT licence.">
+<meta property="og:url" content="https://enezmeric.github.io/sectorkit/beauty-salon-website/">
+<meta property="og:image" content="https://enezmeric.github.io/sectorkit/assets/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SectorKit","description":"Free, open source website template for hair salons, nail studios and beauty salons: online booking with the right person, price list and WhatsApp button. Try the live demo, then install it yourself. MIT licence.","url":"https://enezmeric.github.io/sectorkit/beauty-salon-website/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","tr"],"license":"https://opensource.org/license/mit","sameAs":"https://github.com/enezmeric/sectorkit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it suit a nail studio or a hairdresser alone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Delete the treatments you do not offer in the panel, the row of nails gets shorter by itself."}},{"@type":"Question","name":"Can a customer book hair and nails together?","acceptedAnswer":{"@type":"Answer","text":"Not in one booking. They can book one after the other, or you add a combined treatment with its own price and length."}},{"@type":"Question","name":"Can I sell packages or take a deposit?","acceptedAnswer":{"@type":"Answer","text":"No. The site shows prices and takes booking requests. Customers pay you directly."}}]}]}</script>
+<link rel="icon" href="https://enezmeric.github.io/sectorkit/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="https://enezmeric.github.io/sectorkit/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/assets/site.css?v=44d7ad78">
+</head>
+<body class="is-beauty-salon">
+<header class="top wrap">
+<a class="name" href="https://enezmeric.github.io/sectorkit/">SectorKit</a>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/tr/guzellik-salonu-sitesi/" hreflang="tr" lang="tr">Türkçe</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</header>
+<main>
+<section class="opening"><div class="wrap pack-top">
+<div>
+<h1>Free beauty salon website with online booking and prices</h1>
+<p class="lead">A finished website for a hair salon, nail studio or beauty salon. Customers choose a treatment, see who offers it and book a free time.</p>
+<p class="actions"><a class="button" href="https://enezmeric.github.io/sectorkit/demo/beauty-salon/en/">Open the demo</a> <a href="https://enezmeric.github.io/sectorkit/demo/beauty-salon/admin/">Look around the admin panel</a></p>
+</div>
+<div class="shop is-beauty-salon">
+<p class="sign">Salon</p>
+<div class="awning"></div>
+<a class="window" href="https://enezmeric.github.io/sectorkit/demo/beauty-salon/en/"><img src="https://enezmeric.github.io/sectorkit/images/salon-home.webp" alt="Beauty salon website: ten painted nails, one per treatment, beside a laughing woman with colourful nails" width="1440" height="900"></a>
+</div>
+</div></section>
+
+<section class="wrap block facts">
+<h2>What you get</h2>
+<dl>
+<div><dt>Ten nails, ten treatments</dt><dd>The home page opens with a row of painted nails. Each one leads to a treatment, and the price list below uses the same colours.</dd></div>
+<div><dt>Booked with the right person</dt><dd>You choose who does colour and who does pedicures. Booking shows only the people who offer the treatment.</dd></div>
+<div><dt>As long as it takes</dt><dd>Brows take half an hour, highlights three hours, a bride four. That time stays free, and the next booking starts after it.</dd></div>
+<div><dt>Careful advice</dt><dd>The demo texts explain the skin test before colour and when to see a doctor first. Check them against your own practice before you publish.</dd></div>
+</dl>
+</section>
+
+<section class="work"><div class="wrap">
+<div>
+<h2>Install it</h2>
+<p>You need PHP 8.3 and Composer. No Node and no database server.</p>
+<pre><code>git clone https://github.com/enezmeric/sectorkit.git
+cd sectorkit
+composer setup
+php artisan sector:use beauty-salon --force
+php artisan serve</code></pre>
+<p>The site opens at localhost:8000 and the panel at localhost:8000/admin. On your own computer the trial login is admin / admin.</p>
+</div>
+<div>
+<h2>Or let an AI assistant do it</h2>
+<p>Paste this into Claude Code, Codex, Cursor or another assistant that can work on your computer.</p>
+<blockquote>Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the beauty-salon pack. My salon is called [name], in [city]. My team is [names and what each of them does]. My treatments and prices are: [haircut 900, manicure 500]. Start the site and tell me what is left to do before it can go live.</blockquote>
+</div>
+</div></section>
+
+<section class="wrap block narrow">
+<h2>Questions</h2>
+<h3>Does it suit a nail studio or a hairdresser alone?</h3>
+<p>Yes. Delete the treatments you do not offer in the panel, the row of nails gets shorter by itself.</p>
+<h3>Can a customer book hair and nails together?</h3>
+<p>Not in one booking. They can book one after the other, or you add a combined treatment with its own price and length.</p>
+<h3>Can I sell packages or take a deposit?</h3>
+<p>No. The site shows prices and takes booking requests. Customers pay you directly.</p>
+<h3>What does it cost?</h3>
+<p>Nothing. The code is under the MIT licence, also for client work. You pay only for your own hosting and domain name.</p>
+<h3>Do I need to know how to code?</h3>
+<p>Not for daily use: everything is in the panel. Installing it on a server needs somebody who has done that before. If you never want to think about a server, a hosted website builder suits you better.</p>
+<h2 class="others">More websites</h2>
+<ul>
+<li><a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a></li>
+<li><a href="https://github.com/enezmeric/sectorkit/issues?q=is%3Aissue+is%3Aopen+label%3A%22sector+pack%22">Build this pack</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot">
+<p>People, addresses and prices in the demos are made up. The photos were made with an image generator.</p>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/">Home</a>
+<a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a>
+<a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a>
+<a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</footer>
+</body>
+</html>
