@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free doctor and clinic website with online appointments</title>
+<meta name="description" content="Free, open source website template for doctors and clinics with online appointments, doctors, services and articles. Try the live demo, then install it yourself. MIT licence.">
+<link rel="canonical" href="https://enezmeric.github.io/sectorkit/clinic-website/">
+<link rel="alternate" hreflang="en" href="https://enezmeric.github.io/sectorkit/clinic-website/">
+<link rel="alternate" hreflang="tr" href="https://enezmeric.github.io/sectorkit/tr/doktor-klinik-sitesi/">
+<link rel="alternate" hreflang="x-default" href="https://enezmeric.github.io/sectorkit/clinic-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SectorKit">
+<meta property="og:title" content="Free doctor and clinic website with online appointments">
+<meta property="og:description" content="Free, open source website template for doctors and clinics with online appointments, doctors, services and articles. Try the live demo, then install it yourself. MIT licence.">
+<meta property="og:url" content="https://enezmeric.github.io/sectorkit/clinic-website/">
+<meta property="og:image" content="https://enezmeric.github.io/sectorkit/assets/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SectorKit","description":"Free, open source website template for doctors and clinics with online appointments, doctors, services and articles. Try the live demo, then install it yourself. MIT licence.","url":"https://enezmeric.github.io/sectorkit/clinic-website/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","tr"],"license":"https://opensource.org/license/mit","sameAs":"https://github.com/enezmeric/sectorkit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it a patient record system?","acceptedAnswer":{"@type":"Answer","text":"No. It stores appointment requests and messages. Keep medical records in the software made for them."}},{"@type":"Question","name":"Can it be used by a dentist, vet or physiotherapist?","acceptedAnswer":{"@type":"Answer","text":"Yes. Change the services, texts and photos in the panel. Packs made for those trades are open for contributors."}},{"@type":"Question","name":"Who checks the health articles?","acceptedAnswer":{"@type":"Answer","text":"You do. The articles in the demo are examples and need a professional's eye before you publish them."}}]}]}</script>
+<link rel="icon" href="https://enezmeric.github.io/sectorkit/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="https://enezmeric.github.io/sectorkit/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/assets/site.css?v=52b88aca">
+</head>
+<body class="is-doctor">
+<header class="top wrap">
+<a class="name" href="https://enezmeric.github.io/sectorkit/">SectorKit</a>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/tr/doktor-klinik-sitesi/" hreflang="tr" lang="tr">Türkçe</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</header>
+<main>
+<section class="opening"><div class="wrap pack-top">
+<div>
+<h1>Free doctor and clinic website with online appointments</h1>
+<p class="lead">A finished website for a doctor, family practice or small clinic. Patients see the next free times first and request one in a minute.</p>
+<p class="actions"><a class="button" href="https://enezmeric.github.io/sectorkit/demo/doctor/en/">Open the demo</a> <a href="https://enezmeric.github.io/sectorkit/demo/doctor/admin/">Look around the admin panel</a></p>
+</div>
+<div class="shop is-doctor">
+<p class="sign">Doctor</p>
+<div class="awning"></div>
+<a class="window" href="https://enezmeric.github.io/sectorkit/demo/doctor/en/"><img src="https://enezmeric.github.io/sectorkit/images/home.webp" alt="Clinic website: a bright consulting room and the practice name on a blue enamel plate" width="1440" height="900"></a>
+</div>
+</div></section>
+
+<section class="wrap block facts">
+<h2>What you get</h2>
+<dl>
+<div><dt>Next free times first</dt><dd>The first appointments of the coming days are on the home page, one tap away.</dd></div>
+<div><dt>Doctors and services</dt><dd>Every doctor has a page with training and free times. Every service explains what to expect.</dd></div>
+<div><dt>Careful with health data</dt><dd>Booking asks for a name and a phone number, not a history. The status page and emails to the practice leave out personal details, and old requests are deleted automatically.</dd></div>
+<div><dt>Emergency note</dt><dd>A line under the header tells people to call 112 instead of booking.</dd></div>
+</dl>
+</section>
+
+<section class="work"><div class="wrap">
+<div>
+<h2>Install it</h2>
+<p>You need PHP 8.3 and Composer. No Node and no database server.</p>
+<pre><code>git clone https://github.com/enezmeric/sectorkit.git
+cd sectorkit
+composer setup
+php artisan sector:use doctor --force
+php artisan serve</code></pre>
+<p>The site opens at localhost:8000 and the panel at localhost:8000/admin. On your own computer the trial login is admin / admin.</p>
+</div>
+<div>
+<h2>Or let an AI assistant do it</h2>
+<p>Paste this into Claude Code, Codex, Cursor or another assistant that can work on your computer.</p>
+<blockquote>Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the doctor pack. My practice is called [name], in [city]. We are [two doctors: names and specialities], open [hours]. Start the site and tell me what is left to do before it can go live.</blockquote>
+</div>
+</div></section>
+
+<section class="wrap block narrow">
+<h2>Questions</h2>
+<h3>Is it a patient record system?</h3>
+<p>No. It stores appointment requests and messages. Keep medical records in the software made for them.</p>
+<h3>Can it be used by a dentist, vet or physiotherapist?</h3>
+<p>Yes. Change the services, texts and photos in the panel. Packs made for those trades are open for contributors.</p>
+<h3>Who checks the health articles?</h3>
+<p>You do. The articles in the demo are examples and need a professional&#039;s eye before you publish them.</p>
+<h3>What does it cost?</h3>
+<p>Nothing. The code is under the MIT licence, also for client work. You pay only for your own hosting and domain name.</p>
+<h3>Do I need to know how to code?</h3>
+<p>Not for daily use: everything is in the panel. Installing it on a server needs somebody who has done that before. If you never want to think about a server, a hosted website builder suits you better.</p>
+<h2 class="others">More websites</h2>
+<ul>
+<li><a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a></li>
+<li><a href="https://github.com/enezmeric/sectorkit/issues?q=is%3Aissue+is%3Aopen+label%3A%22sector+pack%22">Build this pack</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot">
+<p>People, addresses and prices in the demos are made up. The photos were made with an image generator.</p>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/">Home</a>
+<a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a>
+<a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</footer>
+</body>
+</html>

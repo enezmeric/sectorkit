@@ -1,0 +1,36 @@
+# SectorKit
+
+> Free, open source website for barbers, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.
+
+- Source code: https://github.com/enezmeric/sectorkit
+- Instructions for coding assistants: https://github.com/enezmeric/sectorkit/blob/main/AGENTS.md
+- Licence: MIT
+- Needs: PHP 8.3, Composer. SQLite by default.
+
+## Ready websites
+
+- [Free barber website with online booking and price list](https://enezmeric.github.io/sectorkit/barber-website/): A finished website for a barbershop or hairdresser. Customers choose the cut, the barber and a free time. You see it in your panel. Demo: https://enezmeric.github.io/sectorkit/demo/barber/en/
+- [Free doctor and clinic website with online appointments](https://enezmeric.github.io/sectorkit/clinic-website/): A finished website for a doctor, family practice or small clinic. Patients see the next free times first and request one in a minute. Demo: https://enezmeric.github.io/sectorkit/demo/doctor/en/
+
+## Questions
+
+### What does it cost?
+
+Nothing. The code is under the MIT licence, also for client work. You pay only for your own hosting and domain name.
+
+### Do I need to know how to code?
+
+Not for daily use: everything is in the panel. Installing it on a server needs somebody who has done that before. If you never want to think about a server, a hosted website builder suits you better.
+
+### Can customers pay online?
+
+No. Prices are shown, and customers pay you directly.
+
+### There is no pack for my trade. What now?
+
+Take the closest one and change the texts and photos in the panel. Or build a pack, the guide explains every step.
+
+### Is it ready for a real business?
+
+It has automated tests and refuses the trial login on a real server. Follow the "Going live" list, and have the privacy notice checked by a professional.
+

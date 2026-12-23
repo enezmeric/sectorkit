@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free barber website with online booking and price list</title>
+<meta name="description" content="Free, open source barbershop website template with online booking, price board, barbers and WhatsApp button. Try the live demo, then install it yourself. MIT licence.">
+<link rel="canonical" href="https://enezmeric.github.io/sectorkit/barber-website/">
+<link rel="alternate" hreflang="en" href="https://enezmeric.github.io/sectorkit/barber-website/">
+<link rel="alternate" hreflang="tr" href="https://enezmeric.github.io/sectorkit/tr/berber-sitesi/">
+<link rel="alternate" hreflang="x-default" href="https://enezmeric.github.io/sectorkit/barber-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SectorKit">
+<meta property="og:title" content="Free barber website with online booking and price list">
+<meta property="og:description" content="Free, open source barbershop website template with online booking, price board, barbers and WhatsApp button. Try the live demo, then install it yourself. MIT licence.">
+<meta property="og:url" content="https://enezmeric.github.io/sectorkit/barber-website/">
+<meta property="og:image" content="https://enezmeric.github.io/sectorkit/assets/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SectorKit","description":"Free, open source barbershop website template with online booking, price board, barbers and WhatsApp button. Try the live demo, then install it yourself. MIT licence.","url":"https://enezmeric.github.io/sectorkit/barber-website/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","tr"],"license":"https://opensource.org/license/mit","sameAs":"https://github.com/enezmeric/sectorkit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work for a hair salon too?","acceptedAnswer":{"@type":"Answer","text":"Yes. Change the names, photos and services in the panel. The colour is one setting."}},{"@type":"Question","name":"Can a customer book two services at once?","acceptedAnswer":{"@type":"Answer","text":"Not two separate ones. Add a combined service, such as \"Haircut and beard\", with its own price and length."}},{"@type":"Question","name":"Does it send reminders?","acceptedAnswer":{"@type":"Answer","text":"Not yet. You get an email when somebody books, and the customer hears when you confirm or cancel, if they left an email address."}}]}]}</script>
+<link rel="icon" href="https://enezmeric.github.io/sectorkit/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="https://enezmeric.github.io/sectorkit/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/assets/site.css?v=52b88aca">
+</head>
+<body class="is-barber">
+<header class="top wrap">
+<a class="name" href="https://enezmeric.github.io/sectorkit/">SectorKit</a>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/tr/berber-sitesi/" hreflang="tr" lang="tr">Türkçe</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</header>
+<main>
+<section class="opening"><div class="wrap pack-top">
+<div>
+<h1>Free barber website with online booking and price list</h1>
+<p class="lead">A finished website for a barbershop or hairdresser. Customers choose the cut, the barber and a free time. You see it in your panel.</p>
+<p class="actions"><a class="button" href="https://enezmeric.github.io/sectorkit/demo/barber/en/">Open the demo</a> <a href="https://enezmeric.github.io/sectorkit/demo/barber/admin/">Look around the admin panel</a></p>
+</div>
+<div class="shop is-barber">
+<p class="sign">Barber</p>
+<div class="awning"></div>
+<a class="window" href="https://enezmeric.github.io/sectorkit/demo/barber/en/"><img src="https://enezmeric.github.io/sectorkit/images/barber-home.webp" alt="Barber website: a barber cutting hair beside a striped pole, with a booking button" width="1440" height="900"></a>
+</div>
+</div></section>
+
+<section class="wrap block facts">
+<h2>What you get</h2>
+<dl>
+<div><dt>A price board</dt><dd>Seven services with price and length, laid out like the letter board on the wall. Change a price in the panel and it changes everywhere.</dd></div>
+<div><dt>Booking by chair</dt><dd>A haircut takes 30 minutes, a haircut with beard an hour, a groom two hours. The chair stays free for exactly that long.</dd></div>
+<div><dt>Your barbers</dt><dd>Each barber has a page with a photo, chair number and next free times.</dd></div>
+<div><dt>Walk-ins welcome</dt><dd>Opening hours, address, phone and WhatsApp are never more than one tap away.</dd></div>
+</dl>
+</section>
+
+<section class="work"><div class="wrap">
+<div>
+<h2>Install it</h2>
+<p>You need PHP 8.3 and Composer. No Node and no database server.</p>
+<pre><code>git clone https://github.com/enezmeric/sectorkit.git
+cd sectorkit
+composer setup
+php artisan sector:use barber --force
+php artisan serve</code></pre>
+<p>The site opens at localhost:8000 and the panel at localhost:8000/admin. On your own computer the trial login is admin / admin.</p>
+</div>
+<div>
+<h2>Or let an AI assistant do it</h2>
+<p>Paste this into Claude Code, Codex, Cursor or another assistant that can work on your computer.</p>
+<blockquote>Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the barber pack. My shop is called [name], in [city]. My services and prices are: [haircut 600, beard trim 350]. Start the site and tell me what is left to do before it can go live.</blockquote>
+</div>
+</div></section>
+
+<section class="wrap block narrow">
+<h2>Questions</h2>
+<h3>Does it work for a hair salon too?</h3>
+<p>Yes. Change the names, photos and services in the panel. The colour is one setting.</p>
+<h3>Can a customer book two services at once?</h3>
+<p>Not two separate ones. Add a combined service, such as &quot;Haircut and beard&quot;, with its own price and length.</p>
+<h3>Does it send reminders?</h3>
+<p>Not yet. You get an email when somebody books, and the customer hears when you confirm or cancel, if they left an email address.</p>
+<h3>What does it cost?</h3>
+<p>Nothing. The code is under the MIT licence, also for client work. You pay only for your own hosting and domain name.</p>
+<h3>Do I need to know how to code?</h3>
+<p>Not for daily use: everything is in the panel. Installing it on a server needs somebody who has done that before. If you never want to think about a server, a hosted website builder suits you better.</p>
+<h2 class="others">More websites</h2>
+<ul>
+<li><a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a></li>
+<li><a href="https://github.com/enezmeric/sectorkit/issues?q=is%3Aissue+is%3Aopen+label%3A%22sector+pack%22">Build this pack</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot">
+<p>People, addresses and prices in the demos are made up. The photos were made with an image generator.</p>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/">Home</a>
+<a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a>
+<a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</footer>
+</body>
+</html>

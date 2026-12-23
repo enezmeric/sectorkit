@@ -1,0 +1,5 @@
+/* The strip above every demo page. */
+.demo-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem 1.5rem; margin: 0; padding: .55rem 1rem; background: #ffd23f; color: #1d2526; font: 600 .95rem/1.4 "Hanken Grotesk", system-ui, sans-serif; }
+.demo-bar span { font-weight: 500; }
+.demo-bar a { color: inherit; text-underline-offset: .2em; }
+.demo-bar a:focus-visible { outline: 3px solid #1d2526; outline-offset: 2px; }
