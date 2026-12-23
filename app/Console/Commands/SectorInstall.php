@@ -62,10 +62,16 @@ class SectorInstall extends Command
         $content = require sector()->path('content.php');
 
         DB::transaction(function () use ($content, $settings) {
-            foreach (['services' => Service::class, 'team' => TeamMember::class, 'posts' => Post::class, 'faqs' => Faq::class, 'pages' => Page::class] as $key => $model) {
+            // People first, because a service can name who offers it.
+            foreach (['team' => TeamMember::class, 'services' => Service::class, 'posts' => Post::class, 'faqs' => Faq::class, 'pages' => Page::class] as $key => $model) {
                 foreach ($content[$key] ?? [] as $position => $record) {
                     foreach (array_intersect(['image', 'photo'], array_keys($record)) as $column) {
                         $record[$column] = $this->picture($record[$column]);
+                    }
+
+                    if (isset($record['by'])) {
+                        $record['team_ids'] = TeamMember::query()->whereIn('name', $record['by'])->pluck('id')->all();
+                        unset($record['by']);
                     }
 
                     $model::query()->create(in_array($key, ['services', 'team', 'faqs'], true) ? ['position' => $position + 1, ...$record] : $record);

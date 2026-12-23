@@ -1,0 +1,91 @@
+/* Beauty salon. Ten fingers, ten polishes: every treatment has its own colour. */
+
+@font-face { font-family: "Yeseva One"; src: url("fonts/yeseva-one-latin-ext.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Yeseva One"; src: url("fonts/yeseva-one-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
+
+:root {
+  --ink: #2c1226;
+  --muted: #66505f;
+  --line: #dccfe2;
+  --wash: #efe6f4;
+  --brand: #5b1647;
+  --brand-strong: #3f0d31;
+  --deep: #3f0d31;
+  --radius: 10px;
+  --display: "Yeseva One", Georgia, serif;
+  --nail: 50% 50% 14% 14% / 38% 38% 8% 8%;
+}
+
+h1, h2, h3 { line-height: 1.12; letter-spacing: 0; }
+.brand { font-size: 1.5rem; }
+
+/* The polishes, in the order of the treatments. After ten they start again. */
+.polish > :nth-child(10n+1) { --polish: #c4122f; --on-polish: #fff; }
+.polish > :nth-child(10n+2) { --polish: #ff7f6a; --on-polish: #2c1226; }
+.polish > :nth-child(10n+3) { --polish: #5b1647; --on-polish: #fff; }
+.polish > :nth-child(10n+4) { --polish: #f7c548; --on-polish: #2c1226; }
+.polish > :nth-child(10n+5) { --polish: #0d6b68; --on-polish: #fff; }
+.polish > :nth-child(10n+6) { --polish: #f3b6cf; --on-polish: #2c1226; }
+.polish > :nth-child(10n+7) { --polish: #2b3a8c; --on-polish: #fff; }
+.polish > :nth-child(10n+8) { --polish: #b8a1e6; --on-polish: #2c1226; }
+.polish > :nth-child(10n+9) { --polish: #3a2a2a; --on-polish: #fff; }
+.polish > :nth-child(10n) { --polish: #9fd3c0; --on-polish: #2c1226; }
+
+/* Text, nails and the big photo nail all stand on the lower edge. */
+.ten { background: var(--wash); overflow: hidden; }
+.ten-row { display: grid; gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 4rem); }
+.ten.has-photo .ten-row { grid-template-columns: minmax(0, 1fr) minmax(0, 24.5rem); }
+.ten-text { align-self: center; }
+.ten h1 { font-size: clamp(3.6rem, 2rem + 6.2vw, 7.2rem); line-height: .95; margin-left: -.03em; }
+.ten .lead { margin-top: 1.25rem; color: var(--ink); max-width: 27em; }
+.status { font-weight: 600; }
+.status::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .55rem; border-radius: 50%; border: 2px solid var(--muted); }
+.status.is-open::before { background: #1f8a52; border-color: #1f8a52; }
+.ten-photo { grid-column: 2; grid-row: 1 / span 2; align-self: end; width: 100%; aspect-ratio: 4 / 5.6; object-fit: cover; object-position: 50% 100%; border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+
+/* Two hands: little finger to thumb, thumb to little finger. */
+.nails { display: flex; align-items: end; gap: .6rem; align-self: end; }
+.nails li { flex: 1 1 0; max-width: 5rem; }
+.nails li:nth-child(6) { margin-left: .9rem; }
+.nails a { position: relative; display: grid; place-items: end center; min-height: 10.5rem; padding: 3.4rem .3rem 1rem; border-radius: 50% 50% 0 0 / 34% 34% 0 0; background: var(--polish); color: var(--on-polish); font-weight: 600; line-height: 1.15; text-decoration: none; transition: padding-bottom .2s; }
+.nails span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.nails li:is(:nth-child(2), :nth-child(4), :nth-child(7), :nth-child(9)) a { min-height: 13rem; }
+.nails li:is(:nth-child(3), :nth-child(8)) a { min-height: 14.25rem; }
+.nails a::before, .shade::before { content: ""; position: absolute; left: 20%; top: 1.5rem; width: 9%; height: 1.6rem; border-radius: 1rem; background: rgb(255 255 255 / .55); }
+.nails a:hover { padding-bottom: 1.9rem; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .nails a { transition: none; } }
+
+.next-section { padding-top: clamp(2.5rem, 5vw, 4rem); }
+
+/* The shade card. */
+.shades { columns: 2 22rem; column-gap: clamp(2rem, 6vw, 5rem); }
+.shades li { break-inside: avoid; border-top: 1px solid var(--line); }
+.shades a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: .25rem 1.1rem; align-items: baseline; padding: 1.1rem 0; color: inherit; text-decoration: none; }
+.shade { position: relative; grid-row: 1 / span 2; align-self: start; height: 3.9rem; border-radius: var(--nail); background: var(--polish); }
+.shade::before { top: 18%; height: 28%; }
+.shade-name, .shade-price { font: 400 1.35rem/1.2 var(--display); }
+.shade-price { white-space: nowrap; font-size: 1.2rem; }
+.shade-text { grid-column: 2 / -1; color: var(--muted); }
+.shade-time { white-space: nowrap; font-weight: 600; }
+.shades a:hover .shade-name { text-decoration: underline; text-decoration-thickness: 2px; }
+.after-shades { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.price { font: 400 1.4rem/1.2 var(--display); }
+
+.members { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.member { padding: 0; background: none; }
+.member img, .portrait { aspect-ratio: 4 / 5.2; border-radius: 50% 50% var(--radius) var(--radius) / 38% 38% var(--radius) var(--radius); }
+.member-name { font-size: 1.5rem; }
+.member:hover .member-name { text-decoration: underline; text-decoration-thickness: 2px; }
+
+@media (max-width: 60rem) {
+  .ten.has-photo .ten-row { grid-template-columns: minmax(0, 1fr); }
+  .ten-photo { grid-column: 1; grid-row: auto; max-width: 24rem; margin-inline: auto; }
+  .ten:not(.has-photo) .nails, .nails { justify-content: center; }
+}
+@media (max-width: 40rem) {
+  .nails { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem .55rem; }
+  .nails li:nth-child(6) { margin-left: 0; }
+  .nails a { border-radius: var(--nail); font-size: 1rem; }
+  .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+  .member-name { font-size: 1.25rem; }
+}

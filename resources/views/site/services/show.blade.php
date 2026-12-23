@@ -8,6 +8,9 @@
                 @if ($service->t('price'))<strong class="price">{{ $service->t('price') }}</strong>@endif
                 @if ($service->duration)<span class="muted">{{ label('minutes', ['count' => $service->duration]) }}</span>@endif
             </p>
+            @if ($people->isNotEmpty())
+                <p class="muted done-by">{{ label('done_by') }} @foreach ($people as $person)<a href="{{ lroute('team.show', $person->t('slug')) }}">{{ $person->name }}</a>@if (! $loop->last), @endif @endforeach</p>
+            @endif
             @if ($service->image)<img class="cover" src="{{ media($service->image) }}" alt="">@endif
             <div class="prose">{{ markdown($service->t('body')) }}</div>
         </article>

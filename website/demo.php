@@ -122,8 +122,9 @@ function fill(): void
     $services = Service::query()->orderBy('position')->get();
 
     foreach ($visitors as $i => $name) {
-        $member = TeamMember::query()->orderBy('position')->get()[$i % 3];
         $service = $services[$i % $services->count()];
+        $people = $service->offeredBy(TeamMember::query()->bookable()->get());
+        $member = $people[$i % $people->count()];
         $minutes = app(Availability::class)->minutesFor($service);
         $days = app(Availability::class)->upcoming($member, minutes: $minutes)->values();
         $time = $days[intdiv($i, 3)][min($i, $days[intdiv($i, 3)]->count() - 1)];

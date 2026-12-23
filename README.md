@@ -1,14 +1,14 @@
 # SectorKit
 
-**A free, open source website for local businesses: online booking, price list, admin panel and ready-made sector packs. Today for barbers and hairdressers, doctors and clinics. Built with Laravel. English and Turkish.**
+**A free, open source website for local businesses: online booking, price list, admin panel and ready-made sector packs. Today for barbers, hair and beauty salons, doctors and clinics. Built with Laravel. English and Turkish.**
 
 **[Try the live demo](https://enezmeric.github.io/sectorkit/)** · [Türkçe](README.tr.md) · [Create a sector pack](docs/creating-a-sector-pack.md) · [Contribute](CONTRIBUTING.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-| Barber website: [demo](https://enezmeric.github.io/sectorkit/demo/barber/en/), [panel](https://enezmeric.github.io/sectorkit/demo/barber/admin/) | Doctor and clinic website: [demo](https://enezmeric.github.io/sectorkit/demo/doctor/en/), [panel](https://enezmeric.github.io/sectorkit/demo/doctor/admin/) |
-| --- | --- |
-| ![Home page of the barber pack: barber at work, striped pole, booking button](docs/images/barber-home.webp) | ![Home page of the doctor and clinic pack](docs/images/home.webp) |
+| Barber website: [demo](https://enezmeric.github.io/sectorkit/demo/barber/en/), [panel](https://enezmeric.github.io/sectorkit/demo/barber/admin/) | Beauty salon website: [demo](https://enezmeric.github.io/sectorkit/demo/beauty-salon/en/), [panel](https://enezmeric.github.io/sectorkit/demo/beauty-salon/admin/) | Doctor and clinic website: [demo](https://enezmeric.github.io/sectorkit/demo/doctor/en/), [panel](https://enezmeric.github.io/sectorkit/demo/doctor/admin/) |
+| --- | --- | --- |
+| ![Home page of the barber pack: barber at work, striped pole, booking button](docs/images/barber-home.webp) | ![Home page of the beauty salon pack: ten painted nails, one per treatment](docs/images/salon-home.webp) | ![Home page of the doctor and clinic pack](docs/images/home.webp) |
 
 **Install it and this is the site you get**, filled with demo content that you replace in the panel. The people, addresses and phone numbers are made up, and the photos were made with an image generator.
 
@@ -22,6 +22,8 @@
 <summary>See whole pages and the phone version</summary>
 
 <img src="docs/images/barber-full.webp" width="560" alt="The whole home page of the barber pack with its price list"> <img src="docs/images/barber-phone.webp" width="230" alt="Barber home page on a phone">
+
+<img src="docs/images/salon-full.webp" width="560" alt="The whole home page of the beauty salon pack with its shade card of treatments"> <img src="docs/images/salon-phone.webp" width="230" alt="Beauty salon home page on a phone">
 
 <img src="docs/images/home-full.webp" width="560" alt="The whole home page"> <img src="docs/images/phone.webp" width="230" alt="Home page on a phone"> <img src="docs/images/phone-panel.webp" width="230" alt="Admin panel on a phone">
 
@@ -44,7 +46,7 @@ composer setup
 php artisan serve
 ```
 
-`composer setup` starts with the doctor pack. For the barber website run this once:
+`composer setup` starts with the doctor pack. For another one run this once, for example `barber` or `beauty-salon`:
 
 ```bash
 php artisan sector:use barber
@@ -89,6 +91,7 @@ Use only made-up people and your own or freely licensed pictures. Run composer t
 ## What you get
 
 - **Online booking.** Real free times from opening hours, breaks and closed days. A two-hour service takes two hours, and the database refuses a booking that overlaps another.
+- **The right person.** Choose who offers a service, and booking shows only them.
 - **Price list.** Price and length for every service, shown on the site and while booking.
 - **An admin panel for everything.** Appointments, messages, services, team, articles, questions, pages, opening hours and several people who can sign in. Works on a phone.
 - **On/off switches.** Home page sections and their order, menu links, online booking, message form, languages, flags, colour, logo, photos and texts. No code needed.
@@ -105,6 +108,7 @@ A pack is one folder with wording, demo content, photos, colours and optional pa
 | Pack | Status |
 | --- | --- |
 | [Barber / hairdresser](sectors/barber): price board, chairs, grooms, kids' haircuts | Ready |
+| [Hair and beauty salon](sectors/beauty-salon): ten treatments in ten nail colours, specialists | Ready |
 | [Doctor / clinic](sectors/doctor): next free times, emergency note | Ready |
 | Law firm, restaurant, repair shop, yours? | [Open for contributors](https://github.com/enezmeric/sectorkit/issues) |
 

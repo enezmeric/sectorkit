@@ -45,6 +45,8 @@ Any text in `lang/en/site.php` can be replaced under `labels`. Use the dotted ke
 
 A service can have a `price` (free text in each language) and a `duration` in minutes. Online booking keeps that much time free, so choose lengths that fit `slot_minutes`.
 
+If not everybody offers a service, list their names in `by`, for example `'by' => ['Mine Soyluer']`. Booking then shows only these people. Leave it out when everybody does it. The owner can change it in the panel.
+
 ## Colours
 
 `theme.css` sets the variables that `public/css/site.css` uses. Often that is all you need. Keep text contrast at 4.5:1 or better.
@@ -55,7 +57,7 @@ Put demo pictures in `media/` (WebP, under 200 KB if you can) and use the file n
 
 ## Page designs
 
-A view in `views/` replaces the shared one with the same name in `resources/views/site/`. Replace a small part when you can: `views/partials/hero.blade.php` is the top of the home page, `views/partials/member.blade.php` one person. The home page itself puts the sections in the order the owner chose in the panel, so keep that file. [The doctor pack](../sectors/doctor) replaces those two parts. [The barber pack](../sectors/barber) also turns `partials/service-list.blade.php` into a price board and brings its own font in `public/fonts/`.
+A view in `views/` replaces the shared one with the same name in `resources/views/site/`. Replace a small part when you can: `views/partials/hero.blade.php` is the top of the home page, `views/partials/member.blade.php` one person. The home page itself puts the sections in the order the owner chose in the panel, so keep that file. [The doctor pack](../sectors/doctor) replaces those two parts. [The barber pack](../sectors/barber) also turns `partials/service-list.blade.php` into a price board and brings its own font in `public/fonts/`. [The beauty salon pack](../sectors/beauty-salon) gives every service its own colour in `theme.css`.
 
 Two rules:
 
@@ -64,7 +66,7 @@ Two rules:
 
 ## What makes a good pack
 
-Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. A law firm needs something else.
+Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. The beauty salon opens with ten painted nails, one for each treatment. A law firm needs something else.
 
 ## On the project website
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\Service;
 use App\Models\TeamMember;
 use App\Support\Availability;
 use Illuminate\View\View;
@@ -20,6 +21,7 @@ class TeamController extends Controller
 
         return view(sector()->view('team.show'), [
             'member' => $member,
+            'services' => Service::query()->published()->get()->filter(fn (Service $service) => in_array($member->id, $service->team_ids ?? [], true)),
             'days' => $member->takes_appointments && sector()->has('appointments')
                 ? $availability->upcoming($member)->take(3)
                 : collect(),

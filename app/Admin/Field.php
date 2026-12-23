@@ -76,6 +76,12 @@ final class Field
         return new self($name, 'image', ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096', 'dimensions:max_width=6000,max_height=6000']);
     }
 
+    /** One checkbox per team member. Nobody chosen is stored as empty. */
+    public static function team(string $name): self
+    {
+        return new self($name, 'team', ['nullable', 'array', 'max:200']);
+    }
+
     /** Sections of the home page: each can be switched off and moved. */
     public static function sections(string $name): self
     {

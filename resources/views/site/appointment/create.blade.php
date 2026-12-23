@@ -20,7 +20,8 @@
             </nav>
         @endif
 
-        @if ($team->count() > 1)
+        @if ($canChoose)
+            @error('service_id')<p class="error">{{ $message }}</p>@enderror
             <nav class="who" aria-label="{{ label('appointment.who') }}">
                 <h2>{{ label('appointment.who') }}</h2>
                 <div class="choices">
