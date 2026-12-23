@@ -32,8 +32,7 @@
 .status::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .55rem; border-radius: 50%; border: 2px solid #fff; }
 .status.is-open::before { background: #7ee2a8; border-color: #7ee2a8; }
 
-.emergency { background: #fdeceb; color: #8f1d17; padding-block: .75rem; font-weight: 600; }
-.emergency .wrap { display: block; }
+.urgent { background: #fdeceb; color: #8f1d17; }
 .next-section { padding-top: clamp(2rem, 5vw, 3.5rem); }
 
 /* Portrait above, door plate below. */

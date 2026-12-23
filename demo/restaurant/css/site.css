@@ -87,6 +87,10 @@ ul { list-style: none; }
 .with-aside { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .with-aside aside h2 { font-size: 1.2rem; margin-bottom: 1rem; }
 
+.urgent { background: var(--wash); padding-block: .75rem; }
+.urgent .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+.urgent a { color: inherit; font-weight: 600; }
+
 .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2.5rem, 6vw, 5rem); align-items: center; }
 .hero .lead { margin-top: 1rem; }
 .hero:not(.has-photo) { grid-template-columns: minmax(0, 1fr); }
