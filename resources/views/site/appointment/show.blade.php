@@ -7,6 +7,16 @@
             @if ($appointment->teamMember)<div><dt>{{ label('appointment.with') }}</dt><dd>{{ $appointment->teamMember->name }}</dd></div>@endif
             <div><dt>{{ label('appointment.reference') }}</dt><dd class="reference">{{ $appointment->reference }}</dd></div>
         </dl>
+
+        {{-- Calendar download is unavailable for cancelled appointments. --}}
+        @if ($appointment->status !== 'cancelled')
+            <p>
+                <a class="button" href="{{ lroute('appointment.calendar', $appointment->reference) }}">
+                    {{ label('appointment.calendar_download') }}
+                </a>
+            </p>
+        @endif
+
         @if (in_array($appointment->status, ['pending', 'confirmed'], true))
             <p>{{ label('appointment.change') }}</p>
             @include('site.partials.reach')

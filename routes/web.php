@@ -40,6 +40,10 @@ foreach (Locales::codes() as $locale) {
         Route::get($segment('appointment').'/{appointment:reference}', [Site\AppointmentController::class, 'show'])
             ->middleware('throttle:60,1')->name('appointment.show');
 
+        // Download the appointment as a calendar file.
+        Route::get($segment('appointment').'/{appointment:reference}/calendar.ics', [Site\AppointmentController::class, 'calendar'])
+            ->middleware('throttle:60,1')->name('appointment.calendar');
+
         // Keep last: free pages such as /en/privacy.
         Route::get('{slug}', [Site\PageController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('pages.show');
     });

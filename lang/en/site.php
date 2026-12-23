@@ -103,6 +103,8 @@ return [
             'completed' => ['title' => 'This appointment has taken place', 'text' => 'Thank you for coming.'],
             'cancelled' => ['title' => 'This appointment is cancelled', 'text' => 'You can book a new time whenever you like.'],
         ],
+        'calendar_title' => 'Appointment',
+        'calendar_download' => 'Add to calendar',
     ],
 
     'errors' => [

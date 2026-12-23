@@ -103,6 +103,8 @@ return [
             'completed' => ['title' => 'Bu randevu gerçekleşti', 'text' => 'Geldiğiniz için teşekkürler.'],
             'cancelled' => ['title' => 'Bu randevu iptal edildi', 'text' => 'Dilediğiniz zaman yeni bir saat seçebilirsiniz.'],
         ],
+        'calendar_title' => 'Randevu',
+        'calendar_download' => 'Takvime ekle',
     ],
 
     'errors' => [

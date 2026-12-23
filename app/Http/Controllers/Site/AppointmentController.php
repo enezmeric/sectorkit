@@ -104,4 +104,33 @@ class AppointmentController extends Controller
             ->view(sector()->view('appointment.show'), ['appointment' => $appointment])
             ->withHeaders(['X-Robots-Tag' => 'noindex', 'Cache-Control' => 'no-store, private', 'Referrer-Policy' => 'no-referrer']);
     }
+
+    /** Export an appointment without exposing visitor details. */
+    public function calendar(Appointment $appointment): Response
+    {
+        abort_if($appointment->status === 'cancelled', 404);
+
+        $lines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//SectorKit//Appointments//EN',
+            'BEGIN:VEVENT',
+            'UID:'.hash('sha256', $appointment->reference).'@sectorkit',
+            'DTSTAMP:'.now()->utc()->format('Ymd\THis\Z'),
+            'DTSTART:'.$appointment->starts_at->utc()->format('Ymd\THis\Z'),
+            'DTEND:'.$appointment->ends_at->utc()->format('Ymd\THis\Z'),
+            'SUMMARY:'.label('appointment.calendar_title'),
+            'STATUS:'.($appointment->status === 'pending' ? 'TENTATIVE' : 'CONFIRMED'),
+            'END:VEVENT',
+            'END:VCALENDAR',
+        ];
+
+        return response(implode("\r\n", $lines)."\r\n", 200, [
+            'Content-Type' => 'text/calendar; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="appointment.ics"',
+            'X-Robots-Tag' => 'noindex',
+            'Cache-Control' => 'no-store, private',
+            'Referrer-Policy' => 'no-referrer',
+        ]);
+    }
 }

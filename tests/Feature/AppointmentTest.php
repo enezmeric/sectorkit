@@ -134,4 +134,80 @@ class AppointmentTest extends TestCase
         $this->post('/tr/iletisim', ['name' => 'Ayşe', 'email' => 'a@example.com', 'body' => 'Merhaba', 'consent' => '1'])->assertSessionHas('sent');
         $this->assertDatabaseHas('messages', ['name' => 'Ayşe', 'locale' => 'tr']);
     }
+
+    /** Verify the calendar download and visitor privacy. */
+    public function test_an_appointment_can_be_downloaded_as_a_calendar_file(): void
+    {
+        Mail::fake();
+
+        $this->book([
+            'email' => 'visitor@example.com',
+            'note' => 'Private visitor note',
+        ])->assertSessionHasNoErrors();
+
+        $appointment = Appointment::query()->sole();
+        $url = '/en/appointment/'.$appointment->reference;
+
+        $this->get($url)->assertOk()
+            ->assertSee('Add to calendar');
+
+        $this->get($url.'/calendar.ics')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'text/calendar; charset=UTF-8')
+            ->assertHeader('Content-Disposition', 'attachment; filename="appointment.ics"')
+            ->assertHeader('X-Robots-Tag', 'noindex')
+            ->assertSee('BEGIN:VCALENDAR')
+            ->assertSee('BEGIN:VEVENT')
+            ->assertSee('SUMMARY:Appointment')
+            ->assertSee('STATUS:TENTATIVE')
+            ->assertSee('END:VCALENDAR')
+            ->assertDontSee('Test Visitor')
+            ->assertDontSee('555 111 22 33')
+            ->assertDontSee('visitor@example.com')
+            ->assertDontSee('Private visitor note');
+    }
+
+    /** Verify that appointment times are exported in UTC. */
+    public function test_calendar_times_are_converted_to_utc(): void
+    {
+        $timezone = date_default_timezone_get();
+
+        try {
+            date_default_timezone_set('Europe/Istanbul');
+
+            $this->book()->assertSessionHasNoErrors();
+
+            $appointment = Appointment::query()->sole();
+            $appointment->update([
+                'status' => 'confirmed',
+                'starts_at' => '2027-06-08 10:00:00',
+                'ends_at' => '2027-06-08 10:30:00',
+            ]);
+
+            $this->get('/en/appointment/'.$appointment->reference.'/calendar.ics')
+                ->assertOk()
+                ->assertSee('DTSTART:20270608T070000Z')
+                ->assertSee('DTEND:20270608T073000Z')
+                ->assertSee('STATUS:CONFIRMED');
+        } finally {
+            date_default_timezone_set($timezone);
+        }
+    }
+
+    /** Cancelled appointments must not offer a calendar download. */
+    public function test_a_cancelled_appointment_cannot_be_downloaded(): void
+    {
+        $this->book()->assertSessionHasNoErrors();
+
+        $appointment = Appointment::query()->sole();
+        $appointment->update(['status' => 'cancelled']);
+
+        $url = '/en/appointment/'.$appointment->reference;
+
+        $this->get($url)
+            ->assertOk()
+            ->assertDontSee('Add to calendar');
+
+        $this->get($url.'/calendar.ics')->assertNotFound();
+    }
 }
