@@ -118,7 +118,7 @@ class AppointmentController extends Controller
     /** Export an appointment without exposing visitor details. */
     public function calendar(Appointment $appointment): Response
     {
-        abort_if($appointment->status === 'cancelled', 404);
+        abort_unless(in_array($appointment->status, ['pending', 'confirmed'], true), 404);
 
         $lines = [
             'BEGIN:VCALENDAR',

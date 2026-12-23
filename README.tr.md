@@ -104,7 +104,7 @@ Yalnız uydurma kişiler ve kendi ya da özgür lisanslı görseller kullan. com
 
 ## Neler var
 
-- **İnternetten randevu.** Boş saatler çalışma saatlerinden, aralardan ve kapalı günlerden hesaplanır. İki saatlik hizmet iki saat yer tutar; çakışan randevuyu veritabanı kabul etmez.
+- **İnternetten randevu.** Boş saatler çalışma saatlerinden, aralardan ve kapalı günlerden hesaplanır. İki saatlik hizmet iki saat yer tutar; çakışan randevuyu veritabanı kabul etmez. Ziyaretçi randevusunu takvimine ekleyebilir.
 - **Doğru kişi.** Bir hizmeti kimin yaptığını seçin, randevuda yalnız o kişiler çıksın.
 - **Masa rezervasyonu.** Restoran salonunu gösterir, misafir kişi sayısına uyan masayı ayırtır.
 - **Fiyat listesi.** Her hizmetin fiyatı ve süresi sitede ve randevu alırken görünür.
