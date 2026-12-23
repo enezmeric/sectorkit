@@ -40,7 +40,7 @@ class SeoController extends Controller
     /** Plain summary of the site for AI assistants, see llmstxt.org. */
     public function llms(): Response
     {
-        app()->setLocale(Locales::default());
+        app()->setLocale(in_array(Locales::default(), Locales::visible(), true) ? Locales::default() : Locales::visible()[0]);
 
         return response()->view('site.llms', [
             'services' => Service::query()->published()->get(),
@@ -51,7 +51,7 @@ class SeoController extends Controller
 
     private function urls(string $name, ?callable $slug = null): array
     {
-        return collect(Locales::codes())
+        return collect(Locales::visible())
             ->mapWithKeys(fn (string $locale) => [$locale => lroute($name, $slug ? $slug($locale) : [], $locale)])
             ->all();
     }

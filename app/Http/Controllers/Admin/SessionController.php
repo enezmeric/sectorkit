@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\DemoLogin;
 use App\Support\Locales;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ class SessionController extends Controller
     {
         app()->setLocale($request->getPreferredLanguage(Locales::codes()) ?? Locales::default());
 
-        return view('admin.login');
+        return view('admin.login', ['demo' => DemoLogin::allowed($request) && DemoLogin::exists()]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -24,9 +25,13 @@ class SessionController extends Controller
         app()->setLocale($request->getPreferredLanguage(Locales::codes()) ?? Locales::default());
 
         $credentials = $request->validate([
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string', 'max:190'],
             'password' => ['required', 'string'],
         ]);
+
+        if (strtolower(trim($credentials['email'])) === DemoLogin::NAME && ! DemoLogin::allowed($request)) {
+            throw ValidationException::withMessages(['email' => __('admin.demo_blocked')]);
+        }
 
         if (! Auth::attempt([...$credentials, 'is_admin' => true], $request->boolean('remember'))) {
             throw ValidationException::withMessages(['email' => __('auth.failed')]);

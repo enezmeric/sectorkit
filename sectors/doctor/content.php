@@ -2,6 +2,7 @@
 
 /*
 | Demo content. Every person, address and number here is made up.
+| The pictures in media/ were made with an image generator; the people in them do not exist.
 | Articles hold general information only; have a clinician review them before real use.
 */
 
@@ -23,8 +24,16 @@ return [
             'en' => 'Ground floor, step-free entrance. The tram stop is a five-minute walk away.',
             'tr' => 'Zemin kat, girişte basamak yok. Tramvay durağı beş dakika yürüme mesafesinde.',
         ],
+        'about' => [
+            'en' => 'A quiet waiting room, three consulting rooms and time to talk. Visits are planned for thirty minutes, so nobody has to rush through their questions.',
+            'tr' => 'Sakin bir bekleme salonu, üç muayene odası ve konuşmaya yetecek zaman. Her muayeneye otuz dakika ayırıyoruz, kimse sorusunu aceleyle sormak zorunda kalmıyor.',
+        ],
+        'cover_image' => 'hero.webp',
+        'place_image' => 'waiting-room.webp',
         'phone' => '+90 555 000 00 00',
         'whatsapp' => '+90 555 000 00 00',
+        'whatsapp_label' => ['en' => 'Write on WhatsApp', 'tr' => 'WhatsApp\'tan yazın'],
+        'whatsapp_text' => ['en' => 'Hello, I would like to ask about an appointment.', 'tr' => 'Merhaba, randevu hakkında bilgi almak istiyorum.'],
         'email' => 'hello@example.com',
         'map_url' => 'https://www.openstreetmap.org/#map=15/38.4560/27.1100',
         'notification_email' => null,
@@ -48,6 +57,7 @@ return [
     'services' => [
         [
             'slug' => ['en' => 'general-check-up', 'tr' => 'genel-muayene'],
+            'image' => 'general-check-up.webp',
             'title' => ['en' => 'General check-up', 'tr' => 'Genel muayene'],
             'summary' => ['en' => 'A full look at how you are doing, with the tests you actually need.', 'tr' => 'Genel durumunuza baştan sona bakış ve gerçekten gereken tetkikler.'],
             'body' => [
@@ -58,6 +68,7 @@ return [
         ],
         [
             'slug' => ['en' => 'child-health', 'tr' => 'cocuk-sagligi'],
+            'image' => 'child-health.webp',
             'title' => ['en' => 'Child health', 'tr' => 'Çocuk sağlığı'],
             'summary' => ['en' => 'Growth checks, vaccinations and the coughs that come home from nursery.', 'tr' => 'Büyüme takibi, aşılar ve kreşten eve gelen öksürükler.'],
             'body' => [
@@ -68,6 +79,7 @@ return [
         ],
         [
             'slug' => ['en' => 'long-term-conditions', 'tr' => 'kronik-hastalik-takibi'],
+            'image' => 'long-term-conditions.webp',
             'title' => ['en' => 'Long-term conditions', 'tr' => 'Kronik hastalık takibi'],
             'summary' => ['en' => 'Regular follow-up for high blood pressure, diabetes, thyroid and asthma.', 'tr' => 'Yüksek tansiyon, şeker, tiroit ve astım için düzenli takip.'],
             'body' => [
@@ -78,6 +90,7 @@ return [
         ],
         [
             'slug' => ['en' => 'vaccinations', 'tr' => 'asilar'],
+            'image' => 'vaccinations.webp',
             'title' => ['en' => 'Vaccinations', 'tr' => 'Aşılar'],
             'summary' => ['en' => 'Seasonal flu, tetanus boosters and travel vaccinations for adults.', 'tr' => 'Yetişkinler için mevsimsel grip, tetanos hatırlatma ve seyahat aşıları.'],
             'body' => [
@@ -88,6 +101,7 @@ return [
         ],
         [
             'slug' => ['en' => 'nutrition-advice', 'tr' => 'beslenme-danismanligi'],
+            'image' => 'nutrition-advice.webp',
             'title' => ['en' => 'Nutrition advice', 'tr' => 'Beslenme danışmanlığı'],
             'summary' => ['en' => 'Eating plans that fit your kitchen, your budget and your blood results.', 'tr' => 'Mutfağınıza, bütçenize ve tahlillerinize uyan beslenme planı.'],
             'body' => [
@@ -98,6 +112,7 @@ return [
         ],
         [
             'slug' => ['en' => 'home-visits', 'tr' => 'evde-muayene'],
+            'image' => 'home-visits.webp',
             'title' => ['en' => 'Home visits', 'tr' => 'Evde muayene'],
             'summary' => ['en' => 'For patients in the neighbourhood who cannot come to us.', 'tr' => 'Bize gelemeyen, çevremizdeki hastalar için.'],
             'body' => [
@@ -111,6 +126,7 @@ return [
         [
             'name' => 'Dr. Deniz Aksoy',
             'slug' => ['en' => 'deniz-aksoy', 'tr' => 'deniz-aksoy'],
+            'photo' => 'deniz-aksoy.webp',
             'title' => ['en' => 'Family physician', 'tr' => 'Aile hekimi'],
             'bio' => [
                 'en' => 'Deniz Aksoy looks after adults of all ages, with a particular interest in blood pressure and diabetes. Expect plain words and a written plan at the end of the visit.',
@@ -125,6 +141,7 @@ return [
         [
             'name' => 'Dr. Ege Tunalı',
             'slug' => ['en' => 'ege-tunali', 'tr' => 'ege-tunali'],
+            'photo' => 'ege-tunali.webp',
             'title' => ['en' => 'Paediatrician', 'tr' => 'Çocuk hekimi'],
             'bio' => [
                 'en' => 'Ege Tunalı sees children from birth to eighteen. Parents get time for their questions, and the examination table has seen plenty of teddy bears.',
@@ -139,6 +156,7 @@ return [
         [
             'name' => 'Derya Kılınç',
             'slug' => ['en' => 'derya-kilinc', 'tr' => 'derya-kilinc'],
+            'photo' => 'derya-kilinc.webp',
             'title' => ['en' => 'Dietitian', 'tr' => 'Diyetisyen'],
             'bio' => [
                 'en' => 'Derya Kılınç builds eating plans around what people already cook at home, and works closely with both doctors.',
@@ -186,6 +204,7 @@ return [
     'posts' => [
         [
             'slug' => ['en' => 'measuring-blood-pressure-at-home', 'tr' => 'evde-tansiyon-olcumu'],
+            'image' => 'blood-pressure.webp',
             'title' => ['en' => 'Measuring blood pressure at home', 'tr' => 'Evde tansiyon ölçümü'],
             'summary' => ['en' => 'Five minutes of rest matter more than an expensive device.', 'tr' => 'Beş dakika dinlenmek, pahalı bir aletten daha önemli.'],
             'body' => [
@@ -196,6 +215,7 @@ return [
         ],
         [
             'slug' => ['en' => 'getting-the-most-out-of-your-visit', 'tr' => 'muayeneden-en-iyi-sekilde-yararlanmak'],
+            'image' => 'visit.webp',
             'title' => ['en' => 'Getting the most out of your visit', 'tr' => 'Muayeneden en iyi şekilde yararlanmak'],
             'summary' => ['en' => 'Three questions on a piece of paper go a long way.', 'tr' => 'Kâğıda yazılmış üç soru çok işe yarar.'],
             'body' => [
@@ -206,6 +226,7 @@ return [
         ],
         [
             'slug' => ['en' => 'a-child-with-a-fever', 'tr' => 'atesli-cocuk'],
+            'image' => 'fever.webp',
             'title' => ['en' => 'A child with a fever', 'tr' => 'Ateşli çocuk'],
             'summary' => ['en' => 'How the child behaves tells you more than the thermometer.', 'tr' => 'Çocuğun hâli, termometreden fazlasını söyler.'],
             'body' => [
@@ -213,6 +234,39 @@ return [
                 'tr' => "Ateş, vücudun bir enfeksiyonla savaştığını gösterir. Çoğu zaman dinlenmek ve bol sıvı almak yeter.\n\n## Aynı gün hekime başvurun\n\n- bebek üç aydan küçükse\n- ateş üç günden uzun sürüyorsa\n- çocuk çok az içiyor ya da çok az idrar yapıyorsa\n- içinize sinmeyen bir şey varsa\n\n## 112'yi arayın\n\nÇocuk zor uyanıyorsa, nefes almakta zorlanıyorsa, havale geçiriyorsa ya da bardakla bastırınca solmayan bir döküntüsü varsa beklemeyin.\n\nAteş düşürücü vermeden önce doğru dozu bize ya da eczacınıza sorun. Doz yalnız yaşa değil, kiloya göre belirlenir.",
             ],
             'published_at' => '2026-09-02 09:00',
+        ],
+        [
+            'slug' => ['en' => 'cooking-with-less-salt', 'tr' => 'daha-az-tuzla-yemek'],
+            'image' => 'salt.webp',
+            'title' => ['en' => 'Cooking with less salt', 'tr' => 'Daha az tuzla yemek'],
+            'summary' => ['en' => 'Lemon, garlic and herbs do more than the salt shaker.', 'tr' => 'Limon, sarımsak ve otlar tuzluktan fazlasını yapar.'],
+            'body' => [
+                'en' => "The World Health Organization advises adults to stay under 5 grams of salt a day, about one teaspoon. Most of what we eat is already in the food when we buy it.\n\n## Where it hides\n\n- Bread, cheese and olives\n- Pickles, tomato paste and ready-made sauces\n- Crisps, processed meat and instant soup\n\n## What helps\n\n- Taste before you salt, and take the shaker off the table\n- Rinse olives, brined cheese and tinned beans\n- Finish dishes with lemon, garlic, thyme or dill\n- Cut down in small steps, your taste adjusts within weeks\n\nSalt substitutes often contain potassium. Ask us first if you have kidney disease or take medicine for blood pressure.",
+                'tr' => "Dünya Sağlık Örgütü yetişkinlere günde 5 gramdan, yani yaklaşık bir çay kaşığından az tuz öneriyor. Yediğimiz tuzun çoğu, satın aldığımızda yiyeceğin içinde zaten var.\n\n## Nerede saklanıyor\n\n- Ekmek, peynir ve zeytin\n- Turşu, salça ve hazır soslar\n- Cips, işlenmiş et ve hazır çorba\n\n## Ne işe yarar\n\n- Tatmadan tuz atmayın, tuzluğu sofradan kaldırın\n- Zeytini, salamura peyniri ve konserve baklagili yıkayın\n- Yemeği limon, sarımsak, kekik ya da dereotuyla tamamlayın\n- Yavaş yavaş azaltın, damak tadınız birkaç haftada alışır\n\nTuz yerine satılan ürünlerde çoğu zaman potasyum bulunur. Böbrek hastalığınız varsa ya da tansiyon ilacı kullanıyorsanız önce bize sorun.",
+            ],
+            'published_at' => '2026-08-12 09:00',
+        ],
+        [
+            'slug' => ['en' => 'start-with-a-walk', 'tr' => 'yurumekle-baslayin'],
+            'image' => 'walking.webp',
+            'title' => ['en' => 'Start with a walk', 'tr' => 'Yürümekle başlayın'],
+            'summary' => ['en' => 'Half an hour on five days a week is a good goal, and ten minutes is a good start.', 'tr' => 'Haftada beş gün yarım saat iyi bir hedef, on dakika iyi bir başlangıç.'],
+            'body' => [
+                'en' => "For adults, 150 minutes of moderate activity a week is the usual advice. Brisk walking counts: you can still talk, but no longer sing.\n\n## Make it easy\n\n- Leave your shoes by the door\n- Tie the walk to something you already do, such as the way home from work\n- Split it up, three times ten minutes also counts\n- Go with somebody, you will skip it less often\n\n## When to talk to us first\n\nCome and see us before you start if you have heart disease, get short of breath easily or have fallen recently. Stop and call 112 if you get chest pain that does not go away.",
+                'tr' => "Yetişkinler için genel öneri haftada 150 dakika orta tempolu hareket. Tempolu yürüyüş de sayılır: konuşabilirsiniz ama şarkı söyleyemezsiniz.\n\n## Kolaylaştırın\n\n- Ayakkabınızı kapının yanında bırakın\n- Yürüyüşü zaten yaptığınız bir şeye bağlayın, örneğin iş dönüşüne\n- Bölün, üç kez on dakika da sayılır\n- Biriyle yürüyün, daha az aksatırsınız\n\n## Önce bize danışın\n\nKalp hastalığınız varsa, çabuk nefesiniz daralıyorsa ya da yakın zamanda düştüyseniz başlamadan önce bize gelin. Geçmeyen göğüs ağrısında durun ve 112'yi arayın.",
+            ],
+            'published_at' => '2026-07-08 09:00',
+        ],
+        [
+            'slug' => ['en' => 'keeping-track-of-your-medicines', 'tr' => 'ilaclarinizi-takip-etmek'],
+            'image' => 'medicines.webp',
+            'title' => ['en' => 'Keeping track of your medicines', 'tr' => 'İlaçlarınızı takip etmek'],
+            'summary' => ['en' => 'One list, one box and one pharmacist who knows you.', 'tr' => 'Tek liste, tek kutu ve sizi tanıyan bir eczacı.'],
+            'body' => [
+                'en' => "The more medicines you take, the easier it is to miss one or take it twice.\n\n## Keep one list\n\nWrite down the name, the dose, the time and the reason. Add vitamins and herbal products, because they can affect medicines too. Keep a copy in your wallet.\n\n## At home\n\n- Fill a weekly box on the same day each week\n- Keep medicines dry, cool and out of reach of children\n- Take old ones to a pharmacy that collects them\n\n## Please do not\n\nstop a medicine on your own because you feel better or because of a side effect. Call us, there is often another way.",
+                'tr' => "İlaç sayısı arttıkça birini unutmak ya da iki kez almak kolaylaşır.\n\n## Tek liste tutun\n\nİlacın adını, dozunu, saatini ve neden kullandığınızı yazın. Vitamin ve bitkisel ürünleri de ekleyin, onlar da ilaçları etkileyebilir. Bir kopyasını cüzdanınızda taşıyın.\n\n## Evde\n\n- Haftalık ilaç kutusunu her hafta aynı gün doldurun\n- İlaçları kuru, serin ve çocukların ulaşamayacağı yerde saklayın\n- Eskiyen ilaçları toplayan bir eczaneye götürün\n\n## Lütfen\n\nkendinizi iyi hissettiğiniz ya da yan etki gördüğünüz için ilacı kendi başınıza bırakmayın. Bizi arayın, çoğu zaman başka bir yol vardır.",
+            ],
+            'published_at' => '2026-06-03 09:00',
         ],
     ],
 

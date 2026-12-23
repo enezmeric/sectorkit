@@ -10,6 +10,24 @@ class Locales
         return array_keys(config('sector.locales'));
     }
 
+    /**
+     * Languages that visitors can use. The owner can switch one off in the panel.
+     *
+     * @return list<string>
+     */
+    public static function visible(): array
+    {
+        return array_values(array_filter(self::codes(), fn (string $code) => setting("language_{$code}", true))) ?: self::codes();
+    }
+
+    /** Address of the flag picture, when the language has one. */
+    public static function flag(string $code): ?string
+    {
+        $file = "flags/{$code}.svg";
+
+        return setting('show_flags', true) && is_file(public_path($file)) ? asset($file) : null;
+    }
+
     public static function default(): string
     {
         $locale = config('app.fallback_locale');

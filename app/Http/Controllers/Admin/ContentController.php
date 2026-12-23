@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Admin\ContentTypes;
-use App\Admin\Field;
+use App\Http\Controllers\Admin\Concerns\HandlesFields;
 use App\Http\Controllers\Controller;
 use App\Support\Locales;
 use Illuminate\Database\Eloquent\Model;
@@ -16,15 +16,24 @@ use Illuminate\View\View;
 
 class ContentController extends Controller
 {
-    public function index(string $type): View
+    use HandlesFields;
+
+    public function index(Request $request, string $type): View
     {
         $config = ContentTypes::all()[$type];
+        $search = trim((string) $request->query('q'));
         $sort = $type === 'posts' ? ['published_at', 'desc'] : [$type === 'pages' ? 'id' : 'position', 'asc'];
+
+        $query = $config['model']::query()->orderBy(...$sort)->orderBy('id');
 
         return view('admin.content.index', [
             'type' => $type,
             'config' => $config,
-            'records' => $config['model']::query()->orderBy(...$sort)->orderBy('id')->paginate(50),
+            'search' => $search,
+            // Texts are stored as JSON with escaped letters, so compare them in PHP.
+            'records' => $search === '' ? $query->paginate(50) : $query->get()->filter(
+                fn (Model $record) => collect($record->{$config['title']})->contains(fn ($text) => mb_stripos((string) $text, $search) !== false)
+            ),
         ]);
     }
 
@@ -50,6 +59,16 @@ class ContentController extends Controller
     public function update(Request $request, string $type, int $id): RedirectResponse
     {
         return $this->save($request, $type, ContentTypes::all()[$type]['model']::query()->findOrFail($id));
+    }
+
+    /** Show or hide a record straight from the list. */
+    public function toggle(string $type, int $id): RedirectResponse
+    {
+        $record = ContentTypes::all()[$type]['model']::query()->findOrFail($id);
+        abort_unless(array_key_exists('is_published', $record->getAttributes()), 404);
+        $record->update(['is_published' => ! $record->is_published]);
+
+        return back()->with('status', __($record->is_published ? 'admin.now_shown' : 'admin.now_hidden'));
     }
 
     public function destroy(string $type, int $id): RedirectResponse
@@ -80,18 +99,11 @@ class ContentController extends Controller
     private function save(Request $request, string $type, Model $record): RedirectResponse
     {
         $config = ContentTypes::all()[$type];
-        $request->validate($this->rules($config['fields']), [], $this->names($config['fields']));
+        $this->validateFields($request, $config['fields'], 'admin.fields');
 
         foreach ($config['fields'] as $field) {
-            if ($field->type === 'image') {
-                $this->saveImage($request, $record, $field->name);
-            } elseif ($field->type === 'toggle') {
-                $record->{$field->name} = $request->boolean($field->name);
-            } elseif ($field->translatable) {
-                $record->{$field->name} = $this->translations($request, $field->name);
-            } else {
-                $record->{$field->name} = $request->input($field->name) ?? ($field->name === 'position' ? 0 : null);
-            }
+            $value = $this->fieldValue($request, $field, $record->{$field->name});
+            $record->{$field->name} = $field->name === 'position' ? $value ?? 0 : $value;
         }
 
         if ($config['slug_from']) {
@@ -101,52 +113,6 @@ class ContentController extends Controller
         $record->save();
 
         return redirect()->route('admin.content.edit', [$type, $record->getKey()])->with('status', __('admin.saved'));
-    }
-
-    /** @param list<Field> $fields */
-    private function rules(array $fields): array
-    {
-        $rules = [];
-
-        foreach ($fields as $field) {
-            if (! $field->translatable) {
-                $rules[$field->name] = $field->rules;
-
-                continue;
-            }
-
-            foreach (Locales::codes() as $locale) {
-                $rules["{$field->name}.{$locale}"] = $locale === Locales::default()
-                    ? $field->rules
-                    : array_map(fn (string $rule) => $rule === 'required' ? 'nullable' : $rule, $field->rules);
-            }
-        }
-
-        return $rules;
-    }
-
-    /** @param list<Field> $fields */
-    private function names(array $fields): array
-    {
-        $names = [];
-
-        foreach ($fields as $field) {
-            $names[$field->name] = __("admin.fields.{$field->name}");
-
-            foreach (Locales::codes() as $locale) {
-                $names["{$field->name}.{$locale}"] = __("admin.fields.{$field->name}").' ('.Locales::name($locale).')';
-            }
-        }
-
-        return $names;
-    }
-
-    private function translations(Request $request, string $name): array
-    {
-        return collect(Locales::codes())
-            ->mapWithKeys(fn (string $locale) => [$locale => $request->input("{$name}.{$locale}")])
-            ->filter()
-            ->all();
     }
 
     /** Fill empty slugs from the title and refuse one that another record already uses. */
@@ -171,22 +137,5 @@ class ContentController extends Controller
         }
 
         return $slugs;
-    }
-
-    private function saveImage(Request $request, Model $record, string $name): void
-    {
-        $old = $record->exists ? $record->{$name} : null;
-
-        if ($file = $request->file($name)) {
-            $record->{$name} = $file->store('uploads', 'public');
-        } elseif ($request->boolean("remove_{$name}")) {
-            $record->{$name} = null;
-        } else {
-            return;
-        }
-
-        if ($old) {
-            Storage::disk('public')->delete($old);
-        }
     }
 }

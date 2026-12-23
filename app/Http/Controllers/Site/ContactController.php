@@ -19,6 +19,8 @@ class ContactController extends Controller
 
     public function store(MessageRequest $request): RedirectResponse
     {
+        abort_unless(setting('form_enabled', true), 404);
+
         // A filled trap field means a bot: answer as usual, store nothing.
         if (! $request->isTrapped()) {
             $message = Message::query()->create([

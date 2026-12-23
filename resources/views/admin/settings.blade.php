@@ -1,33 +1,19 @@
-@php $hint = fn ($key) => Lang::has("admin.settings_hints.{$key}") ? __("admin.settings_hints.{$key}") : null; @endphp
 <x-admin-layout :title="__('admin.settings_title')">
-    <form method="post" action="{{ route('admin.settings.update') }}">
-        @csrf @method('put')
-        @foreach ($translated as $key)
-            <div class="languages">
-                @foreach (App\Support\Locales::codes() as $locale)
-                    @include('admin.partials.input', [
-                        'name' => "{$key}.{$locale}",
-                        'text' => __("admin.settings.{$key}").' ('.App\Support\Locales::name($locale).')',
-                        'value' => $settings->raw($key)[$locale] ?? '',
-                        'rows' => in_array($key, ['intro', 'directions', 'meta_description', 'notice'], true) ? 3 : null,
-                        'required' => $key === 'name' && $loop->first,
-                        'lang' => $locale,
-                        'hint' => $loop->first ? $hint($key) : null,
-                    ])
-                @endforeach
-            </div>
+    <nav class="tabs" aria-label="{{ __('admin.settings_title') }}">
+        @foreach ($groups as $key)
+            <a href="{{ route('admin.settings.edit', $key) }}" @if ($key === $group) aria-current="page" @endif>{{ __("admin.setting_groups.{$key}") }}</a>
         @endforeach
-        <div class="short">
-            @foreach ($plain as $key)
-                @include('admin.partials.input', [
-                    'name' => $key,
-                    'text' => __("admin.settings.{$key}"),
-                    'type' => ['email' => 'email', 'notification_email' => 'email', 'map_url' => 'url', 'retention_months' => 'number'][$key] ?? 'text',
-                    'value' => $settings->raw($key) ?? ($key === 'retention_months' ? 12 : ''),
-                    'hint' => $hint($key),
-                ])
-            @endforeach
-        </div>
+    </nav>
+    @if (Lang::has("admin.setting_intros.{$group}"))<p class="hint is-intro">{{ __("admin.setting_intros.{$group}") }}</p>@endif
+    <form method="post" enctype="multipart/form-data" action="{{ route('admin.settings.update', $group) }}">
+        @csrf @method('put')
+        @include('admin.partials.fields', [
+            'labels' => 'admin.settings',
+            'hints' => 'admin.settings_hints',
+            'placeholder' => fn ($field, $locale) => $group === 'texts'
+                ? sector()->defaultLabel(str_replace('__', '.', Str::after($field->name, 'text_')), $locale)
+                : null,
+        ])
         <button class="button">{{ __('admin.save') }}</button>
     </form>
 </x-admin-layout>

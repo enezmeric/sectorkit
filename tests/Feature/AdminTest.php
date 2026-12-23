@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Admin\ContentTypes;
+use App\Admin\SettingGroups;
 use App\Mail\AppointmentUpdated;
 use App\Models\Appointment;
 use App\Models\Message;
@@ -65,7 +66,11 @@ class AdminTest extends TestCase
     {
         $appointment = $this->appointment();
         $message = Message::query()->create(['name' => 'M', 'email' => 'm@example.com', 'body' => 'Hello', 'locale' => 'en', 'consented_at' => now()]);
-        $paths = ['', '/appointments', '/appointments?show=past', '/appointments?show=pending', '/appointments?show=cancelled', "/appointments/{$appointment->id}", '/messages', "/messages/{$message->id}", '/schedule', '/settings', '/account'];
+        $paths = ['', '/appointments', '/appointments?show=past', '/appointments?show=pending', '/appointments?show=cancelled', "/appointments/{$appointment->id}", '/messages', "/messages/{$message->id}", '/schedule', '/users', '/account'];
+
+        foreach (array_keys(SettingGroups::all()) as $group) {
+            $paths[] = "/settings/{$group}";
+        }
 
         foreach (array_keys(ContentTypes::all()) as $type) {
             array_push($paths, "/content/{$type}", "/content/{$type}/create", "/content/{$type}/1/edit");
@@ -177,7 +182,7 @@ class AdminTest extends TestCase
     public function test_settings_reject_unsafe_links(): void
     {
         $this->actingAs($this->admin())
-            ->put('/admin/settings', ['name' => ['en' => 'X'], 'retention_months' => 6, 'map_url' => 'javascript:alert(1)'])
+            ->put('/admin/settings/business', ['name' => ['en' => 'X'], 'retention_months' => 6, 'map_url' => 'javascript:alert(1)'])
             ->assertSessionHasErrors('map_url');
     }
 }

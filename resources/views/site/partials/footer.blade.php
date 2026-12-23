@@ -17,7 +17,9 @@
             @foreach ($pages as $page)
                 <a href="{{ lroute('pages.show', $page->t('slug')) }}">{{ $page->t('title') }}</a>
             @endforeach
-            <span class="credit">{{ label('credit') }} <a href="https://github.com/enezmeric/sectorkit">SectorKit</a></span>
+            @if (setting('show_credit', true))
+                <span class="credit">{{ label('credit') }} <a href="https://github.com/enezmeric/sectorkit">SectorKit</a></span>
+            @endif
         </div>
     </div>
 </footer>

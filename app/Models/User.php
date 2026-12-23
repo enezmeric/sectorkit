@@ -17,6 +17,15 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public static function createAdmin(string $name, string $email, string $password): self
+    {
+        $user = new self(['name' => $name, 'email' => $email, 'password' => $password]);
+        $user->is_admin = true;
+        $user->save();
+
+        return $user;
+    }
+
     /**
      * Get the attributes that should be cast.
      *

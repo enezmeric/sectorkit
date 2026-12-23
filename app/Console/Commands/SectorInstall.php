@@ -9,14 +9,14 @@ use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\User;
 use App\Models\WorkingHour;
+use App\Support\DemoLogin;
 use App\Support\Settings;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-
-use function Laravel\Prompts\password;
-use function Laravel\Prompts\text;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 #[Signature('sector:install {--no-demo : Skip the demo content} {--no-admin : Do not create an admin account}')]
 #[Description('Prepare the database, load the active sector pack and create the first admin')]
@@ -64,12 +64,20 @@ class SectorInstall extends Command
         DB::transaction(function () use ($content, $settings) {
             foreach (['services' => Service::class, 'team' => TeamMember::class, 'posts' => Post::class, 'faqs' => Faq::class, 'pages' => Page::class] as $key => $model) {
                 foreach ($content[$key] ?? [] as $position => $record) {
+                    foreach (array_intersect(['image', 'photo'], array_keys($record)) as $column) {
+                        $record[$column] = $this->picture($record[$column]);
+                    }
+
                     $model::query()->create(in_array($key, ['services', 'team', 'faqs'], true) ? ['position' => $position + 1, ...$record] : $record);
                 }
             }
 
             foreach ($content['hours'] ?? [] as $weekday => $times) {
                 WorkingHour::query()->create(['weekday' => $weekday, ...$times]);
+            }
+
+            foreach (array_intersect(['logo', 'cover_image', 'place_image'], array_keys($content['settings'])) as $name) {
+                $content['settings'][$name] = $this->picture($content['settings'][$name]);
             }
 
             $settings->put($content['settings']);
@@ -80,25 +88,32 @@ class SectorInstall extends Command
 
     private function createAdmin(): void
     {
-        // For unattended installs. There is deliberately no default password.
         $email = config('sector.admin.email');
         $secret = config('sector.admin.password');
 
-        if (! $email || ! $secret) {
-            if (! $this->input->isInteractive()) {
-                $this->components->warn('No admin created. Set ADMIN_EMAIL and ADMIN_PASSWORD, or run this command in a terminal.');
+        if ($email && $secret) {
+            User::createAdmin('Admin', $email, $secret);
+            $this->components->info("Admin created: {$email}");
+        } elseif (DemoLogin::allowedByConfig()) {
+            User::createAdmin('Admin', DemoLogin::NAME, DemoLogin::NAME);
+            $this->components->warn('Trial login: admin / admin. It works only on this computer. Set your own under Account, or run: php artisan sector:admin');
+        } elseif ($this->input->isInteractive()) {
+            $this->call('sector:admin');
+        } else {
+            $this->components->warn('No admin created. Run: php artisan sector:admin');
+        }
+    }
 
-                return;
-            }
-
-            $email = text('Admin email', required: true, validate: ['email' => 'email']);
-            $secret = password('Admin password (at least 10 characters)', required: true, validate: ['password' => 'min:10']);
+    /** Copy a demo picture to the public disk, the way an upload would arrive there. */
+    private function picture(?string $file): ?string
+    {
+        if (! $file) {
+            return null;
         }
 
-        $user = new User(['name' => 'Admin', 'email' => $email, 'password' => $secret]);
-        $user->is_admin = true;
-        $user->save();
+        $target = "uploads/demo-{$file}";
+        Storage::disk('public')->put($target, File::get(sector()->path("media/{$file}")));
 
-        $this->components->info("Admin created: {$email}");
+        return $target;
     }
 }

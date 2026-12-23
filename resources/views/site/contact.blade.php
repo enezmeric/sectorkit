@@ -1,12 +1,14 @@
 <x-site-layout :title="label('contact')" :alternates="App\Support\Schema::alternates('contact')" :schema="App\Support\Schema::business()">
     <div class="page wrap">
         <h1>{{ label('contact') }}</h1>
-        <div class="split">
+        @if (setting('place_image'))<img class="place-photo" src="{{ media(setting('place_image')) }}" alt="">@endif
+        <div @class(['split' => setting('form_enabled', true)])>
             <div>
                 @include('site.partials.reach')
                 <h2>{{ label('hours.title') }}</h2>
                 @include('site.partials.hours')
             </div>
+            @if (setting('form_enabled', true))
             <div id="form" class="panel">
                 <h2>{{ label('message.title') }}</h2>
                 @if (session('sent'))
@@ -25,6 +27,7 @@
                     </form>
                 @endif
             </div>
+            @endif
         </div>
     </div>
 </x-site-layout>

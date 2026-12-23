@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'book_short' => 'Randevu',
+    'language' => 'Dil',
+    'whatsapp' => 'WhatsApp\'tan yazın',
+    'closing' => ['title' => 'Görüşelim mi?', 'text' => 'İnternetten bir saat seçin ya da bizi arayın.'],
     'skip' => 'İçeriğe geç',
     'menu' => 'Menü',
     'home' => 'Ana sayfa',

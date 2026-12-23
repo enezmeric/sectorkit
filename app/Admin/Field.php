@@ -10,6 +10,8 @@ final class Field
         public readonly string $type,
         public readonly array $rules,
         public readonly bool $translatable = false,
+        public readonly mixed $default = null,
+        public readonly array $options = [],
     ) {}
 
     /** Input shown once per language. Only the default language is required. */
@@ -28,14 +30,40 @@ final class Field
         return new self($name, 'text', [$required ? 'required' : 'nullable', 'string', "max:{$max}"]);
     }
 
-    public static function number(string $name, int $max = 100000): self
+    public static function phone(string $name): self
     {
-        return new self($name, 'number', ['nullable', 'integer', 'min:0', "max:{$max}"]);
+        return new self($name, 'tel', ['nullable', 'string', 'max:40', 'regex:/^[0-9+() .\-]*$/']);
     }
 
-    public static function toggle(string $name): self
+    public static function email(string $name): self
     {
-        return new self($name, 'toggle', ['boolean']);
+        return new self($name, 'email', ['nullable', 'email', 'max:190']);
+    }
+
+    public static function link(string $name): self
+    {
+        return new self($name, 'url', ['nullable', 'url:https', 'max:500']);
+    }
+
+    public static function number(string $name, int $max = 100000, int $min = 0, ?int $default = null): self
+    {
+        return new self($name, 'number', [$default === null ? 'nullable' : 'required', 'integer', "min:{$min}", "max:{$max}"], default: $default);
+    }
+
+    public static function toggle(string $name, bool $default = true): self
+    {
+        return new self($name, 'toggle', ['boolean'], default: $default);
+    }
+
+    /** @param array<string, string> $options value => translation key */
+    public static function select(string $name, array $options, string $default): self
+    {
+        return new self($name, 'select', ['required', 'in:'.implode(',', array_keys($options))], default: $default, options: $options);
+    }
+
+    public static function color(string $name, string $default): self
+    {
+        return new self($name, 'color', ['required', 'regex:/^#[0-9a-f]{6}$/i', new ReadableColor], default: $default);
     }
 
     public static function datetime(string $name): self
@@ -46,5 +74,11 @@ final class Field
     public static function image(string $name): self
     {
         return new self($name, 'image', ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096', 'dimensions:max_width=6000,max_height=6000']);
+    }
+
+    /** Sections of the home page: each can be switched off and moved. */
+    public static function sections(string $name): self
+    {
+        return new self($name, 'sections', ['array']);
     }
 }

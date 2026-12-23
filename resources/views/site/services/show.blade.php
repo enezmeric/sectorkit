@@ -9,6 +9,7 @@
                     @if ($service->duration)<span class="muted">{{ label('minutes', ['count' => $service->duration]) }}</span>@endif
                 </p>
             @endif
+            @if ($service->image)<img class="cover" src="{{ media($service->image) }}" alt="">@endif
             <div class="prose">{{ markdown($service->t('body')) }}</div>
         </article>
         <aside>

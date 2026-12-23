@@ -1,10 +1,14 @@
 <x-site-layout :title="$member->name" :description="$member->t('title')" :alternates="App\Support\Schema::alternates('team.show', $member)">
     <div class="page wrap with-aside">
         <article>
-            <h1>{{ $member->name }}</h1>
-            <p class="lead">{{ $member->t('title') }}</p>
-            @if ($member->photo)<img class="portrait" src="{{ Storage::disk('public')->url($member->photo) }}" alt="{{ $member->name }}">@endif
-            <div class="prose">{{ markdown($member->t('bio')) }}</div>
+            <div class="profile">
+                @if ($member->photo)<img class="portrait" src="{{ media($member->photo) }}" alt="{{ $member->name }}">@endif
+                <div>
+                    <h1>{{ $member->name }}</h1>
+                    <p class="lead">{{ $member->t('title') }}</p>
+                    <div class="prose">{{ markdown($member->t('bio')) }}</div>
+                </div>
+            </div>
             @if ($member->credentialLines())
                 <h2>{{ label('credentials') }}</h2>
                 <ul class="plain">@foreach ($member->credentialLines() as $line)<li>{{ $line }}</li>@endforeach</ul>

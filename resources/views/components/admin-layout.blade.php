@@ -2,16 +2,17 @@
 @php
     $groups = [
         'inbox' => array_filter([
-            ['admin.dashboard', [], __('admin.dashboard'), 0],
-            sector()->has('appointments') ? ['admin.appointments.index', [], __('admin.appointments'), App\Models\Appointment::query()->where('status', 'pending')->where('starts_at', '>=', now())->count()] : null,
-            ['admin.messages.index', [], __('admin.messages'), App\Models\Message::query()->whereNull('read_at')->count()],
+            ['admin.dashboard', [], __('admin.dashboard'), 0, 'today'],
+            sector()->offers('appointments') ? ['admin.appointments.index', [], __('admin.appointments'), App\Models\Appointment::query()->where('status', 'pending')->where('starts_at', '>=', now())->count(), 'calendar'] : null,
+            ['admin.messages.index', [], __('admin.messages'), App\Models\Message::query()->whereNull('read_at')->count(), 'message'],
         ]),
         'content' => collect(App\Admin\ContentTypes::all())->keys()
-            ->map(fn ($type) => ['admin.content.index', [$type], in_array($type, ['faqs', 'pages'], true) ? __("admin.{$type}") : label($type), 0])->all(),
+            ->map(fn ($type) => ['admin.content.index', [$type], in_array($type, ['faqs', 'pages'], true) ? __("admin.{$type}") : label($type), 0, $type])->all(),
         'site' => [
-            ['admin.schedule', [], __('admin.schedule'), 0],
-            ['admin.settings', [], __('admin.settings_title'), 0],
-            ['admin.account', [], __('admin.account'), 0],
+            ['admin.schedule', [], __('admin.schedule'), 0, 'clock'],
+            ['admin.settings', [], __('admin.settings_title'), 0, 'settings'],
+            ['admin.users.index', [], __('admin.users'), 0, 'users'],
+            ['admin.account', [], __('admin.account'), 0, 'account'],
         ],
     ];
     $isActive = fn (string $route, array $parameters) => request()->routeIs(Str::replaceLast('.index', '', $route).'*')
@@ -35,18 +36,21 @@
             @foreach ($groups as $group => $links)
                 <p>{{ __("admin.{$group}") }}</p>
                 <ul>
-                    @foreach ($links as [$route, $parameters, $text, $count])
-                        <li><a href="{{ route($route, $parameters) }}" @if ($isActive($route, $parameters)) aria-current="page" @endif>{{ $text }} @if ($count)<span class="count">{{ $count }}</span>@endif</a></li>
+                    @foreach ($links as [$route, $parameters, $text, $count, $icon])
+                        <li><a href="{{ route($route, $parameters) }}" @if ($isActive($route, $parameters)) aria-current="page" @endif><x-icon :name="$icon"/> <span>{{ $text }}</span> @if ($count)<span class="count">{{ $count }}</span>@endif</a></li>
                     @endforeach
                 </ul>
             @endforeach
         </nav>
         <div class="side-end">
-            <a href="{{ lroute('home') }}" target="_blank" rel="noopener">{{ __('admin.view_site') }}</a>
-            <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="link">{{ __('admin.sign_out') }}</button></form>
+            <a href="{{ lroute('home') }}" target="_blank" rel="noopener"><x-icon name="site"/> {{ __('admin.view_site') }}</a>
+            <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="link"><x-icon name="exit"/> {{ __('admin.sign_out') }}</button></form>
         </div>
     </header>
     <main id="main">
+        @if (auth()->user()->email === App\Support\DemoLogin::NAME)
+            <p class="flash is-warning">{{ __('admin.demo_notice') }} <a href="{{ route('admin.account') }}">{{ __('admin.demo_change') }}</a></p>
+        @endif
         <div class="top"><h1>{{ $title }}</h1>{{ $actions ?? '' }}</div>
         @if (session('status'))<p class="flash" role="status">{{ session('status') }}</p>@endif
         @if ($errors->any())<p class="flash is-error" role="alert">{{ $errors->has('status') ? $errors->first('status') : __('admin.errors') }}</p>@endif

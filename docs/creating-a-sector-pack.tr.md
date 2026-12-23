@@ -12,6 +12,7 @@ php artisan sector:make berber
 sectors/berber/
   sector.php          ad, schema.org türü, modüller, metinler
   content.php         İngilizce ve Türkçe örnek içerik
+  media/              isteğe bağlı örnek görseller
   public/theme.css    renkler ve ek stiller
   public/icon.svg     tarayıcı sekmesi simgesi
   views/              isteğe bağlı sayfa tasarımları
@@ -45,9 +46,13 @@ php artisan sector:install
 
 `theme.css`, `public/css/site.css` dosyasının kullandığı değişkenleri belirler. Çoğu zaman bu yeter. Metin karşıtlığı en az 4.5:1 olsun.
 
+## Görseller
+
+Örnek görselleri `media/` klasörüne koyun (WebP, mümkünse 200 KB altı) ve dosya adını `content.php` içinde kullanın: hizmet ve yazılarda `image`, ekipte `photo`, ayarlarda `cover_image` ve `place_image`. Kurulum bunları yüklenen dosyaların arasına kopyalar, işletme sahibi panelden değiştirebilir.
+
 ## Sayfa tasarımları
 
-`views/` içindeki bir dosya, `resources/views/site/` içindeki aynı adlı ortak dosyanın yerine geçer. Örneğin `views/home.blade.php` ana sayfanın, `views/partials/header.blade.php` üst bölümün yerini alır. Yalnız gerçekten değiştirdiğinizi kopyalayın. [Doktor paketi](../sectors/doctor) iki dosya değiştiriyor.
+`views/` içindeki bir dosya, `resources/views/site/` içindeki aynı adlı ortak dosyanın yerine geçer. Mümkünse küçük bir parçayı değiştirin: `views/partials/hero.blade.php` ana sayfanın üst bölümü, `views/partials/member.blade.php` ekipten bir kişidir. Ana sayfa bölümleri panelde seçilen sıraya göre dizer, o dosyayı olduğu gibi bırakın. [Doktor paketi](../sectors/doctor) bu iki parçayı değiştiriyor.
 
 İki kural:
 
@@ -60,7 +65,7 @@ Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emay
 
 ## Pull request açmadan önce
 
-- Her şey sizin emeğiniz ya da lisansı MIT ile dağıtıma izin veriyor. Kaynağını yazın. Ücretli tema ve elden ele satılan script kodu kabul edilmez.
+- Her şey sizin emeğiniz ya da lisansı MIT ile dağıtıma izin veriyor. Kaynağını yazın; görseller de dahil, yapay zekâyla üretildiyse belirtin. Ücretli tema ve elden ele satılan script kodu kabul edilmez.
 - Kişiler, adresler, telefonlar uydurma ve öyle olduğu belli. E-posta için `example.com` kullanın. Uydurma müşteri yorumu koymayın.
 - İki dil de eksiksiz.
 - Telefonda ve bilgisayarda baktınız.

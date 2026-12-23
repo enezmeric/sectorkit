@@ -1,6 +1,7 @@
 <?php
 
 use App\Admin\ContentTypes;
+use App\Admin\SettingGroups;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Site;
 use App\Support\Locales;
@@ -10,6 +11,7 @@ Route::get('/', [Site\HomeController::class, 'redirect'])->name('root');
 Route::get('/sitemap.xml', [Site\SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [Site\SeoController::class, 'robots'])->name('robots');
 Route::get('/llms.txt', [Site\SeoController::class, 'llms'])->name('llms');
+Route::get('/brand.css', Site\BrandController::class)->name('brand');
 
 /*
 | Public pages, registered once per language: /en/services, /tr/hizmetler ...
@@ -67,8 +69,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('schedule/closures', [Admin\ScheduleController::class, 'storeClosure'])->name('closures.store');
         Route::delete('schedule/closures/{closure}', [Admin\ScheduleController::class, 'destroyClosure'])->name('closures.destroy');
 
-        Route::get('settings', [Admin\SettingController::class, 'edit'])->name('settings');
-        Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');
+        Route::prefix('settings/{group}')->whereIn('group', array_keys(SettingGroups::all()))->name('settings.')->group(function () {
+            Route::get('/', [Admin\SettingController::class, 'edit'])->name('edit');
+            Route::put('/', [Admin\SettingController::class, 'update'])->name('update');
+        });
+        Route::redirect('settings', '/admin/settings/business')->name('settings');
+
+        Route::get('users', [Admin\UserController::class, 'index'])->name('users.index');
+        Route::post('users', [Admin\UserController::class, 'store'])->name('users.store');
+        Route::delete('users/{user}', [Admin\UserController::class, 'destroy'])->name('users.destroy');
         Route::get('account', [Admin\AccountController::class, 'edit'])->name('account');
         Route::put('account', [Admin\AccountController::class, 'update'])->name('account.update');
 
@@ -78,6 +87,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/', [Admin\ContentController::class, 'store'])->name('store');
             Route::get('{id}/edit', [Admin\ContentController::class, 'edit'])->whereNumber('id')->name('edit');
             Route::put('{id}', [Admin\ContentController::class, 'update'])->whereNumber('id')->name('update');
+            Route::patch('{id}/toggle', [Admin\ContentController::class, 'toggle'])->whereNumber('id')->name('toggle');
             Route::delete('{id}', [Admin\ContentController::class, 'destroy'])->whereNumber('id')->name('destroy');
         });
     });

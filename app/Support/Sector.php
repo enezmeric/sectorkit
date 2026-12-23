@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Admin\SettingGroups;
 use Illuminate\Support\Facades\View;
 use InvalidArgumentException;
 
@@ -30,24 +31,34 @@ class Sector
         return data_get($this->definition, $key, $default);
     }
 
-    public function has(string $module): bool
+    /** The pack comes with this module, whether or not the owner uses it. */
+    public function offers(string $module): bool
     {
         return in_array($module, $this->get('modules', []), true);
     }
 
+    /** The module is part of the pack and switched on in the panel. */
+    public function has(string $module): bool
+    {
+        return $this->offers($module) && ($module !== 'appointments' || setting('booking_enabled', true));
+    }
+
+    /** Wording from the panel first, then from the pack, then the shared text. */
     public function label(string $key, array $replace = []): string
     {
-        $line = $this->definition['labels'][app()->getLocale()][$key] ?? null;
-
-        if ($line === null) {
-            return __("site.{$key}", $replace);
-        }
+        $locale = app()->getLocale();
+        $line = (setting()->raw(SettingGroups::textName($key))[$locale] ?? null) ?: $this->defaultLabel($key, $locale);
 
         foreach ($replace as $name => $value) {
             $line = str_replace(":{$name}", (string) $value, $line);
         }
 
         return $line;
+    }
+
+    public function defaultLabel(string $key, string $locale): string
+    {
+        return $this->definition['labels'][$locale][$key] ?? __("site.{$key}", [], $locale);
     }
 
     /** Pack view when it exists, shared view otherwise. */

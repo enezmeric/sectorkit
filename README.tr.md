@@ -4,13 +4,34 @@
 
 [English](README.md) · [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md) · [Katkı verin](CONTRIBUTING.md)
 
-![Doktor ve klinik paketinin ana sayfası](docs/images/doctor-home-tr.png)
+![Doktor ve klinik paketinin ana sayfası](docs/images/home-tr.webp)
 
-İlk paket bir **doktor ve klinik sitesi**. Görseldeki kişi, adres ve telefon uydurmadır.
+**Kurduğunuzda bu siteyi elde edersiniz**; örnek içerikle dolu gelir, panelden kendinizinkiyle değiştirirsiniz. İlk paket doktor ve klinik sitesi. Kişiler, adres ve telefon uydurmadır, fotoğraflar yapay zekâyla üretildi.
+
+| Yönetim paneli | Ayarlar: bölümleri açın, kapatın, yerini değiştirin |
+| --- | --- |
+| ![Randevular ve yapılacaklar listesiyle yönetim paneli](docs/images/panel.webp) | ![Ana sayfanın her bölümü için anahtar](docs/images/panel-settings.webp) |
+| **Hizmetler** | **Randevu** |
+| ![Fotoğraflı hizmet listesi](docs/images/panel-services.webp) | ![Boş saatleri gösteren randevu sayfası](docs/images/booking.webp) |
+
+Panel Türkçe de kullanılır.
+
+<details>
+<summary>Ana sayfanın tamamı ve telefondaki hâli</summary>
+
+<img src="docs/images/home-full.webp" width="560" alt="Ana sayfanın tamamı"> <img src="docs/images/phone.webp" width="230" alt="Telefonda ana sayfa"> <img src="docs/images/phone-panel.webp" width="230" alt="Telefonda yönetim paneli">
+
+</details>
 
 ## Kurulum
 
+### 1. PHP ve Composer
+
 PHP 8.3 ya da üstü (SQLite eklentisiyle) ve [Composer](https://getcomposer.org) yeterli. Node, derleme adımı ya da veritabanı sunucusu gerekmez.
+
+İlk kez mi kuruyorsunuz? [Laravel Herd](https://herd.laravel.com) ikisini de macOS ve Windows'a normal bir program gibi kurar. `php -v` ve `composer -V` yazarak kontrol edin.
+
+### 2. İndirin ve başlatın
 
 ```bash
 git clone https://github.com/enezmeric/sectorkit.git
@@ -19,24 +40,37 @@ composer setup
 php artisan serve
 ```
 
-`composer setup` yönetici e-postası ve şifresi sorar; hazır bir hesap yoktur. Site `http://localhost:8000`, panel `/admin` adresinde açılır.
+### 3. Açın
+
+| | Adres |
+| --- | --- |
+| Site | <http://localhost:8000> |
+| Yönetim paneli | <http://localhost:8000/admin> |
+
+**Deneme girişi: `admin` / `admin`**
+
+Bu şifreyi herkes bilir, o yüzden yalnız kendi bilgisayarınızda çalışır; gerçek sunucuda kabul edilmez. Kendi şifrenizi panelde **Hesap** bölümünden ya da `php artisan sector:admin` komutuyla belirleyin.
+
+### 4. Kendinize uyarlayın
+
+Panel kısa bir listeyle açılır: şifreniz, işletme adı, fotoğraflar, e-posta ve aydınlatma metni.
+
+**Yapay zekâ asistanı mı kullanıyorsunuz?** Bu bağlantıyı verip şunu yazın: *"SectorKit'i kur ve işletmem için ayarla."* Nasıl yapacağı [AGENTS.md](AGENTS.md) dosyasında yazıyor.
 
 ## Neler var
 
 - **İnternetten randevu.** Boş saatler çalışma saatlerinden, aralardan ve kapalı günlerden hesaplanır. Aynı saate ikinci randevuyu veritabanı kabul etmez.
-- **Yönetim paneli.** Randevular, mesajlar, hizmetler, ekip, yazılar, sorular, sayfalar, çalışma saatleri ve ayarlar. Telefonda da kullanılır.
-- **İki dil.** Her dilin kendi adresi var (`/tr/hizmetler`, `/en/services`) ve sayfalar `hreflang` ile birbirine bağlı.
+- **Her şeyi yöneten panel.** Randevular, mesajlar, hizmetler, ekip, yazılar, sorular, sayfalar, çalışma saatleri ve panele girebilecek kişiler. Telefonda da kullanılır.
+- **Aç / kapat anahtarları.** Ana sayfa bölümleri ve sırası, menü bağlantıları, internetten randevu, mesaj formu, diller, bayraklar, renk, logo, fotoğraflar ve metinler. Kod gerekmez.
+- **WhatsApp butonu.** Her sayfada sabit durur, numaranız ve hazır yazılmış mesajınızla açılır.
+- **İki dil.** Her dilin kendi adresi var (`/tr/hizmetler`, `/en/services`), sayfalar `hreflang` ile birbirine bağlı, menüde bayraklar görünür.
 - **Arama motorları ve yapay zekâ asistanları için hazır.** Site haritası, schema.org verisi ve içeriğinizden üretilen `llms.txt`.
 - **Gizlilik.** Takip kodu ve dışarıya giden istek yok. Eski talepler kendiliğinden silinir.
 - **Hızlı ve sade sayfalar.** Yalın HTML ve CSS. Ziyaretçi tarafı hiç JavaScript istemez.
 
-| Randevu | Yönetim paneli |
-| --- | --- |
-| ![Randevu sayfası](docs/images/booking.png) | ![Bir hizmeti iki dilde düzenleme](docs/images/admin.png) |
-
 ## Sektör paketleri
 
-Paket tek bir klasördür: metinler, örnek içerik, renkler ve istenirse özel sayfa tasarımı. Çekirdek hep aynı kalır.
+Paket tek bir klasördür: metinler, örnek içerik, fotoğraflar, renkler ve istenirse özel sayfa tasarımı. Çekirdek ve yönetim paneli her sektörde aynıdır.
 
 | Paket | Durum |
 | --- | --- |
@@ -53,9 +87,10 @@ Sonrası için: [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md). 
 
 1. Web sunucusunu `public` klasörüne yönlendirin.
 2. `.env` içinde `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` ve `MAIL_*` bilgilerini girin. Girene kadar e-postalar yalnız günlüğe yazılır.
-3. `php artisan optimize` çalıştırın ve eski taleplerin silinmesi için zamanlayıcıyı ekleyin:
+3. `php artisan sector:admin` ile kendi e-posta ve şifrenizi belirleyin. Deneme girişi de silinir.
+4. `php artisan optimize` çalıştırın ve eski taleplerin silinmesi için zamanlayıcıyı ekleyin:
    `* * * * * cd /sitenin/yolu && php artisan schedule:run`
-4. Örnek içeriği değiştirin. Aydınlatma metnini hukukçuya, sağlık yazılarını hekime kontrol ettirin.
+5. Örnek içeriği ve fotoğrafları değiştirin. Aydınlatma metnini hukukçuya, sağlık yazılarını hekime kontrol ettirin.
 
 Tek işletme için SQLite yeter. MySQL ya da PostgreSQL için kurulumdan önce `DB_CONNECTION` değerini değiştirin. Testler SQLite üzerinde koşar.
 
@@ -71,4 +106,4 @@ Yeni paketler, çeviriler, düzeltmeler ve tasarım fikirleri bekliyoruz; ilk ke
 
 ## Lisans
 
-[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Familjen Grotesk ve Hanken Grotesk yazı tipleri [SIL Open Font License](public/fonts) ile gelir.
+[MIT](LICENSE). Müşteri işlerinde ve ticari projelerde kullanabilirsiniz. Örnek fotoğrafları da kullanabilirsiniz, gerçek kimseyi göstermezler. Familjen Grotesk ve Hanken Grotesk yazı tipleri [SIL Open Font License](public/fonts) ile gelir.

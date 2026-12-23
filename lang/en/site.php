@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'book_short' => 'Book',
+    'language' => 'Language',
+    'whatsapp' => 'Write on WhatsApp',
+    'closing' => ['title' => 'Shall we talk?', 'text' => 'Choose a time online or give us a call.'],
     'skip' => 'Skip to content',
     'menu' => 'Menu',
     'home' => 'Home',

@@ -14,10 +14,18 @@ if (! function_exists('lroute')) {
 }
 
 if (! function_exists('setting')) {
-    /** Site setting. Values stored per language return the current one. */
-    function setting(string $key, mixed $default = null): mixed
+    /** Site setting. Values stored per language return the current one. Without a key you get the store itself. */
+    function setting(?string $key = null, mixed $default = null): mixed
     {
-        return app(Settings::class)->get($key, $default);
+        return $key === null ? app(Settings::class) : app(Settings::class)->get($key, $default);
+    }
+}
+
+if (! function_exists('media')) {
+    /** Address of an uploaded picture, on the host that is being visited (localhost or 127.0.0.1). */
+    function media(?string $path): ?string
+    {
+        return $path ? asset("storage/{$path}") : null;
     }
 }
 

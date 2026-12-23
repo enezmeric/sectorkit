@@ -2,63 +2,65 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Admin\Field;
+use App\Admin\SettingGroups;
+use App\Http\Controllers\Admin\Concerns\HandlesFields;
 use App\Http\Controllers\Controller;
+use App\Support\HomeSections;
 use App\Support\Locales;
 use App\Support\Settings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class SettingController extends Controller
 {
-    private const PLAIN = [
-        'phone' => ['nullable', 'string', 'max:40', 'regex:/^[0-9+() .\-]*$/'],
-        'whatsapp' => ['nullable', 'string', 'max:40', 'regex:/^[0-9+() .\-]*$/'],
-        'email' => ['nullable', 'email', 'max:190'],
-        'map_url' => ['nullable', 'url:https', 'max:500'],
-        'notification_email' => ['nullable', 'email', 'max:190'],
-        'retention_months' => ['required', 'integer', 'min:1', 'max:120'],
-    ];
+    use HandlesFields;
 
-    private const TRANSLATED = [
-        'name' => ['string', 'max:120'],
-        'tagline' => ['string', 'max:160'],
-        'intro' => ['string', 'max:500'],
-        'address' => ['string', 'max:300'],
-        'directions' => ['string', 'max:500'],
-        'meta_description' => ['string', 'max:200'],
-        'notice' => ['string', 'max:300'],
-    ];
-
-    public function edit(Settings $settings): View
+    public function edit(Settings $settings, string $group): View
     {
         return view('admin.settings', [
-            'settings' => $settings,
-            'plain' => array_keys(self::PLAIN),
-            'translated' => array_keys(self::TRANSLATED),
+            'group' => $group,
+            'groups' => array_keys(SettingGroups::all()),
+            'fields' => SettingGroups::all()[$group],
+            'value' => fn (Field $field) => $settings->raw($field->name) ?? $field->default,
         ]);
     }
 
-    public function update(Request $request, Settings $settings): RedirectResponse
+    public function update(Request $request, Settings $settings, string $group): RedirectResponse
     {
-        $rules = self::PLAIN;
-        $names = [];
+        $fields = SettingGroups::all()[$group];
+        $this->validateFields($request, $fields, 'admin.settings');
 
-        foreach (self::TRANSLATED as $key => $rule) {
-            foreach (Locales::codes() as $locale) {
-                $required = $key === 'name' && $locale === Locales::default();
-                $rules["{$key}.{$locale}"] = [$required ? 'required' : 'nullable', ...$rule];
-                $names["{$key}.{$locale}"] = __("admin.settings.{$key}").' ('.Locales::name($locale).')';
-            }
+        if ($group === 'languages' && ! array_filter(Locales::codes(), fn (string $code) => $request->boolean("language_{$code}"))) {
+            throw ValidationException::withMessages(['language_'.Locales::default() => __('admin.one_language')]);
         }
 
-        foreach (array_keys(self::PLAIN) as $key) {
-            $names[$key] = __("admin.settings.{$key}");
+        $values = [];
+
+        foreach ($fields as $field) {
+            $values[$field->name] = $field->type === 'sections'
+                ? $this->sections($request, $field->name)
+                : $this->fieldValue($request, $field, $settings->raw($field->name));
         }
 
-        $request->validate($rules, [], $names);
-        $settings->put($request->only([...array_keys(self::PLAIN), ...array_keys(self::TRANSLATED)]));
+        $settings->put($values);
 
         return back()->with('status', __('admin.saved'));
+    }
+
+    private function sections(Request $request, string $name): array
+    {
+        $sections = [];
+
+        foreach (HomeSections::KEYS as $index => $key) {
+            $sections[$key] = [
+                'on' => $request->boolean("{$name}.{$key}.on"),
+                'position' => max(1, min(99, $request->integer("{$name}.{$key}.position", $index + 1))),
+            ];
+        }
+
+        return $sections;
     }
 }

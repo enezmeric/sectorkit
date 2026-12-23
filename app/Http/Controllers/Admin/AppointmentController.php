@@ -27,6 +27,10 @@ class AppointmentController extends Controller
             default => $query->where('starts_at', '>=', now())->where('status', '!=', 'cancelled')->orderBy('starts_at'),
         };
 
+        if ($search = trim((string) $request->query('q'))) {
+            $query->where(fn ($query) => $query->whereLike('name', "%{$search}%")->orWhereLike('phone', "%{$search}%")->orWhereLike('reference', "%{$search}%"));
+        }
+
         return view('admin.appointments.index', ['filter' => $filter, 'appointments' => $query->paginate(50)->withQueryString()]);
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\DemoLogin;
 use App\Support\Locales;
 use Carbon\Carbon;
 use Closure;
@@ -12,6 +13,9 @@ class AdminOnly
     public function handle(Request $request, Closure $next)
     {
         abort_unless($request->user()?->is_admin, 403);
+
+        // A trial session must not survive a move to a real server.
+        abort_if($request->user()->email === DemoLogin::NAME && ! DemoLogin::allowed($request), 403);
 
         $locale = $request->user()->locale ?? $request->getPreferredLanguage(Locales::codes());
 

@@ -54,7 +54,7 @@ class Schema
     /** @return array<string, string> address of the same page in every language */
     public static function alternates(string $route, ?object $record = null): array
     {
-        return collect(Locales::codes())
+        return collect(Locales::visible())
             ->mapWithKeys(fn (string $code) => [$code => lroute($route, $record ? $record->t('slug', $code) : [], $code)])
             ->all();
     }

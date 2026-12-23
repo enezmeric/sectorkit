@@ -8,6 +8,7 @@ use App\Models\Post;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Support\Availability;
+use App\Support\HomeSections;
 use App\Support\Locales;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,11 +18,12 @@ class HomeController extends Controller
 {
     public function redirect(Request $request): RedirectResponse
     {
-        $locales = Locales::codes();
+        $locales = Locales::visible();
+        $start = setting('start_language', 'auto');
         usort($locales, fn (string $a, string $b) => ($b === Locales::default()) <=> ($a === Locales::default()));
 
         return redirect()
-            ->route($request->getPreferredLanguage($locales).'.home')
+            ->route((in_array($start, $locales, true) ? $start : $request->getPreferredLanguage($locales)).'.home')
             ->withHeaders(['Vary' => 'Accept-Language']);
     }
 
@@ -32,6 +34,7 @@ class HomeController extends Controller
             'team' => TeamMember::query()->published()->get(),
             'posts' => Post::query()->published()->limit(3)->get(),
             'faqs' => Faq::query()->published()->get(),
+            'sections' => HomeSections::visible(),
             'nextTimes' => $this->nextTimes($availability),
         ]);
     }

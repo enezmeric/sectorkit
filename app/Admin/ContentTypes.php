@@ -24,6 +24,7 @@ class ContentTypes
                     Field::translated('summary', 'textarea', max: 400),
                     Field::translated('body', 'markdown', max: 50000),
                     Field::slug(),
+                    Field::image('image'),
                     Field::number('duration', 600),
                     Field::number('position'),
                     Field::toggle('is_published'),

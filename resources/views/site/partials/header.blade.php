@@ -1,5 +1,6 @@
 @php
-    $nav = collect(['services.index' => 'services', 'team.index' => 'team', 'posts.index' => 'posts', 'contact' => 'contact']);
+    $nav = collect(['services.index' => 'services', 'team.index' => 'team', 'posts.index' => 'posts', 'contact' => 'contact'])
+        ->filter(fn (string $key) => setting("menu_{$key}", true));
     $active = fn (string $route) => request()->routeIs(app()->getLocale().'.'.Str::before($route, '.').'*');
 @endphp
 @if (setting('notice'))
@@ -7,20 +8,22 @@
 @endif
 <header class="header">
     <div class="wrap header-row">
-        <a class="brand" href="{{ lroute('home') }}">{{ setting('name', config('app.name')) }}</a>
+        <a class="brand" href="{{ lroute('home') }}">
+            @if (setting('logo'))
+                <img src="{{ media(setting('logo')) }}" alt="{{ setting('name', config('app.name')) }}">
+            @else
+                {{ setting('name', config('app.name')) }}
+            @endif
+        </a>
         <nav class="nav" aria-label="{{ label('menu') }}">
             @foreach ($nav as $route => $key)
                 <a href="{{ lroute($route) }}" @if ($active($route)) aria-current="page" @endif>{{ label($key) }}</a>
             @endforeach
         </nav>
         <div class="header-end">
-            @foreach ($links as $code => $url)
-                @if ($code !== app()->getLocale())
-                    <a class="lang" href="{{ $url }}" hreflang="{{ $code }}" lang="{{ $code }}" aria-label="{{ App\Support\Locales::name($code) }}">{{ Str::upper($code) }}</a>
-                @endif
-            @endforeach
+            @include('site.partials.languages')
             @if (sector()->has('appointments'))
-                <a class="button" href="{{ lroute('appointment') }}">{{ label('book') }}</a>
+                <a class="button" href="{{ lroute('appointment') }}"><span class="on-wide">{{ label('book') }}</span><span class="on-phone">{{ label('book_short') }}</span></a>
             @endif
         </div>
         <details class="menu">
@@ -28,11 +31,6 @@
             <nav aria-label="{{ label('menu') }}">
                 @foreach ($nav as $route => $key)
                     <a href="{{ lroute($route) }}" @if ($active($route)) aria-current="page" @endif>{{ label($key) }}</a>
-                @endforeach
-                @foreach ($links as $code => $url)
-                    @if ($code !== app()->getLocale())
-                        <a href="{{ $url }}" hreflang="{{ $code }}" lang="{{ $code }}">{{ App\Support\Locales::name($code) }}</a>
-                    @endif
                 @endforeach
             </nav>
         </details>

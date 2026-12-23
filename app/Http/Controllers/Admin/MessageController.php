@@ -5,13 +5,19 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Message;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class MessageController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.messages.index', ['messages' => Message::query()->latest()->paginate(50)]);
+        $search = trim((string) $request->query('q'));
+        $messages = Message::query()->latest()->when($search !== '', fn ($query) => $query->where(
+            fn ($query) => $query->whereLike('name', "%{$search}%")->orWhereLike('body', "%{$search}%")
+        ));
+
+        return view('admin.messages.index', ['messages' => $messages->paginate(50)->withQueryString()]);
     }
 
     public function show(Message $message): View

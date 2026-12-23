@@ -23,11 +23,14 @@ class AppointmentController extends Controller
 {
     public function __construct()
     {
-        abort_unless(sector()->has('appointments'), 404);
+        // People who already have an appointment can still open and cancel it when booking is switched off.
+        abort_unless(sector()->offers('appointments'), 404);
     }
 
     public function create(Request $request, Availability $availability): View
     {
+        abort_unless(sector()->has('appointments'), 404);
+
         $team = TeamMember::query()->bookable()->get();
         $wanted = $request->integer('with') ?: (int) old('team_member_id');
         $member = $team->firstWhere('id', $wanted) ?? $team->first();
@@ -44,6 +47,8 @@ class AppointmentController extends Controller
 
     public function store(AppointmentRequest $request, Availability $availability): RedirectResponse
     {
+        abort_unless(sector()->has('appointments'), 404);
+
         if ($request->isTrapped()) {
             return redirect(lroute('home'));
         }

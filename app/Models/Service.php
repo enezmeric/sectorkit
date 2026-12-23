@@ -11,7 +11,7 @@ class Service extends Model
 
     protected array $translatable = ['slug', 'title', 'summary', 'body'];
 
-    protected $fillable = ['slug', 'title', 'summary', 'body', 'duration', 'position', 'is_published'];
+    protected $fillable = ['slug', 'title', 'summary', 'body', 'image', 'duration', 'position', 'is_published'];
 
     protected function casts(): array
     {
