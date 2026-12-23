@@ -84,7 +84,7 @@ foreach (['' => ['/en', '/tr'], 'admin' => ['/admin'], 'admin-tr' => ['/admin']]
 
         if ($response->isRedirect()) {
             $to = $response->headers->get('Location');
-            $to = link_to(str_starts_with($to, '/') ? $root.$to : $to, $folder);
+            $to = link_to(str_starts_with($to, '/') ? substr($root, 0, -strlen(parse_url($root, PHP_URL_PATH))).$to : $to, $folder);
             save($path, $folder, "<!DOCTYPE html><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex\"><meta http-equiv=\"refresh\" content=\"0; url={$to}\"><a href=\"{$to}\">Continue</a>\n");
 
             continue;
