@@ -1,0 +1,74 @@
+/* Dentist. A wide open smile: gum pink outside, thirty-two teeth inside. */
+
+@font-face { font-family: "Baloo 2"; src: url("fonts/baloo-2-latin-ext.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Baloo 2"; src: url("fonts/baloo-2-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
+
+:root {
+  --ink: #3a0d18;
+  --muted: #74505a;
+  --line: #f0d5d1;
+  --wash: #fdeeeb;
+  --gums: #f79a8c;
+  --mouth: #6d1427;
+  --brand: #b3283c;
+  --brand-strong: #8b1a2c;
+  --deep: #6d1427;
+  --radius: 14px;
+  --display: "Baloo 2", ui-rounded, sans-serif;
+}
+
+h1, h2, h3 { font-weight: 700; letter-spacing: -.01em; line-height: 1.05; }
+.brand { font-weight: 700; font-size: 1.45rem; }
+.header { border-bottom: 0; }
+
+.smile-hero { background: var(--gums); overflow: hidden; }
+.smile-top { padding-top: clamp(2rem, 4vw, 3.25rem); }
+.smile-top.has-photo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.smile-hero h1 { font-size: clamp(3.4rem, 1.8rem + 6vw, 6.6rem); font-weight: 800; line-height: .88; }
+.smile-hero .lead { margin-top: 1rem; color: var(--ink); max-width: 27em; }
+.smile-hero .button { background: var(--mouth); }
+.smile-hero .button:hover { background: var(--ink); }
+.smile-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 26px; }
+.status { font-weight: 600; }
+.status::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .55rem; border-radius: 50%; border: 2px solid var(--ink); }
+.status.is-open::before { background: #12613a; border-color: #12613a; }
+.smile { display: block; width: 100%; height: clamp(11.5rem, 28vw, 27rem); margin-block: clamp(.75rem, 2vw, 1.5rem) clamp(1.25rem, 3vw, 2.5rem); }
+.mouth { fill: var(--mouth); }
+.tooth { fill: #fffdf8; stroke: #fffdf8; stroke-width: 10; stroke-linejoin: round; }
+.tooth.is-lower { fill: #f8f0e6; stroke: #f8f0e6; }
+
+.urgent { background: var(--mouth); color: #fff; padding-block: 1.35rem; }
+.urgent .wrap { gap: .4rem 1.75rem; flex-wrap: nowrap; }
+.urgent strong { font: 700 1.7rem/1.1 var(--display); white-space: nowrap; }
+.urgent p { flex: 1; max-width: 42em; }
+.urgent-phone { padding: .6rem 1.2rem; border-radius: var(--radius); background: #fff; white-space: nowrap; text-decoration: none; }
+.urgent .urgent-phone { color: var(--mouth); font-size: 1.15rem; }
+.urgent :focus-visible { outline-color: #fff; }
+.next-section { padding-top: clamp(2rem, 5vw, 3.5rem); }
+
+.category { font-size: 1.7rem; }
+.treatments { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2rem var(--gap); }
+.treatments a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; color: inherit; text-decoration: none; }
+.treatments img, .no-photo { display: block; width: 7.5rem; height: 8.5rem; object-fit: cover; border-radius: 34% 34% 48% 48% / 26% 26% 62% 62%; }
+.no-photo { background: linear-gradient(#fff, #fff) center / 0 0, var(--gums); }
+.treatment-name { display: block; font: 700 1.35rem/1.1 var(--display); }
+.treatment-summary { display: block; margin-top: .35rem; color: var(--muted); line-height: 1.45; }
+.treatments a:hover .treatment-name { color: var(--brand); text-decoration: underline; text-decoration-thickness: 2px; }
+
+.member { background: none; padding: 0; }
+.member img, .portrait { border-radius: 26px; }
+.member-name { font-weight: 700; font-size: 1.45rem; }
+.wash { background: var(--wash); }
+.closing { background: var(--mouth); }
+.closing h2 { font-weight: 800; }
+
+@media (max-width: 60rem) {
+  .urgent .wrap { flex-wrap: wrap; }
+  .urgent p { flex-basis: 100%; }
+}
+@media (max-width: 48rem) {
+  .smile-top.has-photo { grid-template-columns: minmax(0, 1fr); }
+  .smile-photo { display: none; }
+  .treatments a { grid-template-columns: 6rem minmax(0, 1fr); }
+  .treatments img, .no-photo { width: 6rem; height: 6.8rem; }
+}

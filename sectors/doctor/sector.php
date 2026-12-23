@@ -9,6 +9,9 @@ return [
     // Remove "appointments" to hide online booking completely.
     'modules' => ['appointments'],
 
+    // Shows a note for urgent cases below the top of the home page.
+    'urgent' => true,
+
     // Replaces the default wording in lang/*/site.php.
     'labels' => [
         'en' => [
@@ -25,7 +28,8 @@ return [
             'appointment.note_hint' => 'Please leave out health details. You can talk about them during the visit.',
             'closing.title' => 'Rather talk to somebody?',
             'closing.text' => 'Book a time online, or call us and tell us in one sentence what it is about.',
-            'emergency' => 'In an emergency, do not book online. Call 112.',
+            'urgent.title' => 'In an emergency',
+            'urgent.text' => 'Do not book online. Call 112.',
         ],
         'tr' => [
             'team' => 'Hekimlerimiz',
@@ -41,7 +45,8 @@ return [
             'appointment.note_hint' => 'Lütfen sağlık bilgisi yazmayın. Muayenede konuşabilirsiniz.',
             'closing.title' => 'Önce konuşmak mı istersiniz?',
             'closing.text' => 'İnternetten randevu alın ya da bizi arayıp geliş nedeninizi bir cümleyle anlatın.',
-            'emergency' => 'Acil durumda internetten randevu almayın, 112\'yi arayın.',
+            'urgent.title' => 'Acil durumda',
+            'urgent.text' => 'İnternetten randevu almayın, 112\'yi arayın.',
         ],
     ],
 ];

@@ -1,6 +1,6 @@
 # SectorKit
 
-**A free, open source website for local businesses: online booking, price list, admin panel and ready-made sector packs. Today for barbers, hair and beauty salons, restaurants, doctors and clinics. Built with Laravel. English and Turkish.**
+**A free, open source website for local businesses: online booking, price list, admin panel and ready-made sector packs. Today for barbers, hair and beauty salons, restaurants, dentists, doctors and clinics. Built with Laravel. English and Turkish.**
 
 **[Try the live demo](https://enezmeric.github.io/sectorkit/)** · [Türkçe](README.tr.md) · [Create a sector pack](docs/creating-a-sector-pack.md) · [Contribute](CONTRIBUTING.md)
 
@@ -9,8 +9,8 @@
 | Barber website: [demo](https://enezmeric.github.io/sectorkit/demo/barber/en/), [panel](https://enezmeric.github.io/sectorkit/demo/barber/admin/) | Beauty salon website: [demo](https://enezmeric.github.io/sectorkit/demo/beauty-salon/en/), [panel](https://enezmeric.github.io/sectorkit/demo/beauty-salon/admin/) | Doctor and clinic website: [demo](https://enezmeric.github.io/sectorkit/demo/doctor/en/), [panel](https://enezmeric.github.io/sectorkit/demo/doctor/admin/) |
 | --- | --- | --- |
 | ![Home page of the barber pack: barber at work, striped pole, booking button](docs/images/barber-home.webp) | ![Home page of the beauty salon pack: ten painted nails, one per treatment](docs/images/salon-home.webp) | ![Home page of the doctor and clinic pack](docs/images/home.webp) |
-| **Restaurant website: [demo](https://enezmeric.github.io/sectorkit/demo/restaurant/en/), [panel](https://enezmeric.github.io/sectorkit/demo/restaurant/admin/)** | | |
-| ![Home page of the restaurant pack: seven tables seen from above](docs/images/restaurant-home.webp) | | |
+| **Restaurant website: [demo](https://enezmeric.github.io/sectorkit/demo/restaurant/en/), [panel](https://enezmeric.github.io/sectorkit/demo/restaurant/admin/)** | **Dentist website: [demo](https://enezmeric.github.io/sectorkit/demo/dentist/en/), [panel](https://enezmeric.github.io/sectorkit/demo/dentist/admin/)** | |
+| ![Home page of the restaurant pack: seven tables seen from above](docs/images/restaurant-home.webp) | ![Home page of the dentist pack: a wide smile with thirty-two teeth](docs/images/dentist-home.webp) | |
 
 **Install it and this is the site you get**, filled with demo content that you replace in the panel. The people, addresses and phone numbers are made up, and the photos were made with an image generator.
 
@@ -28,6 +28,8 @@
 <img src="docs/images/salon-full.webp" width="560" alt="The whole home page of the beauty salon pack with its shade card of treatments"> <img src="docs/images/salon-phone.webp" width="230" alt="Beauty salon home page on a phone">
 
 <img src="docs/images/restaurant-full.webp" width="560" alt="The whole home page of the restaurant pack with its menu"> <img src="docs/images/restaurant-phone.webp" width="230" alt="Restaurant home page on a phone">
+
+<img src="docs/images/dentist-full.webp" width="560" alt="The whole home page of the dentist pack"> <img src="docs/images/dentist-phone.webp" width="230" alt="Dentist home page on a phone">
 
 <img src="docs/images/home-full.webp" width="560" alt="The whole home page"> <img src="docs/images/phone.webp" width="230" alt="Home page on a phone"> <img src="docs/images/phone-panel.webp" width="230" alt="Admin panel on a phone">
 
@@ -50,7 +52,7 @@ composer setup
 php artisan serve
 ```
 
-`composer setup` starts with the doctor pack. For another one run this once, for example `barber`, `beauty-salon` or `restaurant`:
+`composer setup` starts with the doctor pack. For another one run this once, for example `barber`, `beauty-salon`, `restaurant` or `dentist`:
 
 ```bash
 php artisan sector:use barber
@@ -115,6 +117,7 @@ A pack is one folder with wording, demo content, photos, colours and optional pa
 | [Barber / hairdresser](sectors/barber): price board, chairs, grooms, kids' haircuts | Ready |
 | [Hair and beauty salon](sectors/beauty-salon): ten treatments in ten nail colours, specialists | Ready |
 | [Restaurant / café](sectors/restaurant): a room plan with tables to reserve, a menu in parts | Ready |
+| [Dentist](sectors/dentist): thirty-two teeth, toothache note, visits per treatment | Ready |
 | [Doctor / clinic](sectors/doctor): next free times, emergency note | Ready |
 | Law firm, repair shop, vet, yours? | [Open for contributors](https://github.com/enezmeric/sectorkit/issues) |
 
@@ -158,4 +161,4 @@ New packs, translations, fixes and design ideas are all welcome, first-timers in
 
 ## License
 
-[MIT](LICENSE). Use it for clients and commercial work. The demo photos may be used as well, they show nobody real. The fonts, Familjen Grotesk, Hanken Grotesk, Sofia Sans and Sansita, are under the SIL Open Font License.
+[MIT](LICENSE). Use it for clients and commercial work. The demo photos may be used as well, they show nobody real. The fonts, Familjen Grotesk, Hanken Grotesk, Sofia Sans, Sansita and Baloo 2, are under the SIL Open Font License.

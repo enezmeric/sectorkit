@@ -5,6 +5,7 @@ return [
     'language' => 'Language',
     'whatsapp' => 'Write on WhatsApp',
     'closing' => ['title' => 'Shall we talk?', 'text' => 'Choose a time online or give us a call.'],
+    'urgent' => ['title' => 'Is it urgent?', 'text' => 'Do not book online. Call us.'],
     'skip' => 'Skip to content',
     'menu' => 'Menu',
     'home' => 'Home',

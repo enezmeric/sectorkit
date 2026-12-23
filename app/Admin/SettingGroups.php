@@ -45,6 +45,7 @@ class SettingGroups
                 Field::toggle('menu_posts'),
                 Field::toggle('menu_contact'),
                 Field::translated('notice', 'textarea', max: 300),
+                ...(sector()->get('urgent') ? [Field::toggle('show_urgent')] : []),
             ],
             'whatsapp' => [
                 Field::toggle('whatsapp_button'),
@@ -66,7 +67,7 @@ class SettingGroups
             ],
             'texts' => array_map(
                 fn (string $key) => Field::translated(self::textName($key), str_ends_with($key, 'intro') || str_ends_with($key, 'text') ? 'textarea' : 'text', max: 300),
-                self::TEXTS,
+                [...self::TEXTS, ...(sector()->get('urgent') ? ['urgent.title', 'urgent.text'] : [])],
             ),
         ];
     }
