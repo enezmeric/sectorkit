@@ -9,6 +9,10 @@
                     <div class="prose">{{ markdown($member->t('bio')) }}</div>
                 </div>
             </div>
+            @if ($services->isNotEmpty())
+                <h2>{{ label('services') }}</h2>
+                <ul class="plain">@foreach ($services as $service)<li><a href="{{ lroute('services.show', $service->t('slug')) }}">{{ $service->t('title') }}</a></li>@endforeach</ul>
+            @endif
             @if ($member->credentialLines())
                 <h2>{{ label('credentials') }}</h2>
                 <ul class="plain">@foreach ($member->credentialLines() as $line)<li>{{ $line }}</li>@endforeach</ul>

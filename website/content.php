@@ -10,7 +10,7 @@ return [
     'en' => [
         'path' => '',
         'title' => 'SectorKit: free open source website for local businesses with online booking',
-        'description' => 'Free, open source website for barbers, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.',
+        'description' => 'Free, open source website for barbers, beauty salons, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.',
         'headline' => 'A website for your shop, ready to open',
         'lead' => 'SectorKit is a free, open source website for local businesses. Pick your trade and you get a finished site with online booking, a price list and an admin panel. Then put in your own name, photos and prices.',
         'get' => 'Get it on GitHub',
@@ -63,9 +63,30 @@ return [
                 ],
                 'prompt' => 'Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the barber pack. My shop is called [name], in [city]. My services and prices are: [haircut 600, beard trim 350]. Start the site and tell me what is left to do before it can go live.',
                 'faq' => [
-                    ['Does it work for a hair salon too?', 'Yes. Change the names, photos and services in the panel. The colour is one setting.'],
+                    ['Does it work for a hair salon too?', 'Yes, but there is a pack made for that: the beauty salon website.'],
                     ['Can a customer book two services at once?', 'Not two separate ones. Add a combined service, such as "Haircut and beard", with its own price and length.'],
                     ['Does it send reminders?', 'Not yet. You get an email when somebody books, and the customer hears when you confirm or cancel, if they left an email address.'],
+                ],
+            ],
+            'beauty-salon' => [
+                'slug' => 'beauty-salon-website',
+                'sign' => 'Salon',
+                'image' => 'salon-home.webp',
+                'alt' => 'Beauty salon website: ten painted nails, one per treatment, beside a laughing woman with colourful nails',
+                'title' => 'Free beauty salon website with online booking and prices',
+                'description' => 'Free, open source website template for hair salons, nail studios and beauty salons: online booking with the right person, price list and WhatsApp button. Try the live demo, then install it yourself. MIT licence.',
+                'lead' => 'A finished website for a hair salon, nail studio or beauty salon. Customers choose a treatment, see who offers it and book a free time.',
+                'facts' => [
+                    ['Ten nails, ten treatments', 'The home page opens with a row of painted nails. Each one leads to a treatment, and the price list below uses the same colours.'],
+                    ['Booked with the right person', 'You choose who does colour and who does pedicures. Booking shows only the people who offer the treatment.'],
+                    ['As long as it takes', 'Brows take half an hour, highlights three hours, a bride four. That time stays free, and the next booking starts after it.'],
+                    ['Careful advice', 'The demo texts explain the skin test before colour and when to see a doctor first. Check them against your own practice before you publish.'],
+                ],
+                'prompt' => 'Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the beauty-salon pack. My salon is called [name], in [city]. My team is [names and what each of them does]. My treatments and prices are: [haircut 900, manicure 500]. Start the site and tell me what is left to do before it can go live.',
+                'faq' => [
+                    ['Does it suit a nail studio or a hairdresser alone?', 'Yes. Delete the treatments you do not offer in the panel, the row of nails gets shorter by itself.'],
+                    ['Can a customer book hair and nails together?', 'Not in one booking. They can book one after the other, or you add a combined treatment with its own price and length.'],
+                    ['Can I sell packages or take a deposit?', 'No. The site shows prices and takes booking requests. Customers pay you directly.'],
                 ],
             ],
             'doctor' => [
@@ -96,7 +117,7 @@ return [
     'tr' => [
         'path' => 'tr/',
         'title' => 'SectorKit: yerel işletmeler için ücretsiz, randevulu, açık kaynak web sitesi',
-        'description' => 'Berber, klinik ve diğer yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve WhatsApp butonu. Laravel ile yazıldı, Türkçe ve İngilizce. Canlı demoyu deneyin.',
+        'description' => 'Berber, güzellik salonu, klinik ve diğer yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve WhatsApp butonu. Laravel ile yazıldı, Türkçe ve İngilizce. Canlı demoyu deneyin.',
         'headline' => 'Dükkânınızın sitesi hazır, açmanız yeterli',
         'lead' => 'SectorKit, yerel işletmeler için ücretsiz ve açık kaynak bir web sitesi. Mesleğinizi seçin; internetten randevusu, fiyat listesi ve yönetim paneliyle bitmiş bir siteniz olsun. Sonra kendi adınızı, fotoğraflarınızı ve fiyatlarınızı girin.',
         'get' => 'GitHub\'dan alın',
@@ -149,9 +170,30 @@ return [
                 ],
                 'prompt' => 'https://github.com/enezmeric/sectorkit adresindeki SectorKit\'i bilgisayarıma kur, önce AGENTS.md dosyasını oku. Berber paketini kullan. Dükkânımın adı [ad], yeri [şehir]. Hizmetlerim ve fiyatlarım: [saç kesimi 600 TL, sakal 350 TL]. Siteyi başlat ve yayına almadan önce ne kaldığını söyle.',
                 'faq' => [
-                    ['Kuaför salonu için de olur mu?', 'Olur. Adları, fotoğrafları ve hizmetleri panelden değiştirin. Renk tek bir ayar.'],
+                    ['Kuaför salonu için de olur mu?', 'Olur, ama bunun için hazırlanmış ayrı bir paket var: güzellik salonu sitesi.'],
                     ['Müşteri aynı anda iki hizmet seçebilir mi?', 'İki ayrı hizmet seçemez. "Saç ve sakal" gibi, kendi fiyatı ve süresi olan birleşik bir hizmet ekleyin.'],
                     ['Hatırlatma gönderiyor mu?', 'Henüz hayır. Randevu alınınca size e-posta gelir. Müşteri e-posta adresi bıraktıysa onayladığınızda ya da iptal ettiğinizde haberi olur.'],
+                ],
+            ],
+            'beauty-salon' => [
+                'slug' => 'guzellik-salonu-sitesi',
+                'sign' => 'Salon',
+                'image' => 'salon-home-tr.webp',
+                'alt' => 'Güzellik salonu sitesi: her bakım için bir tane, on ojeli tırnak ve renkli tırnaklarıyla gülen bir kadın',
+                'title' => 'Ücretsiz güzellik salonu ve kuaför sitesi: internetten randevu',
+                'description' => 'Kuaför, güzellik salonu ve tırnak stüdyoları için ücretsiz, açık kaynak web sitesi: doğru kişiyle internetten randevu, fiyat listesi ve WhatsApp butonu. Canlı demoyu deneyin, kendiniz kurun. MIT lisansı.',
+                'lead' => 'Kuaför, tırnak stüdyosu ya da güzellik salonu için bitmiş bir web sitesi. Müşteri bakımı seçer, kimin yaptığını görür ve boş bir saate randevu alır.',
+                'facts' => [
+                    ['On tırnak, on bakım', 'Ana sayfa yan yana ojeli tırnaklarla açılır. Her biri bir bakıma götürür, aşağıdaki fiyat listesi de aynı renkleri kullanır.'],
+                    ['Doğru kişiyle randevu', 'Boyayı kimin, pedikürü kimin yaptığını siz seçersiniz. Randevuda yalnız o bakımı yapanlar çıkar.'],
+                    ['Ne kadar sürerse', 'Kaş yarım saat, röfle üç saat, gelin dört saat. O süre boş tutulur, sonraki randevu ardından başlar.'],
+                    ['Özenli bilgiler', 'Demo metinleri boyadan önceki deri testini ve ne zaman önce hekime gidileceğini anlatır. Yayınlamadan önce kendi uygulamanıza göre kontrol edin.'],
+                ],
+                'prompt' => 'https://github.com/enezmeric/sectorkit adresindeki SectorKit\'i bilgisayarıma kur, önce AGENTS.md dosyasını oku. beauty-salon paketini kullan. Salonumun adı [ad], yeri [şehir]. Ekibim: [adlar ve kimin ne yaptığı]. Bakımlarım ve fiyatlarım: [kesim 900 TL, manikür 500 TL]. Siteyi başlat ve yayına almadan önce ne kaldığını söyle.',
+                'faq' => [
+                    ['Yalnız kuaföre ya da tırnak stüdyosuna uyar mı?', 'Uyar. Yapmadığınız bakımları panelden silin, tırnak sırası kendiliğinden kısalır.'],
+                    ['Müşteri saç ve tırnağı birlikte seçebilir mi?', 'Tek randevuda seçemez. Ardı ardına iki randevu alabilir ya da siz kendi fiyatı ve süresi olan birleşik bir bakım eklersiniz.'],
+                    ['Paket satabilir ya da kapora alabilir miyim?', 'Hayır. Site fiyatları gösterir ve randevu talebi alır, müşteri size doğrudan öder.'],
                 ],
             ],
             'doctor' => [

@@ -27,6 +27,7 @@ class ContentTypes
                     Field::image('image'),
                     Field::translated('price', max: 60),
                     Field::number('duration', 600, 5),
+                    Field::team('team_ids'),
                     Field::number('position'),
                     Field::toggle('is_published'),
                 ],

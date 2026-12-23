@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Service;
+use App\Models\TeamMember;
 use Illuminate\View\View;
 
 class ServiceController extends Controller
@@ -15,8 +16,11 @@ class ServiceController extends Controller
 
     public function show(string $slug): View
     {
+        $service = Service::query()->published()->whereSlug($slug)->firstOrFail();
+
         return view(sector()->view('services.show'), [
-            'service' => Service::query()->published()->whereSlug($slug)->firstOrFail(),
+            'service' => $service,
+            'people' => $service->team_ids ? $service->offeredBy(TeamMember::query()->published()->get()) : collect(),
             'services' => Service::query()->published()->get(),
         ]);
     }

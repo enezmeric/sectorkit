@@ -45,6 +45,8 @@ php artisan sector:use firin
 
 Hizmete `price` (her dilde serbest metin) ve dakika olarak `duration` verebilirsiniz. İnternetten randevu bu kadar zamanı boş tutar, süreyi `slot_minutes` değerine uygun seçin.
 
+Bir hizmeti herkes yapmıyorsa yapanların adını `by` içine yazın, örneğin `'by' => ['Mine Soyluer']`. Randevuda yalnız bu kişiler çıkar. Herkes yapıyorsa hiç yazmayın. İşletme sahibi bunu panelden değiştirebilir.
+
 ## Renkler
 
 `theme.css`, `public/css/site.css` dosyasının kullandığı değişkenleri belirler. Çoğu zaman bu yeter. Metin karşıtlığı en az 4.5:1 olsun.
@@ -55,7 +57,7 @@ Hizmete `price` (her dilde serbest metin) ve dakika olarak `duration` verebilirs
 
 ## Sayfa tasarımları
 
-`views/` içindeki bir dosya, `resources/views/site/` içindeki aynı adlı ortak dosyanın yerine geçer. Mümkünse küçük bir parçayı değiştirin: `views/partials/hero.blade.php` ana sayfanın üst bölümü, `views/partials/member.blade.php` ekipten bir kişidir. Ana sayfa bölümleri panelde seçilen sıraya göre dizer, o dosyayı olduğu gibi bırakın. [Doktor paketi](../sectors/doctor) bu iki parçayı değiştiriyor. [Berber paketi](../sectors/barber) ayrıca `partials/service-list.blade.php` dosyasını fiyat tabelasına çeviriyor ve kendi yazı tipini `public/fonts/` içinde getiriyor.
+`views/` içindeki bir dosya, `resources/views/site/` içindeki aynı adlı ortak dosyanın yerine geçer. Mümkünse küçük bir parçayı değiştirin: `views/partials/hero.blade.php` ana sayfanın üst bölümü, `views/partials/member.blade.php` ekipten bir kişidir. Ana sayfa bölümleri panelde seçilen sıraya göre dizer, o dosyayı olduğu gibi bırakın. [Doktor paketi](../sectors/doctor) bu iki parçayı değiştiriyor. [Berber paketi](../sectors/barber) ayrıca `partials/service-list.blade.php` dosyasını fiyat tabelasına çeviriyor ve kendi yazı tipini `public/fonts/` içinde getiriyor. [Güzellik salonu paketi](../sectors/beauty-salon) `theme.css` içinde her hizmete kendi rengini veriyor.
 
 İki kural:
 

@@ -21,6 +21,10 @@ trait HandlesFields
             if (! $field->translatable) {
                 $rules[$field->name] = $field->rules;
 
+                if ($field->type === 'team') {
+                    $rules["{$field->name}.*"] = ['integer', 'exists:team_members,id'];
+                }
+
                 continue;
             }
 
@@ -40,6 +44,7 @@ trait HandlesFields
         return match (true) {
             $field->type === 'image' => $this->storeImage($request, $field->name, $current),
             $field->type === 'toggle' => $request->boolean($field->name),
+            $field->type === 'team' => array_map('intval', array_values($request->input($field->name) ?? [])) ?: null,
             $field->translatable => collect(Locales::codes())
                 ->mapWithKeys(fn (string $locale) => [$locale => $request->input("{$field->name}.{$locale}")])
                 ->filter()

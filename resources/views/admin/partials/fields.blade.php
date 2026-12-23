@@ -49,6 +49,18 @@
             </select>
             @if ($hint)<p class="hint">{{ $hint }}</p>@endif
         </div>
+    @elseif ($field->type === 'team')
+        @php $people = App\Models\TeamMember::query()->orderBy('position')->orderBy('id')->get(); $chosen = array_map('intval', $errors->any() ? (array) old($field->name, []) : ($current ?? [])); @endphp
+        @if ($people->isNotEmpty())
+            <fieldset class="field people">
+                <legend>{{ $text }}</legend>
+                @foreach ($people as $person)
+                    <label class="check"><input type="checkbox" name="{{ $field->name }}[]" value="{{ $person->id }}" @checked(in_array($person->id, $chosen, true))> <span>{{ $person->name }}</span></label>
+                @endforeach
+                @error("{$field->name}.*")<p class="error">{{ $message }}</p>@enderror
+                <p class="hint">{{ $hint }}</p>
+            </fieldset>
+        @endif
     @elseif ($field->type === 'sections')
         <fieldset class="field sections">
             <legend>{{ $text }}</legend>

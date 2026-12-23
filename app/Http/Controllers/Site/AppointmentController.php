@@ -31,15 +31,17 @@ class AppointmentController extends Controller
     {
         abort_unless(sector()->has('appointments'), 404);
 
-        $team = TeamMember::query()->bookable()->get();
-        $wanted = $request->integer('with') ?: (int) old('team_member_id');
-        $member = $team->firstWhere('id', $wanted) ?? $team->first();
-
         $services = Service::query()->published()->get();
         $service = $services->firstWhere('id', (int) old('service_id', $request->integer('service')));
 
+        $everybody = TeamMember::query()->bookable()->get();
+        $team = $service?->offeredBy($everybody) ?? $everybody;
+        $wanted = $request->integer('with') ?: (int) old('team_member_id');
+        $member = $team->firstWhere('id', $wanted) ?? $team->first();
+
         return view(sector()->view('appointment.create'), [
             'team' => $team,
+            'canChoose' => $everybody->count() > 1 && $team->isNotEmpty(),
             'member' => $member,
             'services' => $services,
             'service' => $service,
@@ -58,10 +60,13 @@ class AppointmentController extends Controller
         }
 
         $member = TeamMember::query()->bookable()->findOrFail($request->integer('team_member_id'));
-        $minutes = $availability->minutesFor(Service::query()->find($request->validated('service_id')));
+        $service = Service::query()->find($request->validated('service_id'));
+        $minutes = $availability->minutesFor($service);
         $time = CarbonImmutable::createFromFormat('Y-m-d H:i', $request->validated('time'))->startOfMinute();
         $taken = fn () => ValidationException::withMessages(['time' => label('appointment.taken')]);
 
+        // The page only offers people who do this service, so this is an old page or a made-up request.
+        throw_if($service?->offeredBy(collect([$member]))->isEmpty(), ValidationException::withMessages(['service_id' => label('appointment.other_person')]));
         throw_unless($availability->isFree($member, $time, $minutes), $taken);
 
         try {
