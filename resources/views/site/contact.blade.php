@@ -1,0 +1,30 @@
+<x-site-layout :title="label('contact')" :alternates="App\Support\Schema::alternates('contact')" :schema="App\Support\Schema::business()">
+    <div class="page wrap">
+        <h1>{{ label('contact') }}</h1>
+        <div class="split">
+            <div>
+                @include('site.partials.reach')
+                <h2>{{ label('hours.title') }}</h2>
+                @include('site.partials.hours')
+            </div>
+            <div id="form" class="panel">
+                <h2>{{ label('message.title') }}</h2>
+                @if (session('sent'))
+                    <p class="success" role="status">{{ label('message.sent') }}</p>
+                @else
+                    <p>{{ label('message.intro') }}</p>
+                    @if ($errors->any())<p class="error" role="alert">{{ label('form.errors') }}</p>@endif
+                    <form method="post" action="{{ lroute('contact.store') }}">
+                        @csrf
+                        @include('site.partials.field', ['name' => 'name', 'required' => true, 'autocomplete' => 'name'])
+                        @include('site.partials.field', ['name' => 'phone', 'type' => 'tel', 'autocomplete' => 'tel'])
+                        @include('site.partials.field', ['name' => 'email', 'type' => 'email', 'autocomplete' => 'email'])
+                        @include('site.partials.field', ['name' => 'body', 'rows' => 5, 'required' => true])
+                        @include('site.partials.consent')
+                        <button class="button">{{ label('message.send') }}</button>
+                    </form>
+                @endif
+            </div>
+        </div>
+    </div>
+</x-site-layout>

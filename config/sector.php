@@ -7,6 +7,12 @@ return [
 
     'path' => base_path('sectors'),
 
+    // Used once by `php artisan sector:install` to create the first admin without prompts.
+    'admin' => [
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
     // Public URL words per language. The first language is the default one.
     'locales' => [
         'en' => [

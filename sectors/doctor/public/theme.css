@@ -1,0 +1,37 @@
+/* Doctor / clinic. The signature is the enamel door plate that practices hang at the entrance. */
+
+:root {
+  --ink: #121a2e;
+  --muted: #505970;
+  --line: #d3daea;
+  --wash: #edf1f9;
+  --brand: #17398a;
+  --brand-strong: #0f2866;
+}
+
+.plate { position: relative; display: block; background: var(--brand); color: #fff; border-radius: 14px; text-decoration: none; box-shadow: inset 0 0 0 5px var(--brand), inset 0 0 0 7px #fff; }
+
+/* Four screws */
+.plate::before { content: ""; position: absolute; inset: 14px; pointer-events: none; --screw: radial-gradient(circle, #c9d2e6 0 3px, #0f2866 3.5px 4.5px, transparent 5px); background: var(--screw) left top, var(--screw) right top, var(--screw) left bottom, var(--screw) right bottom; background-size: 10px 10px; background-repeat: no-repeat; }
+
+.doctor-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.25rem, 3vw, 2rem); padding-block: clamp(1.25rem, 3vw, 2.5rem) 0; }
+.plate-large { display: flex; flex-direction: column; padding: clamp(2.4rem, 5vw, 4rem) clamp(1.9rem, 5vw, 3.75rem) clamp(2.2rem, 4vw, 3rem); }
+.plate-large h1 { font-size: clamp(2.4rem, 1.4rem + 4.2vw, 4.6rem); line-height: 1; }
+.plate-large .plate-title { font-size: clamp(1.1rem, 1rem + .6vw, 1.4rem); margin-top: 1rem; }
+.plate-intro { max-width: 32em; margin: 1.75rem 0 2.5rem; }
+.plate-foot { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: auto; padding-top: 1.25rem; border-top: 2px solid #fff; font-weight: 600; }
+.plate-foot a { color: inherit; }
+.plate :focus-visible, .plate:focus-visible { outline-color: #ffd15c; }
+.status::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .55rem; border-radius: 50%; border: 2px solid #fff; }
+.status.is-open::before { background: #7ee2a8; border-color: #7ee2a8; }
+.emergency { margin-top: 1.5rem; color: var(--alert); font-weight: 600; }
+
+.plate-member { display: grid; justify-items: center; align-content: center; gap: .35rem; min-height: 13rem; padding: 2.5rem 2rem; text-align: center; }
+.plate-member:hover { background: var(--brand-strong); }
+.plate-member img { width: 6rem; height: 6rem; object-fit: cover; border-radius: 50%; border: 2px solid #fff; margin-bottom: .5rem; }
+.plate-name { font: 600 1.6rem/1.15 var(--display); }
+.plate-room { margin-top: .8rem; min-width: 2.4rem; padding: .1rem .6rem; border: 2px solid #fff; border-radius: 5px; font: 600 1.25rem/1.5 var(--display); }
+
+@media (max-width: 60rem) {
+  .doctor-hero { grid-template-columns: minmax(0, 1fr); }
+}

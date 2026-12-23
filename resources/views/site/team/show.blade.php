@@ -1,0 +1,21 @@
+<x-site-layout :title="$member->name" :description="$member->t('title')" :alternates="App\Support\Schema::alternates('team.show', $member)">
+    <div class="page wrap with-aside">
+        <article>
+            <h1>{{ $member->name }}</h1>
+            <p class="lead">{{ $member->t('title') }}</p>
+            @if ($member->photo)<img class="portrait" src="{{ Storage::disk('public')->url($member->photo) }}" alt="{{ $member->name }}">@endif
+            <div class="prose">{{ markdown($member->t('bio')) }}</div>
+            @if ($member->credentialLines())
+                <h2>{{ label('credentials') }}</h2>
+                <ul class="plain">@foreach ($member->credentialLines() as $line)<li>{{ $line }}</li>@endforeach</ul>
+            @endif
+        </article>
+        @if ($days->isNotEmpty())
+            <aside class="next">
+                <h2>{{ label('appointment.next') }}</h2>
+                @include('site.partials.times', ['days' => $days->map(fn ($times) => $times->map(fn ($time) => ['time' => $time, 'member' => $member])->all())])
+                <a class="button" href="{{ lroute('appointment', ['with' => $member->id]) }}">{{ label('appointment.more') }}</a>
+            </aside>
+        @endif
+    </div>
+</x-site-layout>
