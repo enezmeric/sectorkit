@@ -1,0 +1,23 @@
+name: Suggest or claim a sector pack
+description: Yeni bir sektör paketi önerin ya da üstlenin
+labels: [sector pack]
+body:
+  - type: input
+    id: sector
+    attributes:
+      label: Which trade?
+      placeholder: Barber
+    validations:
+      required: true
+  - type: textarea
+    id: needs
+    attributes:
+      label: What does its website need that the core does not have?
+      description: For example a price list, a menu or a photo gallery.
+  - type: dropdown
+    id: claim
+    attributes:
+      label: Would you like to build it?
+      options: ['Yes', 'Yes, with some help', 'No, just an idea']
+    validations:
+      required: true

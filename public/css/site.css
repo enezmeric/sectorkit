@@ -170,7 +170,7 @@ article .prose { margin-top: 2rem; }
 .field label { display: block; font-weight: 600; margin-bottom: .35rem; }
 .optional { font-weight: 400; color: var(--muted); }
 .hint { color: var(--muted); font-size: .95rem; margin-bottom: .4rem; }
-.field input:not([type=checkbox]), .field select, .field textarea { width: 100%; padding: .7rem .8rem; border: 1.5px solid #8b93a5; border-radius: 6px; background: var(--paper); color: inherit; font: inherit; }
+.field input:not([type=checkbox]), .field select, .field textarea { width: 100%; padding: .7rem .8rem; border: 1.5px solid #8b93a5; border-radius: 6px; background: var(--paper); color: inherit; font: inherit; min-height: 3.2rem; }
 .field textarea { resize: vertical; }
 .field [aria-invalid] { border-color: var(--alert); }
 .field .check { display: flex; gap: .7rem; align-items: flex-start; font-weight: 400; }

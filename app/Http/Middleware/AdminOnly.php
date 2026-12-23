@@ -13,7 +13,7 @@ class AdminOnly
     {
         abort_unless($request->user()?->is_admin, 403);
 
-        $locale = $request->user()->locale;
+        $locale = $request->user()->locale ?? $request->getPreferredLanguage(Locales::codes());
 
         if (in_array($locale, Locales::codes(), true)) {
             app()->setLocale($locale);

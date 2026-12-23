@@ -1,0 +1,11 @@
+/* Colours used by public/css/site.css. Keep text contrast at 4.5:1 or better. */
+
+:root {
+  --ink: #1d1d1f;
+  --muted: #5c5c63;
+  --line: #dcdce0;
+  --wash: #f4f4f2;
+  --brand: #7a3b12;
+  --brand-strong: #592a0c;
+  --on-brand: #ffffff;
+}
