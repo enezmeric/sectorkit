@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'alternates' => null, 'schema' => null, 'noindex' => false])
+@props(['title' => null, 'description' => null, 'alternates' => null, 'schema' => null, 'noindex' => false, 'image' => null])
 @php
     $locales = App\Support\Locales::visible();
     // Pages that exist in every language pass their own URLs; others link to the home page of that language.
@@ -23,6 +23,9 @@
     @endif
     <meta property="og:title" content="{{ $title ?? $siteName }}">
     <meta property="og:description" content="{{ $description ?? setting('meta_description') }}">
+    @if ($image)
+        <meta property="og:image" content="{{ $image }}">
+    @endif
     <meta property="og:type" content="website">
     <meta property="og:locale" content="{{ app()->getLocale() }}">
     <link rel="icon" href="{{ asset('sector/icon.svg') }}" type="image/svg+xml">

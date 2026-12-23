@@ -1,4 +1,4 @@
-<x-site-layout :title="$post->t('title')" :description="$post->t('summary')" :alternates="App\Support\Schema::alternates('posts.show', $post)" :schema="App\Support\Schema::article($post)">
+<x-site-layout :title="$post->t('title')" :description="$post->t('summary')" :alternates="App\Support\Schema::alternates('posts.show', $post)" :schema="App\Support\Schema::article($post)" :image="media($post->image)">
     <article class="page wrap narrow">
         <h1>{{ $post->t('title') }}</h1>
         <p class="lead">{{ $post->t('summary') }}</p>
