@@ -6,7 +6,7 @@ Laravel 13 business website with booking, an admin panel and swappable sector pa
 
 1. Check `php -v` (8.3+) and `composer -V`.
 2. `git clone https://github.com/enezmeric/sectorkit.git && cd sectorkit && composer setup` (asks nothing on a local computer)
-3. Pick the pack for the trade: `php artisan sector:use barber`, `beauty-salon`, `restaurant`, `dentist` or `doctor`. On a fresh install add `--force`. On a site that is in use never add it: the command erases the content, appointments and messages. No pack for the trade? Start from the closest one and change the texts in the panel, or make a new pack.
+3. Pick the pack for the trade: `php artisan sector:use barber`, `beauty-salon`, `restaurant`, `dentist`, `veterinarian` or `doctor`. On a fresh install add `--force`. On a site that is in use never add it: the command erases the content, appointments and messages. No pack for the trade? Start from the closest one and change the texts in the panel, or make a new pack.
 4. `php artisan serve`, then open `http://localhost:8000` and `http://localhost:8000/admin`.
 5. The trial login is `admin` / `admin`. It works only when `APP_ENV=local`, `APP_URL` is a local address and the visitor is on the same computer.
 6. Most wishes need no code. Send the person to the panel: business details, photos, colour, home page sections, menu, WhatsApp button, languages, booking and texts are under Settings.
@@ -28,6 +28,7 @@ Laravel 13 business website with booking, an admin panel and swappable sector pa
 - `app/Support/Availability.php`: free appointment times. `Appointment` stores one `appointment_holds` row per five minutes, whose unique key stops overlaps.
 - `Service::offeredBy()`: who offers a service. `team_ids` empty means everybody.
 - `sector()->booksTables()`: true for a pack with `'booking' => 'tables'`. Visitors then reserve a table (`TeamMember` with `seats`) for a number of guests instead of choosing a service.
+- `setting('booking_question')`: one question the owner adds to the booking form. The answer is `appointments.answer`.
 - `app/Admin/ContentTypes.php`: fields of everything the panel edits. Add a content type here, not a new controller.
 - `app/Admin/SettingGroups.php`: every setting in the panel. Add a `Field` here and its label in `lang/*/admin.php`, then read it with `setting('name')`.
 - `app/Support/HomeSections.php`: the home page sections the owner can hide and move.

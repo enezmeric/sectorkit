@@ -7,6 +7,7 @@
         @if ($appointment->service)<div><dt>{{ label('appointment.for') }}</dt><dd>{{ $appointment->service->t('title') }}</dd></div>@endif
         <div><dt>{{ label('fields.phone') }}</dt><dd><a href="tel:{{ preg_replace('/[^0-9+]/', '', $appointment->phone) }}">{{ $appointment->phone }}</a></dd></div>
         @if ($appointment->email)<div><dt>{{ label('fields.email') }}</dt><dd><a href="mailto:{{ $appointment->email }}">{{ $appointment->email }}</a></dd></div>@endif
+        @if ($appointment->answer)<div><dt>{{ setting('booking_question') ?: label('fields.answer') }}</dt><dd>{{ $appointment->answer }}</dd></div>@endif
         @if ($appointment->note)<div><dt>{{ label('fields.note') }}</dt><dd class="pre">{{ $appointment->note }}</dd></div>@endif
         <div><dt>{{ label('appointment.reference') }}</dt><dd>{{ $appointment->reference }}</dd></div>
         <div><dt>{{ __('admin.language') }}</dt><dd>{{ App\Support\Locales::name($appointment->locale) }}</dd></div>

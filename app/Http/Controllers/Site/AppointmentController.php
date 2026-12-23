@@ -80,7 +80,7 @@ class AppointmentController extends Controller
 
         try {
             $appointment = Appointment::query()->create([
-                ...$request->safe()->only(['guests', 'name', 'phone', 'email', 'note']),
+                ...$request->safe()->only(['guests', 'answer', 'name', 'phone', 'email', 'note']),
                 'team_member_id' => $member->id,
                 'service_id' => $service?->id,
                 'starts_at' => $time,

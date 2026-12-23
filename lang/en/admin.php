@@ -212,6 +212,8 @@ return [
         'email' => 'Public email',
         'map_url' => 'Map link',
         'notification_email' => 'Send notifications to',
+        'booking_question' => 'Your own question on the booking form',
+        'booking_question_required' => 'People have to answer it',
         'retention_months' => 'Delete requests and messages after (months)',
     ],
     'settings_hints' => [
@@ -220,6 +222,7 @@ return [
         'own_color' => 'When off, the colours of the sector pack are used.',
         'whatsapp_button' => 'Needs a WhatsApp number below.',
         'booking_enabled' => 'When off, the booking pages and buttons disappear. Existing appointments stay here.',
+        'booking_question' => 'For example: What animal is it? The answer stands with the appointment. Leave empty to ask nothing.',
         'language_en' => 'When off, visitors are sent to the other language.',
         'notification_email' => 'Not shown on the site.',
         'notice' => 'Leave empty to hide it.',

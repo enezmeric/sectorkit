@@ -1,0 +1,91 @@
+/* Veterinarian. Six animals on mustard, dark green letters, paw prints across the page. */
+
+@font-face { font-family: "Coustard"; src: url("fonts/coustard-latin-ext.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Coustard"; src: url("fonts/coustard-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
+
+:root {
+  --ink: #12332a;
+  --muted: #51665e;
+  --line: #dfdcc8;
+  --wash: #f6f1e0;
+  --mustard: #e2a845;
+  --brand: #1d5a47;
+  --brand-strong: #143d31;
+  --deep: #143d31;
+  --radius: 10px;
+  --display: "Coustard", "Rockwell", serif;
+}
+
+h1, h2, h3 { font-weight: 400; line-height: 1.08; }
+.brand { font-weight: 400; font-size: 1.4rem; }
+.header { border-bottom: 0; }
+
+.animals { position: relative; background: radial-gradient(62% 75% at 52% 58%, #f0b84d, #dba23c) var(--mustard); overflow: hidden; }
+.animals h1 { font-size: clamp(3rem, 1.4rem + 5.6vw, 6.2rem); line-height: .92; }
+.animals .lead { margin-top: 1rem; color: var(--ink); max-width: 25em; }
+.animals .button { background: var(--brand-strong); }
+.animals .button:hover { background: #000; }
+.animals-text { position: relative; padding-block: clamp(2rem, 4vw, 3.5rem); }
+.animals-photo { display: block; width: 100%; max-height: 34rem; object-fit: cover; }
+.animals.is-row .animals-photo {
+  max-width: 110rem; max-height: none; margin-inline: auto;
+  -webkit-mask: linear-gradient(transparent, #000 22%);
+  mask: linear-gradient(transparent, #000 22%);
+}
+.status { font-weight: 600; }
+.status::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .55rem; border-radius: 50%; border: 2px solid var(--ink); }
+.status.is-open::before { background: #12613a; border-color: #12613a; }
+
+.urgent { background: var(--brand-strong); color: #fff; padding-block: 1.35rem; }
+.urgent .wrap { gap: .4rem 1.75rem; flex-wrap: nowrap; }
+.urgent strong { font: 400 1.45rem/1.15 var(--display); white-space: nowrap; }
+.urgent p { flex: 1; order: 1; max-width: 44em; }
+.urgent-phone { padding: .6rem 1.2rem; border-radius: var(--radius); background: var(--mustard); white-space: nowrap; text-decoration: none; }
+.urgent .urgent-phone { color: var(--ink); font-size: 1.15rem; }
+.urgent :focus-visible { outline-color: #fff; }
+
+.trail { display: block; width: min(100%, 90rem); margin: clamp(1.25rem, 3vw, 2.25rem) auto 0; fill: var(--mustard); }
+.next-section { padding-top: clamp(1rem, 3vw, 2rem); }
+
+.care { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 2.25rem var(--gap); }
+.care a { display: block; color: inherit; text-decoration: none; }
+.care img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-bottom: .9rem; }
+.care-name { display: block; font: 400 1.4rem/1.15 var(--display); }
+.care-summary { display: block; margin-top: .35rem; color: var(--muted); }
+.care .price { display: block; margin-top: .4rem; }
+.care a:hover .care-name { color: var(--brand); text-decoration: underline; text-decoration-thickness: 2px; }
+.service-group { padding-top: 1.1rem; border-top: 3px solid var(--mustard); }
+.category { font-size: 1.7rem; }
+
+.members { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 24rem)); }
+.member { background: none; padding: 0; }
+.member-name { font-weight: 400; font-size: 1.4rem; }
+.closing { background: var(--mustard); }
+.closing, .closing p { color: var(--ink); }
+.closing .button { background: var(--brand-strong); color: #fff; }
+
+@media (min-width: 60.01rem) {
+  .service-group:has(.category) { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--gap); }
+  .animals.is-row .wrap { position: absolute; inset: 0; z-index: 1; margin-inline: auto; }
+  .animals.is-row .animals-text { width: 50%; margin-left: auto; padding-block: clamp(1.75rem, 3vw, 3rem) 0; }
+  .animals.is-row .animals-photo { margin-top: clamp(2rem, 7vw, 8rem); }
+}
+@media (min-width: 110rem) {
+  .animals.is-row .animals-photo {
+    -webkit-mask: linear-gradient(transparent, #000 22%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(transparent, #000 22%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 60rem) {
+  .urgent .wrap { flex-wrap: wrap; }
+  .urgent p { flex-basis: 100%; }
+}
+@media (max-width: 48rem) {
+  .animals-text { padding-bottom: .5rem; }
+  .trail { width: 170%; }
+  .care a { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.1rem; align-content: center; }
+  .care img { grid-row: 1 / span 4; aspect-ratio: 1; margin: 0; }
+  .care { gap: 1.25rem; }
+}

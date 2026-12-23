@@ -73,6 +73,9 @@
                 </div>
 
                 <h2>{{ label('appointment.details') }}</h2>
+                @if (setting('booking_question'))
+                    @include('site.partials.field', ['name' => 'answer', 'text' => setting('booking_question'), 'required' => setting('booking_question_required', false)])
+                @endif
                 <div class="fields">
                     @include('site.partials.field', ['name' => 'name', 'required' => true, 'autocomplete' => 'name'])
                     @include('site.partials.field', ['name' => 'phone', 'type' => 'tel', 'required' => true, 'autocomplete' => 'tel'])
