@@ -74,9 +74,15 @@ $put('google0e9193da17eefdd6.html', 'google-site-verification: google0e9193da17e
 $put('sitemap.xml', $render('sitemap', ['urls' => $urls]));
 $put('llms.txt', $render('llms', ['text' => $content['en']]));
 
+// Every demo has a database of its own, so they can be saved at the same time.
+$running = [];
 foreach (array_keys($content['en']['packs']) as $pack) {
     $temp = sys_get_temp_dir().'/sectorkit-demo-'.bin2hex(random_bytes(6));
-    passthru(implode(' ', array_map('escapeshellarg', [PHP_BINARY, __DIR__.'/demo.php', $pack, "{$target}/demo/{$pack}", "{$site}/demo/{$pack}", $temp])), $status);
-    exec('rm -rf '.escapeshellarg($temp));
-    $status === 0 || exit($status);
+    $running[$temp] = proc_open([PHP_BINARY, __DIR__.'/demo.php', $pack, "{$target}/demo/{$pack}", "{$site}/demo/{$pack}", $temp], [1 => STDOUT, 2 => STDERR], $pipes);
 }
+$failed = false;
+foreach ($running as $temp => $process) {
+    $failed = proc_close($process) !== 0 || $failed;
+    exec('rm -rf '.escapeshellarg($temp));
+}
+exit($failed ? 1 : 0);

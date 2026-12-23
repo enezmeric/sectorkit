@@ -5,6 +5,7 @@
         <dl class="ticket">
             <div><dt>{{ label('appointment.at') }}</dt><dd>{{ $appointment->starts_at->isoFormat('dddd D MMMM YYYY, HH:mm') }}</dd></div>
             @if ($appointment->teamMember)<div><dt>{{ label('appointment.with') }}</dt><dd>{{ $appointment->teamMember->name }}</dd></div>@endif
+            @if ($appointment->guests)<div><dt>{{ label('fields.guests') }}</dt><dd>{{ $appointment->guests }}</dd></div>@endif
             <div><dt>{{ label('appointment.reference') }}</dt><dd class="reference">{{ $appointment->reference }}</dd></div>
         </dl>
         @if (in_array($appointment->status, ['pending', 'confirmed'], true))

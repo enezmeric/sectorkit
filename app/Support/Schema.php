@@ -19,6 +19,7 @@ class Schema
     public static function business(): array
     {
         return array_filter([
+            ...value(sector()->get('schema', [])),
             '@type' => sector()->get('schema_type', 'LocalBusiness'),
             '@id' => url('/').'#business',
             'name' => setting('name', config('app.name')),

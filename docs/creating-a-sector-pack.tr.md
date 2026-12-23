@@ -15,6 +15,7 @@ sectors/firin/
   media/              isteğe bağlı örnek görseller
   public/theme.css    renkler ve ek stiller
   public/icon.svg     tarayıcı sekmesi simgesi
+  lang/               panel ve e-postalar için isteğe bağlı metinler
   views/              isteğe bağlı sayfa tasarımları
 ```
 
@@ -37,6 +38,8 @@ php artisan sector:use firin
 ],
 ```
 
+Panelin ve e-postaların metinleri de değişebilir: yalnız değiştirdiğiniz anahtarları `lang/tr/admin.php`, `lang/tr/mail.php` ve aynı biçimde `lang/en/` içine yazın. Örnek: "randevu" yerine "rezervasyon" diyen [restoran paketi](../sectors/restaurant/lang).
+
 ## Modüller
 
 Şimdilik tek modül `appointments`. Kaldırırsanız randevu sayfaları, düğmeleri ve paneldeki bölüm kaybolur.
@@ -46,6 +49,20 @@ php artisan sector:use firin
 Hizmete `price` (her dilde serbest metin) ve dakika olarak `duration` verebilirsiniz. İnternetten randevu bu kadar zamanı boş tutar, süreyi `slot_minutes` değerine uygun seçin.
 
 Bir hizmeti herkes yapmıyorsa yapanların adını `by` içine yazın, örneğin `'by' => ['Mine Soyluer']`. Randevuda yalnız bu kişiler çıkar. Herkes yapıyorsa hiç yazmayın. İşletme sahibi bunu panelden değiştirebilir.
+
+`category` (her dilde metin) hizmetleri bir başlık altında toplar. Aynı başlığı taşıyanlar, menüdeki gibi bir arada durur.
+
+## Masa rezervasyonu
+
+`sector.php` içindeki `'booking' => 'tables'` randevuyu masa rezervasyonuna çevirir: ziyaretçi kaç kişi olduğunu söyler, hizmet seçmeden yeterince büyük bir masa alır. Ekip kayıtları masalardır, her birinin sandalye sayısı `seats` alanındadır. `visit_minutes` ayarı masanın ne kadar ayrılacağını belirler.
+
+## Arama motorları
+
+`schema_type`, schema.org'daki bir türdür. `schema` altındaki bir fonksiyon buna bilgi ekleyebilir:
+
+```php
+'schema' => fn () => ['hasMenu' => lroute('services.index')],
+```
 
 ## Renkler
 
@@ -66,7 +83,7 @@ Bir hizmeti herkes yapmıyorsa yapanların adını `by` içine yazın, örneğin
 
 ## İyi bir paket
 
-Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Hukuk bürosunun ihtiyacı başka.
+Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Güzellik salonu, her bakım için bir tane, on ojeli tırnakla açılıyor. Restoran salonunu yukarıdan gösteriyor, her masaya tıklanabiliyor. Hukuk bürosunun ihtiyacı başka.
 
 ## Proje sitesinde
 

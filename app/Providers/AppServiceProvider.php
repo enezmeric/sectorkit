@@ -25,7 +25,11 @@ class AppServiceProvider extends ServiceProvider
         Model::shouldBeStrict(! $this->app->isProduction());
         Password::defaults(fn () => Password::min(10));
 
-        View::addNamespace('sector', config('sector.path').'/'.config('sector.active').'/views');
+        $pack = config('sector.path').'/'.config('sector.active');
+        View::addNamespace('sector', "{$pack}/views");
+
+        // A pack can reword the panel and the emails with files of its own, such as lang/tr/admin.php.
+        $this->callAfterResolving('translator', fn ($translator) => $translator->addPath("{$pack}/lang"));
 
         RateLimiter::for('forms', fn (Request $request) => [
             Limit::perMinute(5)->by($request->ip()),

@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "enezmeric/sectorkit",
     "type": "project",
-    "description": "Free, open source website for local businesses with online booking, price list, admin panel and sector packs. Ready packs: barber website, beauty salon website, doctor and clinic website. Laravel, English and Turkish.",
+    "description": "Free, open source website for local businesses with online booking, price list, admin panel and sector packs. Ready packs: barber website, beauty salon website, restaurant website with table reservations, doctor and clinic website. Laravel, English and Turkish.",
     "keywords": [
         "laravel",
         "website",
@@ -11,6 +11,8 @@
         "barber-website",
         "hair-salon",
         "beauty-salon",
+        "restaurant-website",
+        "table-reservation",
         "appointment-booking",
         "cms",
         "multilingual",

@@ -5,6 +5,9 @@
 
 {!! $appointment->starts_at->isoFormat('dddd D MMMM YYYY, HH:mm') !!}
 {!! $appointment->teamMember?->name !!}
+@if ($appointment->guests)
+{!! label('fields.guests') !!}: {{ $appointment->guests }}
+@endif
 {!! label('appointment.reference') !!}: {{ $appointment->reference }}
 
 {!! __('mail.open_status') !!}

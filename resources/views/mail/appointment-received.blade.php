@@ -2,6 +2,9 @@
 
 {{ $appointment->starts_at->isoFormat('dddd D MMMM YYYY, HH:mm') }}
 {{ $appointment->teamMember?->name }}
+@if ($appointment->guests)
+{{ trans_choice('admin.guests', $appointment->guests) }}
+@endif
 
 {{ __('mail.no_details') }}
 

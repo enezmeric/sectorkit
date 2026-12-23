@@ -29,6 +29,7 @@ class ScheduleController extends Controller
             'days.*.break_starts_at' => ['nullable', 'required_with:days.*.break_ends_at', 'date_format:H:i'],
             'days.*.break_ends_at' => ['nullable', 'required_with:days.*.break_starts_at', 'date_format:H:i', 'after:days.*.break_starts_at'],
             'slot_minutes' => ['required', 'integer', 'min:5', 'max:240'],
+            'visit_minutes' => ['nullable', 'integer', 'min:5', 'max:600'],
             'booking_days' => ['required', 'integer', 'min:1', 'max:120'],
             'booking_notice' => ['required', 'integer', 'min:0', 'max:10080'],
         ], [], [
@@ -37,6 +38,7 @@ class ScheduleController extends Controller
             'days.*.break_starts_at' => __('admin.break_start'),
             'days.*.break_ends_at' => __('admin.break_end'),
             'slot_minutes' => __('admin.slot_minutes'),
+            'visit_minutes' => __('admin.visit_minutes'),
             'booking_days' => __('admin.booking_days'),
             'booking_notice' => __('admin.booking_notice'),
         ]);
@@ -47,6 +49,7 @@ class ScheduleController extends Controller
 
         $settings->put([
             'slot_minutes' => (int) $data['slot_minutes'],
+            'visit_minutes' => isset($data['visit_minutes']) ? (int) $data['visit_minutes'] : null,
             'booking_days' => (int) $data['booking_days'],
             'booking_notice' => (int) $data['booking_notice'],
         ]);

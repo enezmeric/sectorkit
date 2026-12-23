@@ -119,18 +119,19 @@ echo "{$pack}: {$pages} pages\n";
 function fill(): void
 {
     $visitors = ['Ada Örnek', 'Can Deneme', 'Mira Sample', 'Tuna Örnek', 'Leo Example', 'Naz Deneme', 'Ozan Örnek'];
-    $services = Service::query()->orderBy('position')->get();
+    $services = sector()->booksTables() ? collect([null]) : Service::query()->orderBy('position')->get();
+    $everybody = TeamMember::query()->bookable()->get();
 
     foreach ($visitors as $i => $name) {
         $service = $services[$i % $services->count()];
-        $people = $service->offeredBy(TeamMember::query()->bookable()->get());
+        $people = $service?->offeredBy($everybody) ?? $everybody;
         $member = $people[$i % $people->count()];
         $minutes = app(Availability::class)->minutesFor($service);
         $days = app(Availability::class)->upcoming($member, minutes: $minutes)->values();
         $time = $days[intdiv($i, 3)][min($i, $days[intdiv($i, 3)]->count() - 1)];
 
         Appointment::query()->create([
-            'team_member_id' => $member->id, 'service_id' => $service->id, 'starts_at' => $time, 'ends_at' => $time->addMinutes($minutes),
+            'team_member_id' => $member->id, 'service_id' => $service?->id, 'guests' => sector()->booksTables() ? $member->seats : null, 'starts_at' => $time, 'ends_at' => $time->addMinutes($minutes),
             'name' => $name, 'phone' => "+90 555 000 00 0{$i}", 'locale' => $i % 2 ? 'en' : 'tr', 'consented_at' => now(),
             'status' => $i % 3 === 1 ? 'pending' : 'confirmed',
         ]);
