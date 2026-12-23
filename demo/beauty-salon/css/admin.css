@@ -85,8 +85,8 @@ form > h2 { margin-top: 2.25rem; }
 .what > * { display: block; }
 .is-unread .what strong::before { content: ""; display: inline-block; width: .55rem; height: .55rem; margin-right: .5rem; border-radius: 50%; background: var(--brand); }
 .state { color: var(--muted); font-weight: 600; font-size: .95rem; }
-.state.is-pending { color: var(--warn); }
-.state.is-confirmed { color: var(--good); }
+.state.is-pending, .state.is-new { color: var(--warn); }
+.state.is-confirmed, .state.is-accepted { color: var(--good); }
 .state.is-cancelled { color: var(--alert); }
 .pager { display: flex; justify-content: space-between; margin-top: 1.25rem; }
 

@@ -1,6 +1,6 @@
 # SectorKit
 
-> Free, open source website for barbers, beauty salons, restaurants, dentists, vets, garages, law firms, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.
+> Free, open source website for barbers, beauty salons, restaurants, dentists, vets, garages, law firms, movers, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.
 
 - Source code: https://github.com/enezmeric/sectorkit
 - Instructions for coding assistants: https://github.com/enezmeric/sectorkit/blob/main/AGENTS.md
@@ -16,6 +16,7 @@
 - [Free website for vets and animal clinics](https://enezmeric.github.io/sectorkit/veterinary-website/): A finished website for a veterinary clinic. Owners see when to call at once, what you do and when there is a free time. Demo: https://enezmeric.github.io/sectorkit/demo/veterinarian/en/
 - [Free website for car repair shops and garages](https://enezmeric.github.io/sectorkit/car-repair-website/): A finished website for an independent garage. Phone number, address and prices come first, and customers book a drop-off time themselves. Demo: https://enezmeric.github.io/sectorkit/demo/car-repair/en/
 - [Free website for lawyers and small law firms](https://enezmeric.github.io/sectorkit/law-firm-website/): A finished website for a lawyer or a small law firm. It is set like a contract, says what you work on, and lets people book a first meeting. Demo: https://enezmeric.github.io/sectorkit/demo/law-firm/en/
+- [Free website for moving companies with online quotes](https://enezmeric.github.io/sectorkit/moving-company-website/): A finished website for a moving company. Visitors answer a few questions about both homes, and you send them a price from the panel. Demo: https://enezmeric.github.io/sectorkit/demo/moving-company/en/
 - [Free doctor and clinic website with online appointments](https://enezmeric.github.io/sectorkit/clinic-website/): A finished website for a doctor, family practice or small clinic. Patients see the next free times first and request one in a minute. Demo: https://enezmeric.github.io/sectorkit/demo/doctor/en/
 
 ## Questions

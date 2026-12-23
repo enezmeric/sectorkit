@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free website for moving companies with online quotes</title>
+<meta name="description" content="Free, open source website template for movers: quote form with floors, lift, rooms and moving day, prices sent from the admin panel by email or WhatsApp. Try the live demo, then install it yourself. MIT licence.">
+<link rel="canonical" href="https://enezmeric.github.io/sectorkit/moving-company-website/">
+<link rel="alternate" hreflang="en" href="https://enezmeric.github.io/sectorkit/moving-company-website/">
+<link rel="alternate" hreflang="tr" href="https://enezmeric.github.io/sectorkit/tr/nakliyat-firmasi-sitesi/">
+<link rel="alternate" hreflang="x-default" href="https://enezmeric.github.io/sectorkit/moving-company-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SectorKit">
+<meta property="og:title" content="Free website for moving companies with online quotes">
+<meta property="og:description" content="Free, open source website template for movers: quote form with floors, lift, rooms and moving day, prices sent from the admin panel by email or WhatsApp. Try the live demo, then install it yourself. MIT licence.">
+<meta property="og:url" content="https://enezmeric.github.io/sectorkit/moving-company-website/">
+<meta property="og:image" content="https://enezmeric.github.io/sectorkit/assets/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SectorKit","description":"Free, open source website template for movers: quote form with floors, lift, rooms and moving day, prices sent from the admin panel by email or WhatsApp. Try the live demo, then install it yourself. MIT licence.","url":"https://enezmeric.github.io/sectorkit/moving-company-website/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","tr"],"license":"https://opensource.org/license/mit","sameAs":"https://github.com/enezmeric/sectorkit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the site work out the price by itself?","acceptedAnswer":{"@type":"Answer","text":"No. You see the answers and decide. A price that a form guessed is one you may have to argue about on moving day."}},{"@type":"Question","name":"Can visitors send photos?","acceptedAnswer":{"@type":"Answer","text":"Not through the form. The WhatsApp button opens a chat with a message already started, so they can send a video of the rooms."}},{"@type":"Question","name":"Can I take bookings as well?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add \"appointments\" to the modules of the pack, and visitors can also choose a time, for example for a survey."}}]}]}</script>
+<link rel="icon" href="https://enezmeric.github.io/sectorkit/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="https://enezmeric.github.io/sectorkit/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/assets/site.css?v=93688743">
+</head>
+<body class="is-moving-company">
+<header class="top wrap">
+<a class="name" href="https://enezmeric.github.io/sectorkit/">SectorKit</a>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/tr/nakliyat-firmasi-sitesi/" hreflang="tr" lang="tr">Türkçe</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</header>
+<main>
+<section class="opening"><div class="wrap pack-top">
+<div>
+<h1>Free website for moving companies with online quotes</h1>
+<p class="lead">A finished website for a moving company. Visitors answer a few questions about both homes, and you send them a price from the panel.</p>
+<p class="actions"><a class="button" href="https://enezmeric.github.io/sectorkit/demo/moving-company/en/">Open the demo</a> <a href="https://enezmeric.github.io/sectorkit/demo/moving-company/admin/">Look around the admin panel</a></p>
+</div>
+<div class="shop is-moving-company">
+<p class="sign">Movers</p>
+<div class="awning"></div>
+<a class="window" href="https://enezmeric.github.io/sectorkit/demo/moving-company/en/"><img src="https://enezmeric.github.io/sectorkit/images/moving-company-home.webp" alt="Moving company website: a house on cardboard brown whose five floors are the services, with a red lift ladder leaning on it" width="1440" height="900"></a>
+</div>
+</div></section>
+
+<section class="wrap block facts">
+<h2>What you get</h2>
+<dl>
+<div><dt>A form that asks the right things</dt><dd>From where to where, which floors, is there a lift, how many rooms, which day. You can change, add or hide every question in the panel.</dd></div>
+<div><dt>Your price in one step</dt><dd>Each request waits in the panel with all its answers. Write a price and a short message, and the customer gets it by email or WhatsApp.</dd></div>
+<div><dt>A house as a menu</dt><dd>The first five services are the floors of the house on the home page, with a lift going up outside.</dd></div>
+<div><dt>Nothing gets lost</dt><dd>New, price sent, accepted, closed: you see at a glance who is still waiting for you.</dd></div>
+</dl>
+</section>
+
+<section class="work"><div class="wrap">
+<div>
+<h2>Install it</h2>
+<p>You need PHP 8.3 and Composer. No Node and no database server.</p>
+<pre><code>git clone https://github.com/enezmeric/sectorkit.git
+cd sectorkit
+composer setup
+php artisan sector:use moving-company --force
+php artisan serve</code></pre>
+<p>The site opens at localhost:8000 and the panel at localhost:8000/admin. On your own computer the trial login is admin / admin.</p>
+</div>
+<div>
+<h2>Or let an AI assistant do it</h2>
+<p>Paste this into Claude Code, Codex, Cursor or another assistant that can work on your computer.</p>
+<blockquote>Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the moving-company pack. My company is called [name], in [city]. We offer [services with prices], open [hours]. Start the site, show me where I change the questions of the quote form, and tell me what is left to do before it can go live.</blockquote>
+</div>
+</div></section>
+
+<section class="wrap block narrow">
+<h2>Questions</h2>
+<h3>Does the site work out the price by itself?</h3>
+<p>No. You see the answers and decide. A price that a form guessed is one you may have to argue about on moving day.</p>
+<h3>Can visitors send photos?</h3>
+<p>Not through the form. The WhatsApp button opens a chat with a message already started, so they can send a video of the rooms.</p>
+<h3>Can I take bookings as well?</h3>
+<p>Yes. Add &quot;appointments&quot; to the modules of the pack, and visitors can also choose a time, for example for a survey.</p>
+<h3>What does it cost?</h3>
+<p>Nothing. The code is under the MIT licence, also for client work. You pay only for your own hosting and domain name.</p>
+<h3>Do I need to know how to code?</h3>
+<p>Not for daily use: everything is in the panel. Installing it on a server needs somebody who has done that before. If you never want to think about a server, a hosted website builder suits you better.</p>
+<h2 class="others">More websites</h2>
+<ul>
+<li><a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/restaurant-website/">Free restaurant website with table reservations and menu</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/dentist-website/">Free dentist website with online appointments</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/veterinary-website/">Free website for vets and animal clinics</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/car-repair-website/">Free website for car repair shops and garages</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/law-firm-website/">Free website for lawyers and small law firms</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a></li>
+<li><a href="https://github.com/enezmeric/sectorkit/issues?q=is%3Aissue+is%3Aopen+label%3A%22sector+pack%22">Build this pack</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot">
+<p>People, addresses and prices in the demos are made up. The photos were made with an image generator.</p>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/">Home</a>
+<a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a>
+<a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a>
+<a href="https://enezmeric.github.io/sectorkit/restaurant-website/">Free restaurant website with table reservations and menu</a>
+<a href="https://enezmeric.github.io/sectorkit/dentist-website/">Free dentist website with online appointments</a>
+<a href="https://enezmeric.github.io/sectorkit/veterinary-website/">Free website for vets and animal clinics</a>
+<a href="https://enezmeric.github.io/sectorkit/car-repair-website/">Free website for car repair shops and garages</a>
+<a href="https://enezmeric.github.io/sectorkit/law-firm-website/">Free website for lawyers and small law firms</a>
+<a href="https://enezmeric.github.io/sectorkit/moving-company-website/">Free website for moving companies with online quotes</a>
+<a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</footer>
+</body>
+</html>
