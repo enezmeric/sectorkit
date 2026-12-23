@@ -1,0 +1,84 @@
+/* Restaurant. The room seen from above: white cloths on a painted wooden floor. */
+
+@font-face { font-family: "Sansita"; src: url("fonts/sansita-latin-ext.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Sansita"; src: url("fonts/sansita-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
+
+:root {
+  --ink: #16302b;
+  --muted: #4f6660;
+  --line: #cfdeda;
+  --wash: #e3f0ec;
+  --floor: #a9d5c8;
+  --gap-line: #93c5b7;
+  --brand: #ad2f1c;
+  --brand-strong: #862113;
+  --deep: #862113;
+  --radius: 6px;
+  --display: "Sansita", Georgia, serif;
+}
+
+h1, h2, h3 { line-height: 1.08; letter-spacing: 0; }
+.brand { font-size: 1.5rem; }
+.header { border-bottom: 0; }
+
+.room { background: repeating-linear-gradient(90deg, var(--floor) 0 calc(5.5rem - 2px), var(--gap-line) calc(5.5rem - 2px) 5.5rem); }
+.room-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.room h1 { font-size: clamp(3.6rem, 2rem + 6vw, 6.8rem); line-height: .92; }
+.room .lead { margin-top: 1.25rem; color: var(--ink); max-width: 25em; }
+.status { font-weight: 600; }
+.status::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .55rem; border-radius: 50%; border: 2px solid var(--ink); }
+.status.is-open::before { background: #12753c; border-color: #12753c; }
+
+.plan { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem clamp(1rem, 3vw, 2.5rem); }
+.plan a { position: relative; display: block; color: var(--ink); text-decoration: none; }
+.plan a:nth-child(3n+2) { transform: translateY(1.1rem); }
+.table { display: block; max-width: 100%; height: auto; overflow: visible; }
+.table .chair { fill: #8a5a36; }
+.table .cloth { fill: #fff; filter: drop-shadow(3px 5px 0 rgb(22 48 43 / .22)); transition: fill .15s; }
+.table text { font: 800 34px/1 var(--display); fill: var(--ink); }
+.table.is-long text { font-size: 42px; }
+.plan-seats { position: absolute; left: 50%; bottom: 50%; transform: translate(-50%, 2.6rem); padding: .1rem .5rem; border-radius: 3px; background: var(--ink); color: #fff; font-size: .9rem; font-weight: 600; white-space: nowrap; opacity: 0; }
+.plan a:is(:hover, :focus-visible) .cloth { fill: var(--brand); }
+.plan a:is(:hover, :focus-visible) text { fill: #fff; }
+.plan a:is(:hover, :focus-visible) .plan-seats { opacity: 1; }
+.feast { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; }
+.next-section { padding-top: clamp(2.5rem, 5vw, 4rem); }
+
+/* The menu: real plates on the left, the empty ones are drawn. */
+.service-group { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1rem clamp(1.5rem, 4vw, 3.5rem); padding-top: clamp(1.75rem, 3vw, 2.5rem); border-top: 2px solid var(--ink); }
+.service-group > :only-child { grid-column: 1 / -1; }
+.category { font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.4rem); }
+.dishes { display: grid; gap: 1.5rem; }
+.dishes a { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; gap: .2rem 1.5rem; color: inherit; text-decoration: none; }
+.plate { grid-row: 1 / -1; width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; box-shadow: 2px 4px 9px rgb(22 48 43 / .28); }
+.plate.is-empty { width: 6rem; height: 6rem; margin: .5rem; background: radial-gradient(circle, #fff 0 58%, #e6ecea 59% 61%, #fbfcfc 62%); }
+.dish-name, .dish-price { grid-row: 2; font: 800 1.4rem/1.2 var(--display); }
+.dish-price { font: 600 1.15rem/1.45 var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dish-text { grid-row: 3; grid-column: 2; color: var(--muted); max-width: 34em; }
+.dishes a:hover .dish-name { color: var(--brand); text-decoration: underline; text-decoration-thickness: 2px; }
+article > .cover { width: min(100%, 26rem); aspect-ratio: 1; border-radius: 50%; box-shadow: 4px 8px 18px rgb(22 48 43 / .28); }
+article:has(time) > .cover { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); box-shadow: none; }
+
+.member { padding: 0; background: none; justify-items: start; align-content: end; }
+.members { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.member-table { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; margin-bottom: .75rem; padding: 1.25rem; border-radius: var(--radius); background: repeating-linear-gradient(90deg, var(--floor) 0 calc(3rem - 2px), var(--gap-line) calc(3rem - 2px) 3rem); }
+.member:hover .member-name { text-decoration: underline; text-decoration-thickness: 2px; }
+
+@media (max-width: 60rem) {
+  .room-row { grid-template-columns: minmax(0, 1fr); }
+  .service-group { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .plan { gap: .75rem .9rem; }
+  .plan a:nth-child(3n+2) { transform: none; }
+  .table.is-small { width: 5.4rem; }
+  .table.is-round { width: 6.6rem; }
+  .table.is-long { width: 9.6rem; }
+  .feast { aspect-ratio: 4 / 3; }
+  .dishes a { grid-template-columns: 5rem minmax(0, 1fr) auto; gap: .15rem 1rem; }
+  .plate { width: 5rem; height: 5rem; }
+  .plate.is-empty { width: 4.4rem; height: 4.4rem; margin: .3rem; }
+  .dish-name { font-size: 1.2rem; }
+  .dish-price { font-size: 1.05rem; }
+  .dish-text { grid-column: 2 / -1; }
+}

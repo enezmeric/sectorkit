@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free restaurant website with table reservations and menu</title>
+<meta name="description" content="Free, open source restaurant website template with online table reservations, a menu with prices and photos, and a WhatsApp button. Try the live demo, then install it yourself. MIT licence.">
+<link rel="canonical" href="https://enezmeric.github.io/sectorkit/restaurant-website/">
+<link rel="alternate" hreflang="en" href="https://enezmeric.github.io/sectorkit/restaurant-website/">
+<link rel="alternate" hreflang="tr" href="https://enezmeric.github.io/sectorkit/tr/restoran-sitesi/">
+<link rel="alternate" hreflang="x-default" href="https://enezmeric.github.io/sectorkit/restaurant-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SectorKit">
+<meta property="og:title" content="Free restaurant website with table reservations and menu">
+<meta property="og:description" content="Free, open source restaurant website template with online table reservations, a menu with prices and photos, and a WhatsApp button. Try the live demo, then install it yourself. MIT licence.">
+<meta property="og:url" content="https://enezmeric.github.io/sectorkit/restaurant-website/">
+<meta property="og:image" content="https://enezmeric.github.io/sectorkit/assets/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SectorKit","description":"Free, open source restaurant website template with online table reservations, a menu with prices and photos, and a WhatsApp button. Try the live demo, then install it yourself. MIT licence.","url":"https://enezmeric.github.io/sectorkit/restaurant-website/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","tr"],"license":"https://opensource.org/license/mit","sameAs":"https://github.com/enezmeric/sectorkit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it suit a café without reservations?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch online reservations off in the panel. The home page then leads to the menu."}},{"@type":"Question","name":"Can guests order or pay online?","acceptedAnswer":{"@type":"Answer","text":"No. The site shows the menu and takes reservations. For delivery you can link to the service you use."}},{"@type":"Question","name":"Can I put a QR code for the menu on the tables?","acceptedAnswer":{"@type":"Answer","text":"Yes. The menu has an address of its own that opens quickly on a phone. Any QR code maker can turn it into a code."}}]}]}</script>
+<link rel="icon" href="https://enezmeric.github.io/sectorkit/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="https://enezmeric.github.io/sectorkit/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/assets/site.css?v=3c386fce">
+</head>
+<body class="is-restaurant">
+<header class="top wrap">
+<a class="name" href="https://enezmeric.github.io/sectorkit/">SectorKit</a>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/tr/restoran-sitesi/" hreflang="tr" lang="tr">Türkçe</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</header>
+<main>
+<section class="opening"><div class="wrap pack-top">
+<div>
+<h1>Free restaurant website with table reservations and menu</h1>
+<p class="lead">A finished website for a restaurant, café or bistro. Guests see the room from above, pick a table and a time, and read the menu before they come.</p>
+<p class="actions"><a class="button" href="https://enezmeric.github.io/sectorkit/demo/restaurant/en/">Open the demo</a> <a href="https://enezmeric.github.io/sectorkit/demo/restaurant/admin/">Look around the admin panel</a></p>
+</div>
+<div class="shop is-restaurant">
+<p class="sign">Restaurant</p>
+<div class="awning"></div>
+<a class="window" href="https://enezmeric.github.io/sectorkit/demo/restaurant/en/"><img src="https://enezmeric.github.io/sectorkit/images/restaurant-home.webp" alt="Restaurant website: seven tables seen from above on a painted floor, each one a link to reserve it" width="1440" height="900"></a>
+</div>
+</div></section>
+
+<section class="wrap block facts">
+<h2>What you get</h2>
+<dl>
+<div><dt>The room is the home page</dt><dd>Every table is drawn with its chairs, and a click on it starts a reservation. Add or remove a table in the panel and the plan changes with it.</dd></div>
+<div><dt>Tables that fit</dt><dd>Guests say how many they are and see only tables with enough seats. The smallest one that fits comes first, so the long table stays free for the big party.</dd></div>
+<div><dt>As long as dinner takes</dt><dd>A table is kept for two hours. You set the time, and nobody else can reserve it until then.</dd></div>
+<div><dt>A menu in parts</dt><dd>Meze, mains, desserts, or whatever you call them. Dishes have a price, a photo and a page with room for allergens.</dd></div>
+</dl>
+</section>
+
+<section class="work"><div class="wrap">
+<div>
+<h2>Install it</h2>
+<p>You need PHP 8.3 and Composer. No Node and no database server.</p>
+<pre><code>git clone https://github.com/enezmeric/sectorkit.git
+cd sectorkit
+composer setup
+php artisan sector:use restaurant --force
+php artisan serve</code></pre>
+<p>The site opens at localhost:8000 and the panel at localhost:8000/admin. On your own computer the trial login is admin / admin.</p>
+</div>
+<div>
+<h2>Or let an AI assistant do it</h2>
+<p>Paste this into Claude Code, Codex, Cursor or another assistant that can work on your computer.</p>
+<blockquote>Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first. Use the restaurant pack. My restaurant is called [name], in [city]. My tables are: [two for 2, four for 4, one for 8]. My menu is: [paste it here]. Start the site and tell me what is left to do before it can go live.</blockquote>
+</div>
+</div></section>
+
+<section class="wrap block narrow">
+<h2>Questions</h2>
+<h3>Does it suit a café without reservations?</h3>
+<p>Yes. Switch online reservations off in the panel. The home page then leads to the menu.</p>
+<h3>Can guests order or pay online?</h3>
+<p>No. The site shows the menu and takes reservations. For delivery you can link to the service you use.</p>
+<h3>Can I put a QR code for the menu on the tables?</h3>
+<p>Yes. The menu has an address of its own that opens quickly on a phone. Any QR code maker can turn it into a code.</p>
+<h3>What does it cost?</h3>
+<p>Nothing. The code is under the MIT licence, also for client work. You pay only for your own hosting and domain name.</p>
+<h3>Do I need to know how to code?</h3>
+<p>Not for daily use: everything is in the panel. Installing it on a server needs somebody who has done that before. If you never want to think about a server, a hosted website builder suits you better.</p>
+<h2 class="others">More websites</h2>
+<ul>
+<li><a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a></li>
+<li><a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a></li>
+<li><a href="https://github.com/enezmeric/sectorkit/issues?q=is%3Aissue+is%3Aopen+label%3A%22sector+pack%22">Build this pack</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot">
+<p>People, addresses and prices in the demos are made up. The photos were made with an image generator.</p>
+<nav>
+<a href="https://enezmeric.github.io/sectorkit/">Home</a>
+<a href="https://enezmeric.github.io/sectorkit/barber-website/">Free barber website with online booking and price list</a>
+<a href="https://enezmeric.github.io/sectorkit/beauty-salon-website/">Free beauty salon website with online booking and prices</a>
+<a href="https://enezmeric.github.io/sectorkit/restaurant-website/">Free restaurant website with table reservations and menu</a>
+<a href="https://enezmeric.github.io/sectorkit/clinic-website/">Free doctor and clinic website with online appointments</a>
+<a href="https://github.com/enezmeric/sectorkit">GitHub</a>
+</nav>
+</footer>
+</body>
+</html>

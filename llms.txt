@@ -1,6 +1,6 @@
 # SectorKit
 
-> Free, open source website for barbers, beauty salons, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.
+> Free, open source website for barbers, beauty salons, restaurants, clinics and other local businesses: online booking, price list, admin panel and WhatsApp button. Built with Laravel, in English and Turkish. Try the live demo.
 
 - Source code: https://github.com/enezmeric/sectorkit
 - Instructions for coding assistants: https://github.com/enezmeric/sectorkit/blob/main/AGENTS.md
@@ -11,6 +11,7 @@
 
 - [Free barber website with online booking and price list](https://enezmeric.github.io/sectorkit/barber-website/): A finished website for a barbershop or hairdresser. Customers choose the cut, the barber and a free time. You see it in your panel. Demo: https://enezmeric.github.io/sectorkit/demo/barber/en/
 - [Free beauty salon website with online booking and prices](https://enezmeric.github.io/sectorkit/beauty-salon-website/): A finished website for a hair salon, nail studio or beauty salon. Customers choose a treatment, see who offers it and book a free time. Demo: https://enezmeric.github.io/sectorkit/demo/beauty-salon/en/
+- [Free restaurant website with table reservations and menu](https://enezmeric.github.io/sectorkit/restaurant-website/): A finished website for a restaurant, café or bistro. Guests see the room from above, pick a table and a time, and read the menu before they come. Demo: https://enezmeric.github.io/sectorkit/demo/restaurant/en/
 - [Free doctor and clinic website with online appointments](https://enezmeric.github.io/sectorkit/clinic-website/): A finished website for a doctor, family practice or small clinic. Patients see the next free times first and request one in a minute. Demo: https://enezmeric.github.io/sectorkit/demo/doctor/en/
 
 ## Questions
