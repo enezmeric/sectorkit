@@ -2,11 +2,11 @@
 
 **A free, open source website for local businesses: online booking, price list, admin panel and ready-made sector packs. Today for barbers and hairdressers, doctors and clinics. Built with Laravel. English and Turkish.**
 
-[Türkçe](README.tr.md) · [Create a sector pack](docs/creating-a-sector-pack.md) · [Contribute](CONTRIBUTING.md)
+**[Try the live demo](https://enezmeric.github.io/sectorkit/)** · [Türkçe](README.tr.md) · [Create a sector pack](docs/creating-a-sector-pack.md) · [Contribute](CONTRIBUTING.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-| Barber website | Doctor and clinic website |
+| Barber website: [demo](https://enezmeric.github.io/sectorkit/demo/barber/en/), [panel](https://enezmeric.github.io/sectorkit/demo/barber/admin/) | Doctor and clinic website: [demo](https://enezmeric.github.io/sectorkit/demo/doctor/en/), [panel](https://enezmeric.github.io/sectorkit/demo/doctor/admin/) |
 | --- | --- |
 | ![Home page of the barber pack: barber at work, striped pole, booking button](docs/images/barber-home.webp) | ![Home page of the doctor and clinic pack](docs/images/home.webp) |
 
@@ -65,7 +65,26 @@ Everybody knows this password, so it works only on your own computer. On a real 
 
 The panel starts with a short checklist: your password, business name, photos, email and privacy notice.
 
-**Using an AI assistant?** Give it this link and say: *"Install SectorKit and set it up for my business."* [AGENTS.md](AGENTS.md) tells it how.
+## Let an AI assistant do it
+
+Paste one of these into Claude Code, Codex, Cursor or another assistant that can work on your computer. Fill in the brackets first. [AGENTS.md](AGENTS.md) tells it how the project works.
+
+**Set up a site for a business**
+
+```text
+Install SectorKit from https://github.com/enezmeric/sectorkit on my computer and read its AGENTS.md first.
+My business is a [barber shop] called [name], in [city]. Pick the matching sector pack and start the site.
+Then show me where to change the photos, prices and opening hours, and what is left to do before it can go live.
+```
+
+**Build a pack for a new trade**
+
+```text
+Clone https://github.com/enezmeric/sectorkit and read AGENTS.md and docs/creating-a-sector-pack.md.
+Build a sector pack for [restaurants] in English and Turkish. Start with php artisan sector:make [restaurant].
+Think about what visitors of this trade look for first, and design the top of the home page around it.
+Use only made-up people and your own or freely licensed pictures. Run composer test, then show me the result before a pull request.
+```
 
 ## What you get
 
@@ -116,6 +135,16 @@ SQLite is enough for a single business. For MySQL or PostgreSQL change `DB_CONNE
 ## Contribute
 
 New packs, translations, fixes and design ideas are all welcome, first-timers included. Start with [CONTRIBUTING.md](CONTRIBUTING.md) or a [good first issue](https://github.com/enezmeric/sectorkit/labels/good%20first%20issue). If SectorKit saves you time, a star helps other people find it.
+
+| I have | A good place to start |
+| --- | --- |
+| 10 minutes | Try the [demo](https://enezmeric.github.io/sectorkit/) on your phone and [tell us](https://github.com/enezmeric/sectorkit/issues/new/choose) what is confusing |
+| An evening | A [good first issue](https://github.com/enezmeric/sectorkit/labels/good%20first%20issue), or a new language |
+| A weekend | A [sector pack](https://github.com/enezmeric/sectorkit/labels/sector%20pack). It gets its own page and live demo on the project website |
+
+### Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=enezmeric/sectorkit)](https://github.com/enezmeric/sectorkit/graphs/contributors)
 
 ## License
 

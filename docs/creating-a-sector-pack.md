@@ -66,6 +66,10 @@ Two rules:
 
 Think about what is special to the trade. The doctor pack looks like the enamel plate beside a practice door, shows the next free times first, and tells people to call 112 in an emergency. The barber pack has the striped pole outside and a letter board with prices inside. A law firm needs something else.
 
+## On the project website
+
+A merged pack gets its own page and live demo on [the project website](https://enezmeric.github.io/sectorkit/). If you like, add its texts to `packs` in `website/content.php`.
+
 ## Before you open a pull request
 
 - Everything is your own work, or its licence allows MIT redistribution. Say where it came from, pictures included, and whether an image generator made them. No paid themes, no code from resold scripts.

@@ -32,6 +32,7 @@ Laravel 13 business website with booking, an admin panel and swappable sector pa
 - `tests/TestCase.php`: tests run on the doctor pack. Set `protected string $sector = 'barber';` in a test class for another one.
 - `config/sector.php`: languages and their URL words.
 - `lang/{en,tr}/`: all interface text.
+- `website/`: the project website with the live demos, see `website/README.md`. Not part of an installed site.
 
 ## Rules
 

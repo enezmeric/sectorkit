@@ -2,9 +2,9 @@
 
 **Yerel işletmeler için ücretsiz, açık kaynak web sitesi: internetten randevu, fiyat listesi, yönetim paneli ve hazır sektör paketleri. Şimdilik berber, kuaför, doktor ve klinikler için. Laravel ile yazıldı. Türkçe ve İngilizce.**
 
-[English](README.md) · [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md) · [Katkı verin](CONTRIBUTING.md)
+**[Canlı demoyu deneyin](https://enezmeric.github.io/sectorkit/tr/)** · [English](README.md) · [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md) · [Katkı verin](CONTRIBUTING.md)
 
-| Berber sitesi | Doktor ve klinik sitesi |
+| Berber sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/barber/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/) | Doktor ve klinik sitesi: [demo](https://enezmeric.github.io/sectorkit/demo/doctor/tr/), [panel](https://enezmeric.github.io/sectorkit/demo/doctor/admin-tr/) |
 | --- | --- |
 | ![Berber paketinin ana sayfası: çalışan berber, çizgili direk, randevu düğmesi](docs/images/barber-home-tr.webp) | ![Doktor ve klinik paketinin ana sayfası](docs/images/home-tr.webp) |
 
@@ -65,7 +65,26 @@ Bu şifreyi herkes bilir, o yüzden yalnız kendi bilgisayarınızda çalışır
 
 Panel kısa bir listeyle açılır: şifreniz, işletme adı, fotoğraflar, e-posta ve aydınlatma metni.
 
-**Yapay zekâ asistanı mı kullanıyorsunuz?** Bu bağlantıyı verip şunu yazın: *"SectorKit'i kur ve işletmem için ayarla."* Nasıl yapacağı [AGENTS.md](AGENTS.md) dosyasında yazıyor.
+## Yapay zekâ asistanına yaptırın
+
+Bunlardan birini Claude Code, Codex, Cursor ya da bilgisayarınızda çalışabilen başka bir asistana yapıştırın. Önce köşeli parantezleri doldurun. Projenin nasıl çalıştığını [AGENTS.md](AGENTS.md) dosyasından öğrenir.
+
+**Bir işletme için site kurun**
+
+```text
+https://github.com/enezmeric/sectorkit adresindeki SectorKit'i bilgisayarıma kur, önce AGENTS.md dosyasını oku.
+İşletmem [berber], adı [ad], yeri [şehir]. Uygun sektör paketini seç ve siteyi başlat.
+Sonra fotoğrafları, fiyatları ve çalışma saatlerini nereden değiştireceğimi ve yayına almadan önce ne kaldığını göster.
+```
+
+**Yeni bir meslek için paket hazırlayın**
+
+```text
+https://github.com/enezmeric/sectorkit deposunu klonla, AGENTS.md ve docs/creating-a-sector-pack.tr.md dosyalarını oku.
+[Restoran] için Türkçe ve İngilizce bir sektör paketi hazırla. php artisan sector:make [restoran] ile başla.
+Bu mesleğin ziyaretçisi önce neyi arar, düşün; ana sayfanın üst bölümünü buna göre tasarla.
+Yalnız uydurma kişiler ve kendi ya da özgür lisanslı görseller kullan. composer test çalıştır, pull request'ten önce sonucu bana göster.
+```
 
 ## Neler var
 
@@ -116,6 +135,16 @@ Tek işletme için SQLite yeter. MySQL ya da PostgreSQL için kurulumdan önce `
 ## Katkı verin
 
 Yeni paketler, çeviriler, düzeltmeler ve tasarım fikirleri bekliyoruz; ilk kez katkı verecekler de dahil. [CONTRIBUTING.md](CONTRIBUTING.md) ya da [başlangıç görevleri](https://github.com/enezmeric/sectorkit/labels/good%20first%20issue) iyi bir başlangıç. Türkçe yazabilirsiniz. İşinize yaradıysa yıldız vermeniz başkalarının da bulmasını sağlar.
+
+| Vaktim | Nereden başlamalı |
+| --- | --- |
+| 10 dakika | [Demoyu](https://enezmeric.github.io/sectorkit/tr/) telefonunuzda deneyin, anlaşılmayan yeri [yazın](https://github.com/enezmeric/sectorkit/issues/new/choose) |
+| Bir akşam | [Başlangıç görevi](https://github.com/enezmeric/sectorkit/labels/good%20first%20issue) ya da yeni bir dil |
+| Bir hafta sonu | [Sektör paketi](https://github.com/enezmeric/sectorkit/labels/sector%20pack). Proje sitesinde kendi sayfası ve canlı demosu olur |
+
+### Katkı verenler
+
+[![Katkı verenler](https://contrib.rocks/image?repo=enezmeric/sectorkit)](https://github.com/enezmeric/sectorkit/graphs/contributors)
 
 ## Lisans
 

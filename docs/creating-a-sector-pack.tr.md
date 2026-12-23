@@ -66,6 +66,10 @@ Hizmete `price` (her dilde serbest metin) ve dakika olarak `duration` verebilirs
 
 Mesleğe özgü olanı düşünün. Doktor paketi muayenehane kapısındaki emaye tabelaya benziyor, önce boş saatleri gösteriyor ve acil durumda 112'yi aramayı söylüyor. Berber paketinde dışarıda çizgili direk, içeride fiyat tabelası var. Hukuk bürosunun ihtiyacı başka.
 
+## Proje sitesinde
+
+Kabul edilen paketin [proje sitesinde](https://enezmeric.github.io/sectorkit/tr/) kendi sayfası ve canlı demosu olur. İsterseniz metinlerini `website/content.php` içindeki `packs` bölümüne ekleyin.
+
 ## Pull request açmadan önce
 
 - Her şey sizin emeğiniz ya da lisansı MIT ile dağıtıma izin veriyor. Kaynağını yazın; görseller de dahil, yapay zekâyla üretildiyse belirtin. Ücretli tema ve elden ele satılan script kodu kabul edilmez.
