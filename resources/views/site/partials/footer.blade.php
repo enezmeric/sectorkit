@@ -12,6 +12,9 @@
             @if (setting('email'))
                 <a href="mailto:{{ setting('email') }}">{{ setting('email') }}</a>
             @endif
+            @foreach (App\Support\Profiles::all() as $name => $url)
+                <a href="{{ $url }}" rel="me noopener">{{ $name }}</a>
+            @endforeach
         </div>
         <div class="footer-links">
             @foreach ($pages as $page)

@@ -5,6 +5,7 @@ return [
 
     // Type used in the structured data for search engines.
     'schema_type' => 'Restaurant',
+    'item_type' => 'MenuItem',
     'schema' => fn () => ['hasMenu' => lroute('services.index'), 'acceptsReservations' => sector()->has('appointments')],
 
     // Remove "appointments" to hide online reservations completely.

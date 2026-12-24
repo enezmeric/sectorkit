@@ -3,6 +3,8 @@
 namespace App\Admin;
 
 use App\Support\Locales;
+use App\Support\Place;
+use App\Support\Profiles;
 
 /** Everything on the Settings pages. Add a field here and read it with setting('name'). */
 class SettingGroups
@@ -10,7 +12,7 @@ class SettingGroups
     /** Interface texts that the owner may reword. Empty means: keep the default. */
     public const TEXTS = [
         'services', 'services_intro', 'team', 'team_intro', 'posts', 'contact',
-        'reach.title', 'hours.title', 'faq', 'closing.title', 'closing.text', 'message.title', 'message.intro',
+        'reach.title', 'areas.title', 'hours.title', 'faq', 'closing.title', 'closing.text', 'message.title', 'message.intro',
     ];
 
     /** Texts that only make sense when the pack comes with this module. */
@@ -28,13 +30,24 @@ class SettingGroups
                 Field::translated('tagline', max: 160),
                 Field::translated('intro', 'textarea', max: 500),
                 Field::translated('about', 'textarea', max: 3000),
-                Field::translated('address', max: 300),
-                Field::translated('directions', 'textarea', max: 500),
                 Field::phone('phone'),
                 Field::email('email'),
-                Field::link('map_url'),
                 Field::translated('meta_description', 'textarea', max: 200),
             ],
+            'location' => [
+                Field::translated('address', max: 300),
+                Field::text('locality', max: 100),
+                Field::text('region', max: 100),
+                Field::text('postal_code', max: 20),
+                Field::pattern('country', '/^[a-z]{2}$/i', 2),
+                Field::translated('directions', 'textarea', max: 500),
+                Field::toggle('show_map'),
+                Field::pattern('coordinates', Place::COORDINATES),
+                Field::googleMap('map_embed'),
+                Field::link('map_url'),
+                Field::translated('service_areas', 'textarea', max: 1500),
+            ],
+            'profiles' => array_map(fn (string $key) => Field::link("profile_{$key}"), array_keys(Profiles::NAMES)),
             'look' => [
                 Field::image('logo'),
                 Field::image('cover_image'),

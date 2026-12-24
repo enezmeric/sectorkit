@@ -99,6 +99,8 @@ For the live demo on the project website add a few made-up requests in `demo-quo
 'schema' => fn () => ['hasMenu' => lroute('services.index')],
 ```
 
+Address, map point, areas and profiles come from the panel. In `content.php` give the demo business a `locality`, `region`, `country` and `coordinates`, and `service_areas` when the trade goes to its customers. `'item_type' => 'MenuItem'` in `sector.php` says that the entries under services are something else than a `Service`.
+
 ## Colours
 
 `theme.css` sets the variables that `public/css/site.css` uses. Often that is all you need. Keep text contrast at 4.5:1 or better.

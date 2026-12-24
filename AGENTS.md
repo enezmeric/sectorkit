@@ -32,6 +32,7 @@ Laravel 13 business website with booking, an admin panel and swappable sector pa
 - `setting('booking_question')`: one question the owner adds to the booking form. The answer is `appointments.answer`.
 - `app/Admin/ContentTypes.php`: fields of everything the panel edits. Add a content type here, not a new controller.
 - `app/Admin/SettingGroups.php`: every setting in the panel. Add a `Field` here and its label in `lang/*/admin.php`, then read it with `setting('name')`.
+- `app/Support/Place.php`: map, directions and areas from the location settings. `Profiles.php` lists the pages elsewhere, `LocalSearch.php` the checklist in the panel, `Schema.php` what search engines read. A map from another host needs a `frame-src` in `SecurityHeaders`.
 - `app/Support/HomeSections.php`: the home page sections the owner can hide and move.
 - `tests/TestCase.php`: tests run on the doctor pack. Set `protected string $sector = 'barber';` in a test class for another one.
 - `config/sector.php`: languages and their URL words.

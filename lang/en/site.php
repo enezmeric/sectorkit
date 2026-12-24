@@ -46,7 +46,13 @@ return [
         'email' => 'Email',
         'whatsapp' => 'WhatsApp',
         'map' => 'Open in maps',
+        'directions' => 'Get directions',
+        'show_map' => 'Show the map here',
+        'map_title' => 'Map: :name',
+        'map_source' => 'loads from :source',
     ],
+
+    'areas' => ['title' => 'Areas we serve'],
 
     'fields' => [
         'name' => 'Full name',

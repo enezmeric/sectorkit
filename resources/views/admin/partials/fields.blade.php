@@ -77,7 +77,7 @@
             @include('admin.partials.input', [
                 'name' => $field->name,
                 'text' => $text,
-                'type' => ['datetime' => 'datetime-local', 'slug' => 'text'][$field->type] ?? $field->type,
+                'type' => ['datetime' => 'datetime-local', 'slug' => 'text', 'google-map' => 'text'][$field->type] ?? $field->type,
                 'value' => $field->type === 'datetime' ? $current?->format('Y-m-d\TH:i') : $current,
                 'required' => $required,
                 'hint' => $hint,

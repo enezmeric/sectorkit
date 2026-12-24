@@ -122,7 +122,8 @@ Yalnız uydurma kişiler ve kendi ya da özgür lisanslı görseller kullan. com
 - **WhatsApp butonu.** Her sayfada sabit durur, numaranız ve hazır yazılmış mesajınızla açılır.
 - **İki dil.** Her dilin kendi adresi var (`/tr/hizmetler`, `/en/services`), sayfalar `hreflang` ile birbirine bağlı, menüde bayraklar görünür.
 - **Arama motorları ve yapay zekâ asistanları için hazır.** Site haritası, schema.org verisi ve içeriğinizden üretilen `llms.txt`.
-- **Gizlilik.** Takip kodu ve dışarıya giden istek yok. Eski talepler kendiliğinden silinir.
+- **Yerel arama.** Harita, yol tarifi, hizmet bölgeleri, Google İşletme Profili ve sosyal medya bağlantıları; arama motorları hepsini okuyabilir. Paneldeki kontrol listesi neyin eksik olduğunu gösterir.
+- **Gizlilik.** Takip kodu ve dışarıya giden istek yok. Harita ancak ziyaretçi açınca yüklenir. Eski talepler kendiliğinden silinir.
 - **Hızlı ve sade sayfalar.** Yalın HTML ve CSS. Ziyaretçi tarafı hiç JavaScript istemez.
 
 ## Sektör paketleri
@@ -158,7 +159,7 @@ Yeni paket için: [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md)
 3. `php artisan sector:admin` ile kendi e-posta ve şifrenizi belirleyin. Deneme girişi de silinir.
 4. `php artisan optimize` çalıştırın ve eski taleplerin silinmesi için zamanlayıcıyı ekleyin:
    `* * * * * cd /sitenin/yolu && php artisan schedule:run`
-5. Örnek içeriği ve fotoğrafları değiştirin. Aydınlatma metnini hukukçuya, sağlık yazılarını hekime kontrol ettirin.
+5. Örnek içeriği ve fotoğrafları değiştirin, sonra paneldeki **Yerel arama** listesini tamamlayın. Aydınlatma metnini hukukçuya, sağlık yazılarını hekime kontrol ettirin.
 
 Tek işletme için SQLite yeter. MySQL ya da PostgreSQL için kurulumdan önce `DB_CONNECTION` değerini değiştirin. Testler SQLite üzerinde koşar.
 

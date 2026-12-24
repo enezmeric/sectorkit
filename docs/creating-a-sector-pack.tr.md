@@ -99,6 +99,8 @@ Proje sitesindeki canlı demo için `demo-quotes.php` dosyasına birkaç uydurma
 'schema' => fn () => ['hasMenu' => lroute('services.index')],
 ```
 
+Adres, haritadaki nokta, bölgeler ve hesaplar panelden gelir. `content.php` içinde örnek işletmeye `locality`, `region`, `country` ve `coordinates` verin; meslek müşterinin ayağına gidiyorsa `service_areas` da ekleyin. `sector.php` içindeki `'item_type' => 'MenuItem'`, hizmetler altındaki kayıtların `Service` dışında bir şey olduğunu söyler.
+
 ## Renkler
 
 `theme.css`, `public/css/site.css` dosyasının kullandığı değişkenleri belirler. Çoğu zaman bu yeter. Metin karşıtlığı en az 4.5:1 olsun.

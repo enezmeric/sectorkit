@@ -17,7 +17,7 @@
             <dl class="garage-facts">
                 <div><dt class="sr-only">{{ label('hours.title') }}</dt><dd @class(['status', 'is-open' => $now['open']])>{{ $now['text'] }}</dd></div>
                 @if (setting('address'))
-                    <div><dt class="sr-only">{{ label('reach.address') }}</dt><dd>@if (setting('map_url'))<a href="{{ setting('map_url') }}" rel="noopener">{{ setting('address') }}</a>@else{{ setting('address') }}@endif</dd></div>
+                    <div><dt class="sr-only">{{ label('reach.address') }}</dt><dd>@if ($map = App\Support\Place::link())<a href="{{ $map }}" rel="noopener">{{ setting('address') }}</a>@else{{ setting('address') }}@endif</dd></div>
                 @endif
             </dl>
         </div>

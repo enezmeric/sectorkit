@@ -46,7 +46,13 @@ return [
         'email' => 'E-posta',
         'whatsapp' => 'WhatsApp',
         'map' => 'Haritada aç',
+        'directions' => 'Yol tarifi al',
+        'show_map' => 'Haritayı burada göster',
+        'map_title' => 'Harita: :name',
+        'map_source' => ':source adresinden yüklenir',
     ],
+
+    'areas' => ['title' => 'Hizmet verdiğimiz bölgeler'],
 
     'fields' => [
         'name' => 'Ad soyad',

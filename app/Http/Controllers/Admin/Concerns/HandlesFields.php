@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Concerns;
 
 use App\Admin\Field;
 use App\Support\Locales;
+use App\Support\Place;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -43,6 +44,7 @@ trait HandlesFields
     {
         return match (true) {
             $field->type === 'image' => $this->storeImage($request, $field->name, $current),
+            $field->type === 'google-map' => preg_match(Place::GOOGLE_EMBED, trim((string) $request->input($field->name)), $match) ? html_entity_decode($match[1]) : null,
             $field->type === 'toggle' => $request->boolean($field->name),
             $field->type === 'team' => array_map('intval', array_values($request->input($field->name) ?? [])) ?: null,
             $field->translatable => collect(Locales::codes())

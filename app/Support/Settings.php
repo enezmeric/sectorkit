@@ -27,7 +27,7 @@ class Settings
             $value = ($value[app()->getLocale()] ?? null) ?: ($value[Locales::default()] ?? null);
         }
 
-        return $value === null || $value === '' ? $default : $value;
+        return in_array($value, [null, '', []], true) ? $default : $value;
     }
 
     /** Stored value without picking a language, for the edit form. */

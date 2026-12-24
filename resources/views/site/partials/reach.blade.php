@@ -5,7 +5,8 @@
             <dd>
                 {{ setting('address') }}
                 @if (setting('directions'))<p class="muted">{{ setting('directions') }}</p>@endif
-                @if (setting('map_url'))<a href="{{ setting('map_url') }}" rel="noopener">{{ label('reach.map') }}</a>@endif
+                @if ($map = App\Support\Place::link())<a href="{{ $map }}" rel="noopener">{{ label('reach.map') }}</a>@endif
+                @if ($route = App\Support\Place::directions())<a class="route" href="{{ $route }}" rel="noopener">{{ label('reach.directions') }}</a>@endif
             </dd>
         </div>
     @endif
