@@ -156,9 +156,11 @@ ul { list-style: none; }
 .map summary { cursor: pointer; }
 .map summary span { font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: .2em; }
 .map summary small { color: var(--muted); }
-/* Without this the browser gives the map a wrong size when it opens. */
+/* OpenStreetMap can draw the first map at a wrong size and corrects it only when the frame changes.
+   So change the frame by one unseen pixel now and then during the first half minute after opening. */
+@keyframes map-fit { 50% { padding-bottom: 1px; } }
 .map:not([open]) iframe { display: none; }
-.map iframe { display: block; width: 100%; height: clamp(16rem, 45vw, 24rem); margin-top: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.map iframe { display: block; width: 100%; height: clamp(16rem, 45vw, 24rem); margin-top: 1rem; border: 1px solid var(--line); border-radius: var(--radius); animation: map-fit 2s step-end 15; }
 .areas ul { margin: .75rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
 
 .plain li { padding: .5rem 0; border-top: 1px solid var(--line); }
