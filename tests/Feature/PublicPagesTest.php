@@ -50,6 +50,25 @@ class PublicPagesTest extends TestCase
         $this->assertCount(6, $data['openingHoursSpecification']);
     }
 
+    public function test_article_open_graph_image_is_optional(): void
+    {
+        $post = Post::query()->where('slug->en', 'measuring-blood-pressure-at-home')->firstOrFail();
+
+        $post->update(['image' => 'articles/cover.jpg']);
+
+        $this->get('/en/articles/measuring-blood-pressure-at-home')
+            ->assertOk()
+            ->assertSee('<meta property="og:image" content="'.url('/storage/articles/cover.jpg').'">', false);
+
+        $post->update(['image' => null]);
+
+        $this->get('/en/articles/measuring-blood-pressure-at-home')
+            ->assertOk()
+            ->assertDontSee('property="og:image"', false);
+
+        $this->get('/en')->assertOk()->assertDontSee('property="og:image"', false);
+    }
+
     public function test_pages_link_to_their_translation(): void
     {
         $this->get('/en/services/child-health')->assertSee('hreflang="tr" href="'.url('/tr/hizmetler/cocuk-sagligi').'"', false);
