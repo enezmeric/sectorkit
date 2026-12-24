@@ -70,6 +70,9 @@ form > h2 { margin-top: 2.25rem; }
 .is-done .step-mark { border-color: var(--good); background: var(--good); color: #fff; }
 .is-done .icon { width: 1rem; height: 1rem; }
 .is-done a { color: var(--muted); }
+.has-reasons li { align-items: start; }
+.has-reasons p, .reasons p { color: var(--muted); font-size: .925rem; overflow-wrap: anywhere; }
+.reasons { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
 .search { display: flex; gap: .5rem; max-width: 24rem; margin-bottom: 1.25rem; }
 .search .button { display: grid; place-items: center; padding: .5rem .8rem; }
 .has-tools { display: flex; align-items: center; gap: .75rem; }

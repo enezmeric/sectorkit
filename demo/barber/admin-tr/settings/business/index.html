@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ayarlar | Üç Koltuk</title>
     <link rel="icon" href="https://enezmeric.github.io/sectorkit/demo/barber/sector/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/demo/barber/css/admin.css?v=1798058777">
+    <link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/demo/barber/css/admin.css?v=1798133484">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://enezmeric.github.io/sectorkit/assets/demo.css">
 </head>
@@ -43,6 +43,8 @@
  <span>Çalışma saatleri</span> </a></li>
                                             <li><a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/settings/"  aria-current="page" ><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
  <span>Ayarlar</span> </a></li>
+                                            <li><a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/local-search/" ><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500 21 21"/></svg>
+ <span>Yerel arama</span> </a></li>
                                             <li><a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/users/" ><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 21c.5-4.500 3.300-6.500 7.500-6.500s7 2 7.500 6.500"/></svg>
  <span>Kişiler</span> </a></li>
                                             <li><a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/account/" ><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>
@@ -60,6 +62,8 @@
                 <div class="top"><h1>Ayarlar</h1></div>
                         <nav class="tabs" aria-label="Ayarlar">
                     <a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/settings/business/"  aria-current="page" >İşletme</a>
+                    <a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/settings/location/" >Konum ve harita</a>
+                    <a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/settings/profiles/" >Hesaplar</a>
                     <a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/settings/look/" >Görünüm</a>
                     <a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/settings/home/" >Ana sayfa ve menü</a>
                     <a href="https://enezmeric.github.io/sectorkit/demo/barber/admin-tr/settings/whatsapp/" >WhatsApp</a>
@@ -108,26 +112,6 @@
             <textarea id="about-tr" rows="3"   lang="tr"   >Yeşil fayanslar, damalı zemin ve birkaç kez elden geçmiş üç eski koltuk. Her koltuk aynı anda tek müşteriye bakar, kimse yarım tıraşla beklemez.</textarea>
             </div>
                     </div>
-                    <div class="languages">
-                            <div class="field">
-    <label for="address-en">Adres (English)</label>
-            <input id="address-en" type="text" value="Örnek Mah. Deneme Sok. No: 3, Kadıköy, İstanbul"   lang="en"    >
-            </div>
-                            <div class="field">
-    <label for="address-tr">Adres (Türkçe)</label>
-            <input id="address-tr" type="text" value="Örnek Mah. Deneme Sok. No: 3, Kadıköy, İstanbul"   lang="tr"    >
-            </div>
-                    </div>
-                    <div class="languages">
-                            <div class="field">
-    <label for="directions-en">Nasıl gelinir (English)</label>
-            <textarea id="directions-en" rows="3"   lang="en"   >Street level, look for the striped pole. The ferry is a ten-minute walk away.</textarea>
-            </div>
-                            <div class="field">
-    <label for="directions-tr">Nasıl gelinir (Türkçe)</label>
-            <textarea id="directions-tr" rows="3"   lang="tr"   >Sokakla aynı seviyede, çizgili direği arayın. Vapur iskelesi yürüyerek on dakika.</textarea>
-            </div>
-                    </div>
                     <div class="short">
             <div class="field">
     <label for="phone">Telefon</label>
@@ -138,12 +122,6 @@
             <div class="field">
     <label for="email">Sitede görünen e-posta</label>
             <input id="email" type="email" value="hello@example.com"     >
-            </div>
-        </div>
-                    <div class="short">
-            <div class="field">
-    <label for="map_url">Harita bağlantısı</label>
-            <input id="map_url" type="url" value="https://www.openstreetmap.org/#map=15/40.9900/29.0250"     >
             </div>
         </div>
                     <div class="languages">

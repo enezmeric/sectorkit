@@ -151,6 +151,15 @@ ul { list-style: none; }
 .place .prose { margin-bottom: 2rem; }
 .wash h2 + .reach { margin-top: 1.5rem; }
 .split .reach { margin-bottom: 2.5rem; }
+.reach dd a + .route { margin-left: 1rem; }
+.map, .areas { margin-bottom: 2.5rem; }
+.map summary { cursor: pointer; }
+.map summary span { font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: .2em; }
+.map summary small { color: var(--muted); }
+/* Without this the browser gives the map a wrong size when it opens. */
+.map:not([open]) iframe { display: none; }
+.map iframe { display: block; width: 100%; height: clamp(16rem, 45vw, 24rem); margin-top: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.areas ul { margin: .75rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
 
 .plain li { padding: .5rem 0; border-top: 1px solid var(--line); }
 article h2 + .plain { margin-top: .75rem; }
