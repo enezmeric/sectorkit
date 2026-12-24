@@ -4,6 +4,7 @@
 
 **[Try the live demo](https://enezmeric.github.io/sectorkit/)** · [Türkçe](README.tr.md) · [Create a sector pack](docs/creating-a-sector-pack.md) · [Contribute](CONTRIBUTING.md)
 
+[![Tests](https://github.com/enezmeric/sectorkit/actions/workflows/tests.yml/badge.svg)](https://github.com/enezmeric/sectorkit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 | Barber website: [demo](https://enezmeric.github.io/sectorkit/demo/barber/en/), [panel](https://enezmeric.github.io/sectorkit/demo/barber/admin/) | Beauty salon website: [demo](https://enezmeric.github.io/sectorkit/demo/beauty-salon/en/), [panel](https://enezmeric.github.io/sectorkit/demo/beauty-salon/admin/) | Doctor and clinic website: [demo](https://enezmeric.github.io/sectorkit/demo/doctor/en/), [panel](https://enezmeric.github.io/sectorkit/demo/doctor/admin/) |
