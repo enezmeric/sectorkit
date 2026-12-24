@@ -88,6 +88,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
         Route::redirect('settings', '/admin/settings/business')->name('settings');
 
+        Route::get('local-search', Admin\LocalSearchController::class)->name('local-search');
+
         Route::get('users', [Admin\UserController::class, 'index'])->name('users.index');
         Route::post('users', [Admin\UserController::class, 'store'])->name('users.store');
         Route::delete('users/{user}', [Admin\UserController::class, 'destroy'])->name('users.destroy');

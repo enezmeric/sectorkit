@@ -13,6 +13,7 @@
         'site' => [
             ['admin.schedule', [], __('admin.schedule'), 0, 'clock'],
             ['admin.settings', [], __('admin.settings_title'), 0, 'settings'],
+            ['admin.local-search', [], __('admin.local_search'), 0, 'search'],
             ['admin.users.index', [], __('admin.users'), 0, 'users'],
             ['admin.account', [], __('admin.account'), 0, 'account'],
         ],

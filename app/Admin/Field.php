@@ -2,6 +2,8 @@
 
 namespace App\Admin;
 
+use App\Support\Place;
+
 /** One input on an admin form. */
 final class Field
 {
@@ -43,6 +45,18 @@ final class Field
     public static function link(string $name): self
     {
         return new self($name, 'url', ['nullable', 'url:https', 'max:500']);
+    }
+
+    /** Short text with a fixed form, such as coordinates. Explain the form in a hint. */
+    public static function pattern(string $name, string $pattern, int $max = 60): self
+    {
+        return new self($name, 'text', ['nullable', 'string', "max:{$max}", "regex:{$pattern}"]);
+    }
+
+    /** Link to a Google map, or the code that Google gives to embed it. Only the link is stored. */
+    public static function googleMap(string $name): self
+    {
+        return new self($name, 'google-map', ['nullable', 'string', 'max:2000', 'regex:'.Place::GOOGLE_EMBED]);
     }
 
     public static function number(string $name, int $max = 100000, int $min = 0, ?int $default = null): self

@@ -123,7 +123,8 @@ Use only made-up people and your own or freely licensed pictures. Run composer t
 - **WhatsApp button** on every page, with your number and a message that is already typed.
 - **Two languages.** Separate addresses for each (`/en/services`, `/tr/hizmetler`), linked with `hreflang`, with flags in the menu.
 - **Found by search engines and assistants.** Sitemap, schema.org data and an `llms.txt` made from your content.
-- **Privacy by default.** No trackers and no outside requests. Old requests are deleted automatically.
+- **Local search.** Map, directions, areas you serve, and links to your Google Business Profile and social pages, all readable for search engines. A checklist in the panel shows what is still missing.
+- **Privacy by default.** No trackers and no outside requests. The map loads only when a visitor opens it. Old requests are deleted automatically.
 - **Fast and simple pages.** Plain HTML and CSS. The public site needs no JavaScript at all.
 
 ## Sector packs
@@ -159,7 +160,7 @@ To make one, follow [Creating a sector pack](docs/creating-a-sector-pack.md). Yo
 3. Run `php artisan sector:admin` to set your own email and password. This also removes the trial login.
 4. Run `php artisan optimize`, and add the scheduler so that old requests are deleted:
    `* * * * * cd /path/to/sectorkit && php artisan schedule:run`
-5. Replace the demo content and photos. Have the privacy notice, and any health text, checked by a professional.
+5. Replace the demo content and photos, then go through **Local search** in the panel. Have the privacy notice, and any health text, checked by a professional.
 
 SQLite is enough for a single business. For MySQL or PostgreSQL change `DB_CONNECTION` before installing. The test suite runs on SQLite.
 

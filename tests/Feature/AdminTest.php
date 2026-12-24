@@ -185,7 +185,7 @@ class AdminTest extends TestCase
     public function test_settings_reject_unsafe_links(): void
     {
         $this->actingAs($this->admin())
-            ->put('/admin/settings/business', ['name' => ['en' => 'X'], 'retention_months' => 6, 'map_url' => 'javascript:alert(1)'])
+            ->put('/admin/settings/location', ['map_url' => 'javascript:alert(1)'])
             ->assertSessionHasErrors('map_url');
     }
 }

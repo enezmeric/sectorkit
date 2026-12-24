@@ -1,4 +1,4 @@
-<x-site-layout :title="$service->t('title')" :description="$service->t('summary')" :alternates="App\Support\Schema::alternates('services.show', $service)">
+<x-site-layout :title="$service->t('title')" :description="$service->t('summary')" :alternates="App\Support\Schema::alternates('services.show', $service)" :schema="App\Support\Schema::service($service)">
     <div class="page wrap with-aside">
         <article>
             <h1>{{ $service->t('title') }}</h1>

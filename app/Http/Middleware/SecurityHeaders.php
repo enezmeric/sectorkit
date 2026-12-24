@@ -23,6 +23,8 @@ class SecurityHeaders
             $response->headers->set('Content-Security-Policy', implode('; ', [
                 "default-src 'self'",
                 "img-src 'self' data:",
+                // Only for the map that a visitor opens, see App\Support\Place.
+                'frame-src https://www.openstreetmap.org https://www.google.com',
                 "object-src 'none'",
                 "base-uri 'self'",
                 "form-action 'self'",

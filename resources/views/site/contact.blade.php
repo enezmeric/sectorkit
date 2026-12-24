@@ -5,6 +5,8 @@
         <div @class(['split' => setting('form_enabled', true)])>
             <div>
                 @include('site.partials.reach')
+                @include('site.partials.map')
+                @include('site.partials.areas')
                 <h2>{{ label('hours.title') }}</h2>
                 @include('site.partials.hours')
             </div>
