@@ -22,18 +22,19 @@ class AdminTest extends TestCase
 {
     private function appointment(array $data = []): Appointment
     {
-        return Appointment::query()->create(['team_member_id' => 1, 'service_id' => 1, 'starts_at' => '2027-06-08 10:00', 'ends_at' => '2027-06-08 10:30', 'name' => 'Visitor', 'phone' => '555', 'email' => 'v@example.com', 'locale' => 'tr', 'consented_at' => now(), ...$data]);
+        return Appointment::query()->create(['team_member_id' => $this->demoId(TeamMember::class), 'service_id' => $this->demoId(Service::class), 'starts_at' => '2027-06-08 10:00', 'ends_at' => '2027-06-08 10:30', 'name' => 'Visitor', 'phone' => '555', 'email' => 'v@example.com', 'locale' => 'tr', 'consented_at' => now(), ...$data]);
     }
 
     public function test_every_admin_page_needs_an_admin(): void
     {
+        $service = $this->demoId(Service::class);
         $this->get('/admin')->assertRedirect('/admin/login');
-        $this->delete('/admin/content/services/1')->assertRedirect('/admin/login');
+        $this->delete("/admin/content/services/{$service}")->assertRedirect('/admin/login');
 
         $visitor = User::query()->create(['name' => 'V', 'email' => 'v@example.com', 'password' => 'long enough secret'])->fresh();
         $this->actingAs($visitor)->get('/admin')->assertForbidden();
-        $this->actingAs($visitor)->delete('/admin/content/services/1')->assertForbidden();
-        $this->assertNotNull(Service::query()->find(1));
+        $this->actingAs($visitor)->delete("/admin/content/services/{$service}")->assertForbidden();
+        $this->assertNotNull(Service::query()->find($service));
     }
 
     public function test_sign_in_and_out(): void
@@ -75,8 +76,9 @@ class AdminTest extends TestCase
 
         QuoteQuestion::query()->create(['question' => ['en' => 'Which floor?'], 'position' => 1]);
 
-        foreach (array_keys(ContentTypes::all()) as $type) {
-            array_push($paths, "/content/{$type}", "/content/{$type}/create", "/content/{$type}/1/edit");
+        foreach (ContentTypes::all() as $type => $config) {
+            $id = $config['model']::query()->min('id');
+            array_push($paths, "/content/{$type}", "/content/{$type}/create", "/content/{$type}/{$id}/edit");
         }
 
         $admin = $this->admin();

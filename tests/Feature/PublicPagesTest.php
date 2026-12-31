@@ -76,8 +76,8 @@ class PublicPagesTest extends TestCase
 
     public function test_hidden_and_scheduled_content_is_not_public(): void
     {
-        Service::query()->first()->update(['is_published' => false]);
-        Post::query()->first()->update(['published_at' => now()->addDay()]);
+        Service::query()->orderBy('id')->first()->update(['is_published' => false]);
+        Post::query()->orderBy('id')->first()->update(['published_at' => now()->addDay()]);
 
         $this->get('/en/services/general-check-up')->assertNotFound();
         $this->get('/en/articles/measuring-blood-pressure-at-home')->assertNotFound();
@@ -93,7 +93,7 @@ class PublicPagesTest extends TestCase
 
     public function test_admin_text_cannot_inject_html(): void
     {
-        Service::query()->first()->update(['body' => ['en' => '<script>alert(1)</script> [x](javascript:alert(1))'], 'title' => ['en' => '<img src=x onerror=alert(1)>']]);
+        Service::query()->orderBy('id')->first()->update(['body' => ['en' => '<script>alert(1)</script> [x](javascript:alert(1))'], 'title' => ['en' => '<img src=x onerror=alert(1)>']]);
         app(Settings::class)->put(['name' => ['en' => '</script><script>alert(2)</script>']]);
 
         $this->get('/en/services/general-check-up')->assertOk()

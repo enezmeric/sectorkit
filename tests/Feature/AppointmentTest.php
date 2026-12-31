@@ -17,7 +17,7 @@ class AppointmentTest extends TestCase
     private function book(array $data = [])
     {
         return $this->post('/en/appointment', [
-            'team_member_id' => 1, 'time' => '2027-06-08 10:00', 'name' => 'Test Visitor', 'phone' => '+90 555 111 22 33', 'consent' => '1', ...$data,
+            'team_member_id' => $this->demoId(TeamMember::class), 'time' => '2027-06-08 10:00', 'name' => 'Test Visitor', 'phone' => '+90 555 111 22 33', 'consent' => '1', ...$data,
         ]);
     }
 
@@ -37,13 +37,13 @@ class AppointmentTest extends TestCase
     {
         $this->book()->assertSessionHasNoErrors();
         $this->book(['name' => 'Second'])->assertSessionHasErrors('time');
-        $this->book(['team_member_id' => 2])->assertSessionHasNoErrors();
+        $this->book(['team_member_id' => $this->demoId(TeamMember::class, 1)])->assertSessionHasNoErrors();
         $this->assertSame(2, Appointment::query()->count());
     }
 
     public function test_the_database_itself_refuses_a_double_booking(): void
     {
-        $data = ['team_member_id' => 1, 'starts_at' => '2027-06-08 10:00', 'ends_at' => '2027-06-08 10:30', 'name' => 'A', 'phone' => '1', 'locale' => 'en', 'consented_at' => now()];
+        $data = ['team_member_id' => $this->demoId(TeamMember::class), 'starts_at' => '2027-06-08 10:00', 'ends_at' => '2027-06-08 10:30', 'name' => 'A', 'phone' => '1', 'locale' => 'en', 'consented_at' => now()];
         Appointment::query()->create($data);
 
         $this->expectException(UniqueConstraintViolationException::class);
@@ -80,7 +80,7 @@ class AppointmentTest extends TestCase
         $this->book()->assertSessionHasErrors('time');
 
         $this->travelTo('2027-06-09 09:15'); // two hours' notice
-        $times = app(Availability::class)->upcoming(TeamMember::query()->find(1), 1)->flatten();
+        $times = app(Availability::class)->upcoming(TeamMember::query()->orderBy('id')->firstOrFail(), 1)->flatten();
         $this->assertSame('11:30', $times->first()->format('H:i'));
     }
 

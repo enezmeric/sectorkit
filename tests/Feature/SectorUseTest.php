@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Appointment;
+use App\Models\TeamMember;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -31,7 +32,7 @@ class SectorUseTest extends TestCase
     public function test_it_switches_the_pack_and_keeps_the_admin(): void
     {
         $this->admin();
-        $this->post('/en/appointment', ['team_member_id' => 1, 'time' => '2027-06-08 10:00', 'name' => 'A', 'phone' => '+90 555 111 22 33', 'consent' => '1']);
+        $this->post('/en/appointment', ['team_member_id' => $this->demoId(TeamMember::class), 'time' => '2027-06-08 10:00', 'name' => 'A', 'phone' => '+90 555 111 22 33', 'consent' => '1']);
         $this->assertDatabaseCount('appointment_holds', 6);
 
         $this->artisan('sector:use', ['name' => 'barber', '--force' => true])->assertSuccessful();
@@ -62,17 +63,29 @@ class SectorUseTest extends TestCase
 
     public function test_older_appointments_keep_their_time_after_the_update(): void
     {
-        // Back to before appointment_holds existed.
-        $since = count(array_filter(glob(database_path('migrations/*.php')), fn (string $file) => basename($file) >= '2026_12_24'));
-        $this->artisan('migrate:rollback', ['--step' => $since])->assertSuccessful();
-        $row = ['team_member_id' => 1, 'name' => 'A', 'phone' => '1', 'locale' => 'en', 'consented_at' => now(), 'starts_at' => '2027-06-08 10:00:00', 'ends_at' => '2027-06-08 10:30:00'];
-        DB::table('appointments')->insert([
-            [...$row, 'reference' => 'AAAA1111', 'status' => 'confirmed', 'slot_key' => '1|2027-06-08 10:00'],
-            [...$row, 'reference' => 'BBBB2222', 'status' => 'cancelled', 'slot_key' => null],
-        ]);
-        $this->artisan('migrate')->assertSuccessful();
+        // Rolling migrations back is DDL, which commits the transaction
+        // RefreshDatabase wraps this test in on MySQL. End that transaction
+        // on purpose and leave a freshly migrated, empty database behind,
+        // so the next test starts from the same place on every database.
+        DB::commit();
 
-        $this->assertSame(['1|2027-06-08 10:00', '1|2027-06-08 10:25'], [DB::table('appointment_holds')->min('slot_key'), DB::table('appointment_holds')->max('slot_key')]);
-        $this->assertSame(2, Appointment::query()->count());
+        try {
+            // Back to before appointment_holds existed.
+            $since = count(array_filter(glob(database_path('migrations/*.php')), fn (string $file) => basename($file) >= '2026_12_24'));
+            $this->artisan('migrate:rollback', ['--step' => $since])->assertSuccessful();
+            $team = $this->demoId(TeamMember::class);
+            $row = ['team_member_id' => $team, 'name' => 'A', 'phone' => '1', 'locale' => 'en', 'consented_at' => now(), 'starts_at' => '2027-06-08 10:00:00', 'ends_at' => '2027-06-08 10:30:00'];
+            DB::table('appointments')->insert([
+                [...$row, 'reference' => 'AAAA1111', 'status' => 'confirmed', 'slot_key' => "{$team}|2027-06-08 10:00"],
+                [...$row, 'reference' => 'BBBB2222', 'status' => 'cancelled', 'slot_key' => null],
+            ]);
+            $this->artisan('migrate')->assertSuccessful();
+
+            $this->assertSame(["{$team}|2027-06-08 10:00", "{$team}|2027-06-08 10:25"], [DB::table('appointment_holds')->min('slot_key'), DB::table('appointment_holds')->max('slot_key')]);
+            $this->assertSame(2, Appointment::query()->count());
+        } finally {
+            $this->artisan('migrate:fresh')->assertSuccessful();
+            DB::beginTransaction();
+        }
     }
 }
