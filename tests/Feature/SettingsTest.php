@@ -6,6 +6,7 @@ use App\Admin\SettingGroups;
 use App\Models\Appointment;
 use App\Models\Post;
 use App\Models\Service;
+use App\Models\TeamMember;
 use App\Models\User;
 use App\Support\HomeSections;
 use App\Support\Settings;
@@ -101,7 +102,7 @@ class SettingsTest extends TestCase
 
     public function test_booking_can_be_switched_off_but_old_appointments_stay_reachable(): void
     {
-        $appointment = Appointment::query()->create(['team_member_id' => 1, 'service_id' => 1, 'starts_at' => '2027-06-08 10:00', 'ends_at' => '2027-06-08 10:30', 'name' => 'Visitor', 'phone' => '555', 'email' => 'v@example.com', 'locale' => 'tr', 'consented_at' => now()]);
+        $appointment = Appointment::query()->create(['team_member_id' => $this->demoId(TeamMember::class), 'service_id' => $this->demoId(Service::class), 'starts_at' => '2027-06-08 10:00', 'ends_at' => '2027-06-08 10:30', 'name' => 'Visitor', 'phone' => '555', 'email' => 'v@example.com', 'locale' => 'tr', 'consented_at' => now()]);
         $manage = lroute('appointment.show', $appointment->reference, 'tr');
         $this->get($manage)->assertOk();
 

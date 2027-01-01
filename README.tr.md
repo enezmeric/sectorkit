@@ -161,7 +161,7 @@ Yeni paket için: [Sektör paketi hazırlama](docs/creating-a-sector-pack.tr.md)
    `* * * * * cd /sitenin/yolu && php artisan schedule:run`
 5. Örnek içeriği ve fotoğrafları değiştirin, sonra paneldeki **Yerel arama** listesini tamamlayın. Aydınlatma metnini hukukçuya, sağlık yazılarını hekime kontrol ettirin.
 
-Tek işletme için SQLite yeter. MySQL ya da PostgreSQL için kurulumdan önce `DB_CONNECTION` değerini değiştirin. Testler SQLite üzerinde koşar.
+Tek işletme için SQLite yeter. MySQL ya da PostgreSQL için kurulumdan önce `DB_CONNECTION` değerini değiştirin. Test paketi CI'da SQLite, MySQL 8 ve PostgreSQL üzerinde çalışır.
 
 ## Bilmeniz gerekenler
 

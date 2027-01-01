@@ -162,7 +162,7 @@ To make one, follow [Creating a sector pack](docs/creating-a-sector-pack.md). Yo
    `* * * * * cd /path/to/sectorkit && php artisan schedule:run`
 5. Replace the demo content and photos, then go through **Local search** in the panel. Have the privacy notice, and any health text, checked by a professional.
 
-SQLite is enough for a single business. For MySQL or PostgreSQL change `DB_CONNECTION` before installing. The test suite runs on SQLite.
+SQLite is enough for a single business. For MySQL or PostgreSQL change `DB_CONNECTION` before installing. The test suite runs on SQLite, MySQL 8 and PostgreSQL in CI.
 
 ## Good to know
 

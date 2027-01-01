@@ -20,7 +20,7 @@ class BarberPackTest extends TestCase
     private function book(string $service, string $time)
     {
         return $this->post('/en/appointment', [
-            'team_member_id' => 1, 'service_id' => $this->serviceId($service), 'time' => $time,
+            'team_member_id' => $this->demoId(TeamMember::class), 'service_id' => $this->serviceId($service), 'time' => $time,
             'name' => 'Test Visitor', 'phone' => '+90 555 111 22 33', 'consent' => '1',
         ]);
     }
@@ -28,7 +28,7 @@ class BarberPackTest extends TestCase
     /** @return list<string> */
     private function times(int $minutes): array
     {
-        return app(Availability::class)->upcoming(TeamMember::query()->find(1), minutes: $minutes)['2027-06-08']
+        return app(Availability::class)->upcoming(TeamMember::query()->orderBy('id')->firstOrFail(), minutes: $minutes)['2027-06-08']
             ->map->format('H:i')->all();
     }
 

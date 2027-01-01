@@ -4,6 +4,7 @@ namespace Tests;
 
 use App\Models\User;
 use App\Support\Sector;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Lang;
@@ -33,6 +34,17 @@ abstract class TestCase extends BaseTestCase
         // A Monday morning, before opening time.
         $this->travelTo('2027-06-07 07:00');
         $this->artisan('sector:install', ['--no-admin' => true, '--no-interaction' => true])->assertSuccessful();
+    }
+
+    /**
+     * Id of a demo record. Not 1 on MySQL or PostgreSQL: their id counters
+     * keep counting when the transaction around a test is rolled back.
+     *
+     * @param  class-string<Model>  $model
+     */
+    protected function demoId(string $model, int $skip = 0): int
+    {
+        return $model::query()->orderBy('id')->skip($skip)->value('id');
     }
 
     protected function admin(array $attributes = []): User

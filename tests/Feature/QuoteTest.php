@@ -177,7 +177,7 @@ class QuoteTest extends TestCase
         foreach (['en', 'tr'] as $locale) {
             $admin->update(['locale' => $locale]);
 
-            foreach (['', '/quotes', '/quotes/1', '/content/questions', '/content/questions/1/edit', '/content/services/create', '/schedule', '/settings/requests', '/settings/home', '/settings/texts'] as $path) {
+            foreach (['', '/quotes', '/quotes/'.Quote::query()->sole()->id, '/content/questions', "/content/questions/{$this->floor->id}/edit", '/content/services/create', '/schedule', '/settings/requests', '/settings/home', '/settings/texts'] as $path) {
                 $html = $this->actingAs($admin)->get("/admin{$path}")->assertOk()->assertDontSee('booking_enabled')->getContent();
                 $this->assertDoesNotMatchRegularExpression('/\b(admin|site)\.[a-z_]+(\.[a-z_]+)*(?=[<" ])/', strip_tags($html), "Untranslated text on /admin{$path} ({$locale})");
             }
